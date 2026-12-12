@@ -1,0 +1,870 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Difficulty in higher dimensions</TITLE>
+<META NAME="description" CONTENT="Difficulty in higher dimensions">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node23.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html296"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node23.html">WAVEMOVIE PROGRAM</A>
+<B> Up:</B> <A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">FINITE DIFFERENCING</A>
+<B> Previous:</B> <A NAME="tex2html297"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">The xxz derivative</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00129000000000000000">
+Difficulty in higher dimensions</A>
+</H2>
+<P><P>
+So far we have had no trouble obtaining cheap, safe, and accurate 
+difference methods for solving 
+<EM>
+partial-differential equations
+</EM>
+(PDEs).
+The implicit method has met all needs.
+But in space dimensions higher than one, the implicit method becomes 
+prohibitively costly.
+For the common example of problems in which
+<IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img122.gif"
+ ALT="$\partial^2 / \partial x^2$"> becomes generalized to
+<IMG WIDTH="120" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img123.gif"
+ ALT="$\partial^2 / \partial x^2 \, +\, \partial^2 / \partial y^2$">,we will learn the reason why.
+The simplest case is the heat-flow equation for which the Crank-Nicolson
+method gave us (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html#eqn:2p13a">37</A>).
+Introducing the abbreviation  <IMG WIDTH="46" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img124.gif"
+ ALT="$\delta_{xx} q \,=\,$"><I>q</I><SUP><I>x</I>+1</SUP> -2<I>q</I><SUP><I>x</I></SUP> + <I>q</I><SUP><I>x</I>-1</SUP>,
+equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html#eqn:2p13a">37</A>) becomes
+<A NAME="eqn:2p23">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p23">&#160;</A><IMG WIDTH="323" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img125.gif"
+ ALT="\begin{displaymath}
+\left( 1\ -\ \alpha \ \delta_{{xx}} \right) \ Q_{{t+1}} \eq 
+\left( 1\ +\ \alpha \ \delta_{{xx}} \right) \ Q_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(48)</TD></TR>
+</TABLE>
+The nested expression on the left represents a tridiagonal matrix.
+The critical stage is in solving the tridiagonal simultaneous
+equations for the vector of unknowns <IMG WIDTH="30" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img126.gif"
+ ALT="$ \ Q_{{t+1}} $">.Fortunately there is a special algorithm for this solution,
+and the cost increases only linearly with the size of the matrix.
+Now turn from the one-dimensional physical space of  <I>x</I> to
+two-dimensional  (<I>x</I>,<I>y</I>)-space.
+Letting <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img93.gif"
+ ALT="$\alpha$"> denote the numerical constant in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p23">48</A>), the
+equation for stepping forward in time is
+<A NAME="eqn:2p24">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p24">&#160;</A><IMG WIDTH="456" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img127.gif"
+ ALT="\begin{displaymath}[ \, 1\ -\ \alpha\ ( \delta_{{xx}} \ +\ \delta_{{yy}} ) \ ]
+\...
+ ...
+[ 1\ +\ \alpha ( \delta_{{xx}} \ +\ \delta_{{yy}} ) \ ] \ 
+Q_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(49)</TD></TR>
+</TABLE>
+The unknowns  <I>Q</I><SUB><I>t</I>+1</SUB> are a
+two-dimensional function of  <I>x</I> and  <I>y</I> that
+can be denoted by a matrix.
+Next we will interpret the bracketed expression on the left side.
+It turns out to be a four-dimensional matrix!
+<P><P>
+To clarify the meaning of this matrix, a mapping from two 
+dimensions to one will be illustrated.
+Take the temperature  <I>Q</I> to be defined on a 4<IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img128.gif"
+ ALT="$\times$">4 mesh.
+A natural way of numbering the points on the mesh is
+<A NAME="eqn:2p25">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p25">&#160;</A><IMG WIDTH="116" HEIGHT="77"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img129.gif"
+ ALT="\begin{displaymath}
+\begin{array}
+{rrrr}
+
+ 11 & 21 & 31 & 41 \\  12 & 22 & 32 & 42 \\  13 & 23 & 33 & 43 \\  14 & 24 & 34 & 44 \\ \end{array}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(50)</TD></TR>
+</TABLE>
+For algebraic purposes these sixteen numbers can be mapped into a vector.
+There are many ways to do this.
+A simple way would be to associate the locations in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p25">50</A>)
+with vector components by the column arrangement
+<A NAME="eqn:2p26">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p26">&#160;</A><IMG WIDTH="116" HEIGHT="77"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img130.gif"
+ ALT="\begin{displaymath}
+\begin{array}
+{rrrr}
+ 
+1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \\ 9 & 10 & 11 & 12 \\  13 & 14 & 15 & 16 \\ \end{array}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(51)</TD></TR>
+</TABLE>
+The second difference operator has the following star in the  (<I>x</I>,<I>y</I>)-plane:
+<A NAME="eqn:2p27">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p27">&#160;</A><IMG WIDTH="103" HEIGHT="196"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img131.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{\vert c\vert c\vert c\vert} \cline{2-2}
+\mu...
+ ...}{} & &\multicolumn{1}{\vert c}{}
+ \\  \cline{2-2}\end{tabular}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(52)</TD></TR>
+</TABLE>
+<P><P>
+Lay this star down in
+the (<I>x</I>,<I>y</I>)-plane (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p26">51</A>) and move it around.
+Unfortunately, with just sixteen points, much of what you see is dominated
+by edges and corners.
+Try every position of the star that allows the center -4
+to overlay one of the sixteen points.
+Never mind the 1's going off the sides.
+Start with the -4 in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p27">52</A>)
+over the 1 in the upper left corner of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p26">51</A>).
+Observe 1's on the 2 and the 5.
+Copy the 1's into the top row of Table&nbsp;4.8 into
+the second and fifth columns.
+Then put the -4 in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p27">52</A>) over the 2 in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p26">51</A>).
+Observe 1's on the 1, 3, and 6.
+Copy the 1's into the next row of Table&nbsp;4.8.
+Then put the -4 over the 3.
+Observe 1's on the 2, 4, and 7.
+Continue likewise.  The 
+16<IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img128.gif"
+ ALT="$\times$">16 square matrix that results is shown in Table&nbsp;4.8.
+<P><P>
+Now that Table&nbsp;4.8 has been constructed
+we can return to the interpretation
+of equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#eqn:2p24">49</A>).
+The matrix of unknowns  <I>Q</I><SUB><I>t</I>+1</SUB> has been mapped into a sixteen-point
+column vector, and the bracketed expression
+multiplying  <I>Q</I><SUB><I>t</I>+1</SUB> can be mapped into a 16<IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img128.gif"
+ ALT="$\times$">16 matrix.
+Clearly,
+the matrix contains zeroes everywhere that Table&nbsp;4.8 contains dots.
+It seems fortunate that the table contains many zeroes, 
+and we are led to hope
+for a rapid solution method for the simultaneous equations.
+The bad news is that no good method has ever been found.
+The best methods seem to require effort
+proportional to  <I>N<SUP>3</SUP></I>, where in this 
+case  <I>N</I>=4.
+Based on our experience in one dimension,
+those of us who worked on this
+problem hoped for a method
+proportional to  <I>N<SUP>2</SUP></I>, which is the cost of an explicit 
+method--essentially
+the cost of computing the right side of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p16">41</A>).
+Even all the features of implicit methods do not justify 
+an additional cost of a factor
+of  <I>N</I>. 
+The next best thing is the splitting method.
+<BR>
+<DIV ALIGN="CENTER">
+<A NAME="955">&#160;</A>
+<TABLE CELLPADDING=3 BORDER="1" ALIGN="CENTER">
+<CAPTION><STRONG>Table 8:</STRONG>
+The two-dimensional matrix of coefficients for the Laplacian operator.</CAPTION>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD></TD>
+<TD></TD>
+<TD ALIGN="CENTER" NOWRAP>1</TD>
+<TD ALIGN="CENTER" NOWRAP>-4</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+<BR>
+<H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Interpret the inflation-of-money equation when the interest rate
+is the imaginary number  <I>i</I>/10.
+<LI>
+Write the 45<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img22.gif"
+ ALT="$^\circ$"> diffraction equation
+in (<I>x</I>,<I>z</I>)-space for fixed <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img2.gif"
+ ALT="$\omega$"> in the form of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html#eqn:2p12b">36</A>).
+<P></OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html296"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node23.html">WAVEMOVIE PROGRAM</A>
+<B> Up:</B> <A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">FINITE DIFFERENCING</A>
+<B> Previous:</B> <A NAME="tex2html297"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">The xxz derivative</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

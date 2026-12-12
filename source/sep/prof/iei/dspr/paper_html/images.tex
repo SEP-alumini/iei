@@ -1,0 +1,1257 @@
+\batchmode
+\documentclass[11pt,minimal,article]{sep2e}
+\makeatletter
+\usepackage{jfc,makeidx,html}
+\makeindex
+
+\def\figdir{sword/./../Fig}
+
+\def\IEIPROG{..}
+
+\def\cn{dspr}
+
+
+\makeatother
+\ifx\AtBeginDocument\undefined \newcommand{\AtBeginDocument}[1]{}\fi
+\newenvironment{tex2html_wrap}{}{}
+\newbox\sizebox
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\addtolength{\textheight}{\footskip}\setlength{\footskip}{0pt}
+\addtolength{\textheight}{\topmargin}\setlength{\topmargin}{0pt}
+\addtolength{\textheight}{\headheight}\setlength{\headheight}{0pt}
+\addtolength{\textheight}{\headsep}\setlength{\headsep}{0pt}
+\setlength{\textwidth}{349pt}
+\newwrite\lthtmlwrite
+\makeatletter
+\let\realnormalsize=\normalsize
+\topskip=0pt
+\def\preveqno{}\let\real@float=\@float \let\realend@float=\end@float
+\def\@float{\let\@savefreelist\@freelist\real@float}
+\def\end@float{\realend@float\global\let\@freelist\@savefreelist}
+\let\real@dbflt=\@dbflt \let\end@dblfloat=\end@float
+\let\@largefloatcheck=\relax
+\def\@dbflt{\let\@savefreelist\@freelist\real@dbflt}
+\def\adjustnormalsize{\def\normalsize{\mathsurround=0pt \realnormalsize\parindent=0pt\abovedisplayskip=0pt\belowdisplayskip=0pt}\normalsize}
+\def\lthtmltypeout#1{{\let\protect\string\immediate\write\lthtmlwrite{#1}}}%
+\newcommand\lthtmlhboxmathA{\adjustnormalsize\setbox\sizebox=\hbox\bgroup}%
+\newcommand\lthtmlvboxmathA{\adjustnormalsize\setbox\sizebox=\vbox\bgroup%
+ \let\ifinner=\iffalse }%
+\newcommand\lthtmlboxmathZ{\@next\next\@currlist{}{\def\next{\voidb@x}}%
+ \expandafter\box\next\egroup}%
+\newcommand\lthtmlmathtype[1]{\def\lthtmlmathenv{#1}}%
+\newcommand\lthtmllogmath{\lthtmltypeout{l2hSize %
+:\lthtmlmathenv:\the\ht\sizebox::\the\dp\sizebox::\the\wd\sizebox.\preveqno}}%
+\newcommand\lthtmlfigureA[1]{\let\@savefreelist\@freelist
+       \lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmlfigureZ{\lthtmlboxmathZ\lthtmllogmath\copy\sizebox
+       \global\let\@freelist\@savefreelist}%
+\newcommand\lthtmldisplayA[1]{\lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmldisplayB[1]{\edef\preveqno{(\theequation)}%
+  \lthtmldisplayA{#1}\let\@eqnnum\relax}%
+\newcommand\lthtmldisplayZ{\lthtmlboxmathZ\lthtmllogmath\lthtmlsetmath}%
+\newcommand\lthtmlinlinemathA[1]{\lthtmlmathtype{#1}\lthtmlhboxmathA  \vrule height1.5ex width0pt }%
+\newcommand\lthtmlinlinemathZ{\egroup\expandafter\ifdim\dp\sizebox>0pt %
+  \expandafter\centerinlinemath\fi\lthtmllogmath\lthtmlsetmath}
+\def\lthtmlsetmath{\hbox{\vrule width0pt\vtop{\vbox{%
+  \kern.5pt\kern1.25 pt\hbox{\hglue.5pt\copy\sizebox\hglue1.25 pt}\kern.5pt%
+  \ifdim\dp\sizebox>0pt\kern1.25 pt\fi}%
+  \ifdim\hsize>\wd\sizebox \hrule depth0pt height0pt\fi}}}
+\def\centerinlinemath{\dimen1=\ht\sizebox
+  \ifdim\dimen1<\dp\sizebox \ht\sizebox=\dp\sizebox
+  \else \dp\sizebox=\ht\sizebox \fi}
+
+\def\lthtmlcheckvsize{\ifdim\ht\sizebox<\vsize\expandafter\vfill
+  \else\expandafter\vss\fi}%
+\makeatletter
+
+
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}%
+\lthtmltypeout{latex2htmlLength hsize=\the\hsize}%
+\lthtmltypeout{latex2htmlLength vsize=\the\vsize}%
+\lthtmltypeout{latex2htmlLength hoffset=\the\hoffset}%
+\lthtmltypeout{latex2htmlLength voffset=\the\voffset}%
+\lthtmltypeout{latex2htmlLength topmargin=\the\topmargin}%
+\lthtmltypeout{latex2htmlLength topskip=\the\topskip}%
+\lthtmltypeout{latex2htmlLength headheight=\the\headheight}%
+\lthtmltypeout{latex2htmlLength headsep=\the\headsep}%
+\lthtmltypeout{latex2htmlLength parskip=\the\parskip}%
+\lthtmltypeout{latex2htmlLength oddsidemargin=\the\oddsidemargin}%
+\makeatletter
+\if@twoside\lthtmltypeout{latex2htmlLength evensidemargin=\the\evensidemargin}%
+\else\lthtmltypeout{latex2htmlLength evensidemargin=\the\oddsidemargin}\fi%
+\makeatother
+
+\batchmode 
+%
+
+\inputdir{/home/kana/guest/hector/indexing/iei/dspr}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline799}%
+$\omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline803}%
+$( \omega , k)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline807}%
+$\Delta x = \Delta z$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline809}%
+$(1\,+\,\cos \, k_x \Delta x ) /(1\,+\,.85\,\cos  \, k_x \Delta x ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline817}%
+$v\,k_x^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline819}%
+$v(x,z) \partial_{xx}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline821}%
+$\partial_x v(x,z) \partial_x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline823}%
+$\partial_{xx} v(x,z)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline841}%
+$\exp ( - \alpha \, \omega \, t ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline845}%
+$\alpha$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline861}%
+$| \omega |^{\beta}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline863}%
+$t^{{2+} \beta}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline871}%
+$n^{ {\rm th}}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline875}%
+$99^{{{\rm }} th}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline877}%
+$90^{ {\rm th}}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath48}%
+\begin{displaymath}\hbox{Display}  \eq \sgn ( \hbox{Data} ) \ \  | \hbox{Data} |^{\gamma}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline879}%
+$\gamma =1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline885}%
+$\gamma$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline891}%
+$\gamma =0.4$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline893}%
+$^\circ$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray62}%
+\begin{eqnarray}{\partial P  \over \partial z}&=&{1 \over v }\  {\partial P  \over \partial t}
+\\i\,k_z &=& {-i \omega  \over v }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline899}%
+${v ( \omega ) }$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath74}%
+\begin{displaymath}{-i \omega  \over v ( \omega ) }  \eq 
+{\omega_0  \over v_0} \ 
+\left( {-i \omega  \over \omega_0} \  \right)^{ 1 - \epsilon }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline901}%
+$\epsilon=0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline905}%
+$Q^{-1} = \tan \, \pi \epsilon$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline907}%
+$Q\ \approx\ 100$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline909}%
+$k_z = -\sqrt{ \omega^2 / v^2 - k_x^2 } $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline911}%
+$ik_z  = (-i \omega )^{{1-} \epsilon}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath99}%
+\begin{displaymath}{-i \omega   \over  v ( \omega ) }  \eq 
+{-i \omega   \over v_0} \  \sqrt{1\ +\  \omega_0^2 / \omega^2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline929}%
+$k_x = f( \omega /v )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline931}%
+$ ( \omega , k_x , z ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline933}%
+$ ( \omega , k_x ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline939}%
+$i k_z = -i \omega  r_0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline941}%
+$i k_z =\epsilon-i \omega  r_0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath124}%
+\begin{displaymath}i\,k_z^{ (15) }\,v \eq -\,i\, \omega \ +\
+{v^2 \, k_x^2 
+\over  \epsilon\  -\ i\, \omega \, ( r_0 \ +\  1 ) }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath129}%
+\begin{displaymath}i\,k_z^{ (45) }\,v \eq -\,i\, \omega \ +\
+{v^2 \,k_x^2  \over  -\,i\, \omega \, 2\ +\  {v^2 \, k_x^2  
+\over  \epsilon\  -\ i\, \omega \, ( r_0 \ +\  1 ) }
+}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline953}%
+$\epsilon$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath149}%
+\begin{displaymath}1 \ \ \ -\ \ \ 
+{\omega^2  \over  \alpha \ +\   \omega^2}
+\  
+{k_x^2  \over   \beta \ +\  k_x^2}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline961}%
+$\beta$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath156}%
+\begin{displaymath}A(Z) \eq a_0\ +\ a_1 \,Z\ +\ a_2 \,Z^2\ + \ ...
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath159}%
+\begin{displaymath}\uparrow A (Z) \eq a_0\ +\ a_1 \,e^{\alpha} \,Z\ +\ a_2 \,e^{ 2 \alpha } 
+\,Z^2\ +\ ...
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline971}%
+$ \uparrow $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline977}%
+$ e^{\alpha} Z $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath165}%
+\begin{displaymath}C(Z)  \eq  A(Z) \  B(Z)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath168}%
+\begin{displaymath}\uparrow C  \eq  ( \uparrow A ) \  ( \uparrow B )
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline979}%
+$\exp (- \alpha t)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline981}%
+$- i \omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline983}%
+$ - i \omega + \alpha$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline985}%
+$\exp (ik_z z) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath173}%
+\begin{displaymath}A(Z) \eq 
+a_0\ \ +\ \ a_{-1} \  {1 \over Z }\ \ +\ \ a_{-2} \  {1 \over Z^2}\ \ +\ \ ...
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline999}%
+$\uparrow A$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1005}%
+$\uparrow (AB)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1009}%
+$ \uparrow A)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1011}%
+$ \uparrow B)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1019}%
+$ Z \ \to\ Z\, e^{\alpha} $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1037}%
+$ ( -i \omega )^{\gamma} $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1045}%
+$Z\rightarrow Z_e^\alpha$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1047}%
+$i\omega\rightarrow i\omega+\alpha$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1049}%
+$\alpha > 1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1051}%
+$Z\rightarrow Z^\alpha$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1055}%
+$-i\omega\rightarrow (-i\omega)^\gamma$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1069}%
+$e^{ - \beta | \omega | } $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1093}%
+$\sin\,\theta = v k_x /\omega = \pm 1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath229}%
+\begin{displaymath}\hbox{slowness vector}\eq \left( {dt \over dx }\ , \  {dt \over dz }\, \right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath234}%
+\begin{displaymath}\hbox{phase velocity} \  \eq \ 
+{ \left(  {dt \over dx }\ ,\  {dt \over dz }\, \right)  
+\over  \left( { {dt \over dx }} \, \right)^2 \ +\  
+\left( { {dt \over dz }} \, \right)^2 } 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1109}%
+$\exp (i \phi )\ =$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1111}%
+$\exp (-i \omega t \,+\,ik_x x \,+\, i k_z z )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1113}%
+$\phi$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath241}%
+\begin{displaymath}0  \eq  d \phi  \eq 
+- \  \omega \, dt \ +\  k_x \, dx \ +\  k_z \, dz
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath243}%
+\begin{displaymath}\hbox{slowness vector} \eq
+\left( {k_x  \over \omega }\  , \  {k_z  \over \omega }\, \right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath249}%
+\begin{displaymath}\hbox{group velocity} \eq \left( {\partial \  \    \over  \partial k_x } \ ,\ 
+{ \partial \  \    \over  \partial k_z } \, \right) \  \omega (k_x , k_z )
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1115}%
+$ \omega^2 / v^2  =  k_x^2 \ +\ k_z^2 $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1123}%
+$ k_x / \omega $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1145}%
+$ v_{\rm fast} $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1147}%
+$ v_{\rm slow} $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1149}%
+$ dt/dx  =  k_x / \omega $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1151}%
+$ \hat k_z $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath289}%
+\begin{displaymath}{dt \over  \  t } \ \ \ \  \approx \ \ \ \  
+{dz \over  \  z } \ \ \ \  \approx \ \ \ \  
+{ \hat k_z \ -\  k_z   \over  k_z }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1169}%
+$r_{0\,=\,1}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray302}%
+\begin{eqnarray}{ \Delta t  \over \  t} \ \  \ \ &=&\ \  \ \ 
+{ { \partial \    \over  \partial \omega } \   ( \hat k_z \ -\  k_z )  
+\over  { \partial \    \over  \partial \omega } \  k_z }
+\\{ \Delta x   \over  \  x } \ \  \ \ &=&\ \  \ \ 
+{ { \partial \  \    \over  \partial k_x } \   ( \hat k_z \ -\  k_z )  
+\over  { \partial \  \    \over  \partial k_x } \  k_z }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath313}%
+\begin{displaymath}\int \int \  e^{ +\,i\,k_x x \ +\  i\,k_z z }
+\  dk_x \  dk_z
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1193}%
+$ \omega ( k_x , k_z )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1195}%
+$ \omega^2 = v^2 \, ( k_x^2 \ +\  k_z^2 )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath317}%
+\begin{displaymath}e^{ -\,i\, \omega t \ +\  i\, k_x x \ +\  i\, k_z z }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath322}%
+\begin{displaymath}\int \int \  e^{ -\,i\,t\, [ \omega (k_x , k_z ) \ -\  k_x
+ \  x / t \ -\  k_z \  z / t ] } \  dk_x \  dk_z
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray326}%
+\begin{eqnarray}0 \ \ \ \ &=&\ \ \ \  { \partial \  \    \over  \partial k_x } \   [\ \ \ \ \ ]
+\  \eq \  { \partial \omega \    \over  \partial k_x } \ \ -\  {x \over t }
+\\0 \ \ \ \ &=&\ \ \ \  { \partial \  \    \over  \partial k_z } \  [\ \ \ \ \ ]
+\  \eq \  { \partial \omega \    \over  \partial k_z } \ -\  {z \over t }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath336}%
+\begin{displaymath}(x,z) \  \eq \  t \  \left( { \partial \omega \    \over  \partial k_x } \ ,\ 
+{ \partial \omega \    \over  \partial k_z } \, \right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath344}%
+\begin{displaymath}\int \int \  e^{ i\,z\, [ k_z ( \omega , k_x ) \ -\  \omega \  t / z \ +\ 
+k_x \  x / z ] } \  d \omega \  dk_x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath348}%
+\begin{displaymath}(x,t) \  \eq \  z \  \left( \, { - \  { \partial k_z   \over  \partial k_x } \ ,\ 
+{ \partial k_z   \over  \partial \omega \  } } \, \right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1235}%
+$k_z / \omega  =  f( k_x / \omega )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1245}%
+$v k_x / \omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1261}%
+$ k_z ( \omega , k_x )  =  $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1263}%
+$\sqrt { \omega^2 / v^2 \ -\  k_x^2 }$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1269}%
+$ \pi / \Delta x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1273}%
+$\Delta x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1275}%
+$2 f \Delta x<  {1\over 2}\  v_{\rm rock}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1277}%
+$\triangle x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1309}%
+$\Delta t =  4\ $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1311}%
+$\Delta x  =  25\ $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath418}%
+\begin{displaymath}{ \delta^2 \    \over  \delta x^2 } \  P  \eq 
+{P(x\ +\ \Delta x)\ -\ 2P(x)\ +\ P(x\ -\ \Delta x) \over ( \Delta x )^2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath424}%
+\begin{displaymath}{\partial^2 \over  \partial x^2} \  P \ \  
+\matrix{\ \  \cr  = \cr \lim \ \Delta x \to 0}\ \ {\delta^2\over \delta x^2}\ P
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1321}%
+$ P  =  P_0 \  \exp \  ( i k x ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath432}%
+\begin{displaymath}{ \partial^2 \    \over  \partial x^2 } \  P
+ \eq  -\, k^2 \,P
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1325}%
+$ \hat k $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath436}%
+\begin{displaymath}{ \delta^2 \    \over  \delta x^2 }
+\  P
+ \eq  -\, \hat k^{2\,} P
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath443}%
+\begin{displaymath}- \hat k^2 P  \eq  {P_0 \over  \Delta x^2 } \ 
+\left[ \ e^{ik(x+\Delta x)}\ -\ 2\,e^{ikx} + e^{ik( x - \Delta x )} \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath450}%
+\begin{displaymath}-\ { \delta^2 \    \over  \delta x^2 }
+ \eq 
+\hat k^2  \eq  {2 \over  \Delta x^2 } \ 
+[ 1 \ -\  \cos (k \Delta x ) ]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1337}%
+$ \hat k \Delta x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1339}%
+$ k \Delta x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath457}%
+\begin{displaymath}{\hat k \, \Delta x  \over 2 } \eq   \sin \  { k \, \Delta x   \over 2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1345}%
+$ k   \Delta x  =  \pi $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1347}%
+$ \hat k   \Delta x   =  2 $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1349}%
+$ \pi $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath463}%
+\begin{displaymath}{ \partial^2 \    \over  \partial x^2 } \ \ \  \approx \ \ \  { \delta^2 \   
+\over  \delta x^2 } \ -\  { \Delta x^2   \over 12 }\  { \delta^4 \   
+\over  \delta x^4 } \ +\  \ \hbox{etc.}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath476}%
+\begin{displaymath}{ \partial^2 \    \over  \partial x^2 } \ \ \  \approx \ \ \ 
+{ { \delta^2 \    \over  \delta x^2 }   \over  1 \ +\  b \, { \Delta x^2 }
+  { \delta^2 \    \over  \delta x^2 } }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath485}%
+\begin{displaymath}\left( \  { \hat k  \, \Delta x   \over 2 }\  \right)^2  \eq 
+{\sin^2 \ {k\,\Delta x\over 2} \over 1\ -\  b\,4\ \sin^2\ {k\,\Delta x\over 2}}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1367}%
+$ - \pi $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1375}%
+$ 1/4  -  1/ \pi^2  \  \approx $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1385}%
+$b\ =\ 0 , 1/12 , 1/6.726 , 1/6 , 1/5$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath517}%
+\begin{displaymath}{ { \partial \    \over  \partial t } } \  q
+ \eq 
+{ \partial^2 \    \over  \partial x^2 } \  q
+\ \ \  \approx \ \ \ 
+{  { \delta^2 \    \over  \delta x^2 }   
+\over  1 \ +\  { \Delta x^2   \over 6 }\ \ 
+{  { \delta^2 \    \over  \delta x^2 }  }
+} \ \  q
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath525}%
+\begin{displaymath}\left(
+1 \ +\  { \Delta x^2   \over 6 }\ 
+{  { \delta^2 \    \over  \delta x^2 }  } \ 
+\right) { \partial \    \over  \partial t } \  q \ \ \  \approx \ \ \
+\delta_{xx} \  q
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath534}%
+\begin{displaymath}{dq \over dz } \eq   \,i\,{ {k }_z ( \omega , k_x ) } \,q
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath541}%
+\begin{displaymath}{ q_{{z} + \Delta z}  \ -\  q_z   \over  \Delta z }
+ \eq   \,i\, {\hat k}_z \ 
+{ q_{{z} + \Delta z}  \ +\  q_z   \over 2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1403}%
+$q = q_0   \exp ( i {k_z } z )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath550}%
+\begin{displaymath}\,i\, {\hat k}_z \, \Delta z  \eq 
+2 \ 
+{  e^{ i {k_z } \, \Delta z } \ -\  1  
+\over   e^{ i {k_z } \, \Delta z } \ +\  1}
+ \eq  2 \ 
+{ e^{ i {k_z } \, \Delta z /2 } \ -\  e^{ -i {k_z } \, \Delta z /2 }  
+\over  e^{ i {k_z } \, \Delta z /2 } \ +\  e^{{-} i {k_z } \, \Delta z /2 } }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray561}%
+\begin{eqnarray}\,i\, {\hat k}_z \, \Delta z \ \ \ &=&\ \ \ 
+2 \, i \  { \sin  \, {k_z } \, \Delta z / 2    \over
+\cos  \, {k_z } \, \Delta z / 2  }
+\\   { {\hat k}_z \, \Delta z   \over 2 }\ \ \ &=&\ \ \ 
+\tan \, { {k_z } \, \Delta z   \over 2 }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath572}%
+\begin{displaymath}{ \hat \omega \, \Delta t   \over 2 } \eq 
+ \tan \, { \omega \, \Delta t   \over 2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1409}%
+$ \hat \omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1413}%
+$ \Delta t $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1419}%
+$ \Delta z $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1431}%
+$\exp  i k_z \Delta z$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath579}%
+\begin{displaymath}{q_{{z} + \Delta z}  }
+ \eq 
+\left(
+{1 \ +\  i\, {\hat k}_z { \Delta z } / 2  
+\over 1 \ -\  i\, {\hat k}_z { \Delta z } / 2 }
+\right)
+\ {q_z }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1435}%
+$z  =  N   \Delta z$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath588}%
+\begin{displaymath}e^{ i k_z N \Delta z }
+\ \ \  \approx \ \ \ 
+\left(
+{1 \ +\  i\, {\hat k}_z { \Delta z } / 2  
+\over 1 \ -\  i\, {\hat k}_z { \Delta z } / 2 }
+\right)^N
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1443}%
+$\pm \pi / \Delta x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1453}%
+${\hat k}_x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1461}%
+$\pm \pi / \Delta t$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath605}%
+\begin{displaymath}Z  \eq  e^{{i} \, \omega \, \Delta t}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath610}%
+\begin{displaymath}- \, i \hat \omega  \eq 
+{ {2 \over  \Delta t } \  { 1 \ -\  \rho Z   \over  1 \ +\  \rho Z } }
+\ \ \ \ \ \ \ \ \ \ \ \ \ -1 \ << \  \rho \ < \  1
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1469}%
+$\rho$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1471}%
+$\rho=1-\epsilon$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1473}%
+$\epsilon > 0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1483}%
+$\gamma =1/2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1499}%
+$\sqrt{s^2 \,+\, v^2 k^2}\,-\,s$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1501}%
+$v^2 k^2 / ( \sqrt { s^2 \,+\, v^2 k^2} \,+\,s)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath619}%
+\begin{displaymath}s  \eq  - \, i\, \hat \omega
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1509}%
+$R_0 = r_0 \,s$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath623}%
+\begin{displaymath}R_{n+1}  \eq  s\ +\  { v^2 \, k_x^2   \over  s \ +\  R_n }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1511}%
+$\exp ( -Rz)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath628}%
+\begin{displaymath}e^{ -\,R\,z/v }  \eq  e^{ -\,( R\,-\,s)\,z/v} \ \  e^{ - s\,z/v }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath634}%
+\begin{displaymath}e^{ -\,[ R( -i \hat \omega ) \,+\, i \hat \omega  ]\,z/v } \ \ 
+e^{ + i \omega\,z/v}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath640}%
+\begin{displaymath}R '   \eq  R \ -\  s
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath644}%
+\begin{displaymath}R ' _{n+1}  \eq  { v^2 \, k_x^2   \over  2\,s \ +\  R ' _n }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath649}%
+\begin{displaymath}{R ' }_1  \eq  { v^2 \,k_x^2   \over  s\, ( 1 \ +\  r_0 ) }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath658}%
+\begin{displaymath}e^{ - \, R '  \, z/v} \ \  e^{ + i \omega \,z/v }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath1529}%
+\begin{displaymath}{ {\hat k}_z \, \Delta z   \over 2 } \eq 
+\tan \, { {k_z } \, \Delta z   \over 2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1531}%
+$\exp \, i k_z z$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath670}%
+\begin{displaymath}e^{ - \, R '   \, N \, \Delta z / v }
+\ \ \  \approx \ \ \ 
+\left(
+{1\ -\ R '   \Delta z  / 2 v  
+\over 1\ +\ R '   \Delta z  / 2 v}
+\right)^N
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1545}%
+$\Delta z/v$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1559}%
+$v\,=\,2.0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1569}%
+$\epsilon\,=\,1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1659}%
+$\Delta z =v\Delta t$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1661}%
+$\Delta z =3v\Delta t$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+
+\end{document}

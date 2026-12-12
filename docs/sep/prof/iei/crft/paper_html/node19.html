@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Muir's rules for combining impedances</TITLE>
+<META NAME="description" CONTENT="Muir's rules for combining impedances">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html260"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">Impedance defined from reflectance</A>
+<B> Up:</B> <A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">Causal integration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00135000000000000000">
+Muir's rules for combining impedances</A>
+</H2>
+<P><P>
+For every physical system that conserves or dissipates energy
+there is an impedance function.
+Impedance functions are
+<EM>special</EM>
+combinations of differential
+operators and positive-valued physical constants.
+We will see just what combinations are allowed.
+<P><P>
+To ensure stable computations,
+it is important to be able to ensure that
+a supposed impedance function really is an impedance function.
+A difficulty in applied geophysics is this:
+Although you might require results only over a limited range of frequencies,
+and you might make approximations that are reasonable within that range,
+if the calculated impedance becomes negative outside the applicable range
+(it often happens near the Nyquist frequency),
+then the impedance filter will yield a numerically divergent output.
+So even though the impedance is almost correct,
+it is not usable.
+<P><P>
+Francis Muir provided three rules
+for combining simple impedances to get more complicated ones.
+<A NAME="tex2html1"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/footnode.html#372"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+These rules are especially useful because we can start from the
+discrete-time forms of the differentiation and integration operators.
+Let  <I>R</I> ' denote
+a new impedance function generated from known impedance
+functions  <I>R</I>, <I>R<SUB>1</SUB></I>, and <I>R<SUB>2</SUB></I>.
+These three ways of combining impedance are
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP>1. &nbsp;&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>Multiplication by positive scalar <I>a</I></TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="73" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img137.gif"
+ ALT="$R'\ =\ a\ R$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP>2.</TD>
+<TD ALIGN="LEFT" NOWRAP>Inversion</TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="62" HEIGHT="34" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img138.gif"
+ ALT="$R'\ =\ \displaystyle {\strut 1\over R}$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP>3.</TD>
+<TD ALIGN="LEFT" NOWRAP>Addition</TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="102" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img139.gif"
+ ALT="$R'\ =\ R_1 + R_2$"></TD>
+</TR>
+</TABLE></DIV>
+<P><P>
+These rules do not include multiplication.
+Multiplication is not allowed because squaring, for example,
+doubles the phase angle, and thus may destroy the positivity of the real part.
+Since these rules do not include multiplication,
+but only scaling, summation, and inversion,
+the impedance functions that occur in nature
+will often be represented mathematically as
+<EM>continued</EM>
+<EM>fractions.</EM>
+<P><P>
+The first two of Muir's rules are so obvious we will not prove them.
+The third rule deserves more careful attention.
+To prove any rule,
+we need to show three things about  <I>R</I> ',
+namely, it is causal,
+it is PR (the Fourier transform has a positive real part),
+and it has an inverse.
+This last part is the hard part with Muir's third rule, namely,
+that the sum of two impedances has a causal inverse.
+Proof of this fact will take about two pages,
+and introduce several additional concepts.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html251"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html257"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html259"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html260"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">Impedance defined from reflectance</A>
+<B> Up:</B> <A NAME="tex2html258"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html252"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">Causal integration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

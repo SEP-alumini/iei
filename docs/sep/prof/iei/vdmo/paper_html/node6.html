@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>NMO equations</TITLE>
+<META NAME="description" CONTENT="NMO equations">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">Linearity allows postponing statistical</A>
+<B> Up:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node5.html">Mutes and weights</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00114000000000000000">
+NMO equations</A>
+</H2>
+<P><P>
+The earth's velocity typically ranges over a factor of two or more
+within the depth range of a given data set.
+Thus the Pythagorean analysis needs reexamination.
+In practice,
+depth variable velocity is often handled
+by inserting a time variable velocity into the Pythagorean relation.
+(The classic reference, Taner and Koehler [1969],
+includes many helpful details).
+This approximation is much used,
+although it is not difficult to compute
+the correct nonhyperbolic moveout.
+Let us see how the velocity function  <I>v</I>(<I>z</I>) is mathematically
+related to the NMO.
+Ignoring dip, NMO converts common-midpoint gathers,
+one of which, say, is denoted by  <I>P</I>(<I>h</I>,<I>t</I>), to an earth model,
+say,
+<A NAME="eqn:5p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p1">&#160;</A><IMG WIDTH="281" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img6.gif"
+ ALT="\begin{displaymath}
+Q(h,z)\ \eq \ \hbox{earth}(z) \ \times \ \hbox{const}(h)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+Actually,  <I>Q</I>(<I>h</I>,<I>z</I>) doesn't turn out to be a constant
+function of  <I>h</I>, but that is the goal.
+<P><P>
+The NMO procedure can be regarded as a simple copying.
+Conceptually, it is easy to think of copying every
+point of the (<I>h</I>,<I>t</I>)-plane to its appropriate place in the (<I>h</I>,<I>z</I>)-plane.
+Such a copying process could be denoted as
+<A NAME="eqn:5p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p2">&#160;</A><IMG WIDTH="207" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img7.gif"
+ ALT="\begin{displaymath}
+Q[h,z(h,t)]\ \eq \ P(h,t)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+Care must be taken to avoid leaving
+holes in the (<I>h</I>,<I>z</I>)-plane.
+It is better to scan every point in the output (<I>h</I>,<I>z</I>)-plane
+and find its source in the (<I>h</I>,<I>t</I>)-plane.
+With a table  <I>t</I>(<I>h</I>,<I>z</I>),
+data can be moveout corrected by the copying operation
+<A NAME="eqn:5p3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p3">&#160;</A><IMG WIDTH="207" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img8.gif"
+ ALT="\begin{displaymath}
+Q(h,z)\ \eq \ P[h,t(h,z)]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+<P><P>
+Using the terminology of this book,
+the input  <I>P</I>(<I>h</I>,<I>t</I>) to the moveout correction is called a CMP gather,
+and the output  <I>Q</I> is called a CDP gather.
+<P><P>
+In practice, the first step in generating the travel-time
+tables is to change the depth-variable  <I>z</I> to
+a vertical travel-time-variable <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img9.gif"
+ ALT="$\tau$">.So the required table is  <IMG WIDTH="36" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img10.gif"
+ ALT="$t(h, \tau$">).
+To get the output data for location  <IMG WIDTH="30" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img11.gif"
+ ALT="$(h, \tau$">)  you take the
+input data at location  (<I>h</I>,<I>t</I>).
+The most straightforward and reliable way to produce this table seems to
+be to march down in steps of  <I>z</I>, really  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img9.gif"
+ ALT="$\tau$">, and trace rays.
+That is, for various fixed values of Snell's parameter  <I>p</I>,  you
+compute  <IMG WIDTH="42" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img12.gif"
+ ALT="$t(p, \tau )$"> and  <IMG WIDTH="44" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img13.gif"
+ ALT="$h(p, \tau )$"> from  <IMG WIDTH="29" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img14.gif"
+ ALT="$v( \tau )$"> by integrating
+the following equations over  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img9.gif"
+ ALT="$\tau$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:5p4">&#160;</A><A NAME="eqn:5p5">&#160;</A><A NAME="eqn:5p4">&#160;</A><A NAME="eqn:5p5">&#160;</A><A NAME="eqn:5p5">&#160;</A><A NAME="eqn:5p4">&#160;</A><IMG WIDTH="438" HEIGHT="93" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img15.gif"
+ ALT="\begin{eqnarray}
+{dt \over d \tau}\ \ &=&\ \ {dz \over d \tau}\ {dt \over dz }\ ...
+ ... \ 
+{p \, v ( \tau )^2 \over \sqrt { 1\ -\ p^2 \, v ( \tau )^2 } }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+(In equations (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html#eqn:5p4">4</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html#eqn:5p5">5</A>) <I>dt</I>/<I>dz</I> and <I>dh</I>/<I>dz</I> are
+based on rays, not wavefronts).
+Given  <IMG WIDTH="42" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img12.gif"
+ ALT="$t(p, \tau )$"> and  <IMG WIDTH="44" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img13.gif"
+ ALT="$h(p, \tau )$">,  iteration and
+interpolation are required to eliminate  <I>p</I> and find  <IMG WIDTH="43" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img16.gif"
+ ALT="$t(h, \tau )$">.It sounds awkward--and it is--because at wide angles
+there usually are head waves arriving in the middle of the reflections.
+But once the job is done you can save
+the table and reuse it many times.
+The multibranching of the travel time curves at wide offset
+motivates a wave-equation based velocity analysis.
+The greatest velocity sensitivity occurs just where
+the classic hyperbolic assumption
+and the single-arrival assumption
+break down.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html117"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html123"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">Linearity allows postponing statistical</A>
+<B> Up:</B> <A NAME="tex2html124"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html118"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node5.html">Mutes and weights</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

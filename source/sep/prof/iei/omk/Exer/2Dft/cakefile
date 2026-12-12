@@ -1,0 +1,12 @@
+#define USRLIBS SEPCLASSLIB -lm
+#include <SEP.defs>
+
+data.h:
+        </q2/cos/Halaska Smooth rect1=2 > data.h
+	echo "poly=y pclip=85" >> data.h
+
+clean&:
+	-RM_CMD *.x *.o *.f a.out *.log core *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>

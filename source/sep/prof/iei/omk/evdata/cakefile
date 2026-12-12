@@ -1,0 +1,19 @@
+#define IEI
+#define CHAPTER xrf
+#include <SEP.defs>
+#define FIGLIST evdata
+
+default&: tube
+
+$#define TIPLOT Wiggle transp=y yreverse=1 title=" "
+#define TIPLOT Taplot|Ta2vplot title=" "
+
+FIGDIR/evdata.v:  ../../Data/Hm2.H
+	< ../../Data/Hm2.H TIPLOT > evdata.V out=FIGDIR/evdata.v
+
+clean&: jclean
+	@/bin/rm *.v *.V junk*
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

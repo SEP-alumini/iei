@@ -1,0 +1,210 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Second space derivatives</TITLE>
+<META NAME="description" CONTENT="Second space derivatives">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html390"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html396"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html398"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html399"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">The 1/6 trick</A>
+<B> Up:</B> <A NAME="tex2html397"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">FREQUENCY DISPERSION IN WAVE-MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">Spatial aliasing various space</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00132000000000000000">
+Second space derivatives</A>
+</H2>
+<P><P>
+The defining equation for a second
+<EM>difference</EM>
+operator is
+<A NAME="eqn:3p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p1">&#160;</A><IMG WIDTH="411" HEIGHT="45"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img100.gif"
+ ALT="\begin{displaymath}
+{ \delta^2 \ \over \delta x^2 } \ P \eq 
+{P(x\ +\ \Delta x)\ -\ 2P(x)\ +\ P(x\ -\ \Delta x) \over ( \Delta x )^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+The second
+<EM>derivative</EM>
+operator is defined by taking the limit
+<A NAME="eqn:3p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p2">&#160;</A><IMG WIDTH="220" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img101.gif"
+ ALT="\begin{displaymath}
+{\partial^2 \over \partial x^2} \ P \ \ 
+\matrix{\ \ \cr = \cr \lim \ \Delta x \to 0}\ \ {\delta^2\over \delta x^2}\ P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+Many different definitions can all go to the same limit
+as  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img95.gif"
+ ALT="$\Delta x$"> goes to zero.
+The problem is to find an expression that is accurate when  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img95.gif"
+ ALT="$\Delta x$"> is
+larger than zero and, on a practical level,
+is not too complicated.
+Our first objective is to see how the accuracy of 
+equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node30.html#eqn:3p1">30</A>) can be evaluated quantitatively.
+Second, we will look at an expression that is slightly more complicated
+than (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node30.html#eqn:3p1">30</A>) but much more accurate.
+<P><P>
+The basic method of analysis we will use is Fourier transformation.
+Take the derivatives of
+the complex exponential  <IMG WIDTH="122" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img102.gif"
+ ALT="$ P = P_0 \ \exp \ ( i k x ) $"> and
+look at any errors as functions of the spatial frequency  <I>k</I>.
+For the second derivative,
+<A NAME="eqn:3p3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p3">&#160;</A><IMG WIDTH="157" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img103.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 \ \over \partial x^2 } \ P
+ \eq -\, k^2 \,P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+</TABLE>
+Define  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img104.gif"
+ ALT="$ \hat k $"> by an expression analogous to the difference
+operator:
+<A NAME="eqn:3p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p4">&#160;</A><IMG WIDTH="154" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img105.gif"
+ ALT="\begin{displaymath}
+{ \delta^2 \ \over \delta x^2 }
+\ P
+ \eq -\, \hat k^{2\,} P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(33)</TD></TR>
+</TABLE>
+Ideally  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img104.gif"
+ ALT="$ \hat k $"> would equal <I>k</I>.
+Inserting
+the complex exponential <IMG WIDTH="122" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img102.gif"
+ ALT="$ P = P_0 \ \exp \ ( i k x ) $"> into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node30.html#eqn:3p1">30</A>),
+we see that the definition (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node30.html#eqn:3p4">33</A>)
+gives an expression for <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img104.gif"
+ ALT="$ \hat k $"> in terms of <I>k</I>:
+<A NAME="eqn:3p5a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p5a">&#160;</A><IMG WIDTH="396" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img106.gif"
+ ALT="\begin{displaymath}
+- \hat k^2 P \eq {P_0 \over \Delta x^2 } \ 
+\left[ \ e^{ik(x+\Delta x)}\ -\ 2\,e^{ikx} + e^{ik( x - \Delta x )} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(34)</TD></TR>
+</TABLE>
+<A NAME="eqn:3p5b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p5b">&#160;</A><IMG WIDTH="345" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img107.gif"
+ ALT="\begin{displaymath}
+-\ { \delta^2 \ \over \delta x^2 }
+ \eq 
+\hat k^2 \eq {2 \over \Delta x^2 } \ 
+[ 1 \ -\ \cos (k \Delta x ) ]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(35)</TD></TR>
+</TABLE>
+It is a straightforward matter
+to make plots of <IMG WIDTH="29" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img108.gif"
+ ALT="$ \hat k \Delta x $">versus <IMG WIDTH="29" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img109.gif"
+ ALT="$ k \Delta x $"> from (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node30.html#eqn:3p5b">35</A>).
+The half-angle trig formula allows us to take an
+analytic square root of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node30.html#eqn:3p5b">35</A>), which is
+<A NAME="eqn:3p5c">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p5c">&#160;</A><IMG WIDTH="167" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img110.gif"
+ ALT="\begin{displaymath}
+{\hat k \, \Delta x \over 2 } \eq \sin \ { k \, \Delta x \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(36)</TD></TR>
+</TABLE>
+Series expansion shows that for low frequencies  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img104.gif"
+ ALT="$ \hat k $"> is
+a good approximation to  <I>k</I>.
+At the Nyquist frequency,
+defined by  <IMG WIDTH="60" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img111.gif"
+ ALT="$ k \Delta x = \pi $">,the approximation  <IMG WIDTH="58" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img112.gif"
+ ALT="$ \hat k \Delta x = 2 $">is a poor approximation to  <IMG WIDTH="9" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img113.gif"
+ ALT="$ \pi $">.<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html390"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html396"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html398"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html399"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">The 1/6 trick</A>
+<B> Up:</B> <A NAME="tex2html397"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">FREQUENCY DISPERSION IN WAVE-MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">Spatial aliasing various space</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

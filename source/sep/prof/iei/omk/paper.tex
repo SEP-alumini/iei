@@ -1,0 +1,1956 @@
+\chapter{Wide-angle migration methods}
+\label{paper:omk}
+
+The four methods of migration of reflection seismic data that are described
+here are all found in modern production environments.
+As a group they handle wide-angle rays easily.
+As a group they are used less successfully to deal with lateral
+velocity variation.
+They are all based on Fourier transforms.
+
+\section{PLANE-WAVE SUPERPOSITION}
+\par
+One of the main ideas in
+Fourier analysis is that an impulse function
+(a delta function) can be constructed by the superposition of sinusoids
+(or complex exponentials).
+In the study of time series this construction is used for the
+{\em 
+impulse response
+}
+of a filter.
+In the study of functions of space, it is used to make a physical point source.
+\par
+Taking time and space together,
+Fourier components can be interpreted as monochromatic plane waves.
+Physical optics (and with it reflection seismology) becomes an extension to
+filter theory.
+In this section we learn the mathematical form,
+in Fourier space, of the Huygens secondary source.
+It is a two-dimensional (2-D) filter for spatial extrapolation of wavefields.
+
+\subsection{Migration improves horizontal resolution}
+\par
+In principle, migration converts hyperbolas to points.
+In practice, hyperbolas don't collapse to a point,
+they collapse to a 
+{\em  focus.}
+A focus has measurable dimensions.
+Migration is said to be ``good'' because it increases spatial resolution.
+It squeezes a large hyperbola down to a tiny focus.
+To quantitatively describe the improvement of migration,
+the size of the hyperbola and the size of the focus must be defined.
+Figure~\ref{fig:fwidth} shows
+various ways of measuring the size of a hyperbola.
+\activesideplot{fwidth}{width=3.8in}{NR}{
+	Measurements of width parameters of a hyperbola.
+	}
+\par
+The hyperbola carries an impulsive arrival.
+So the $\omega$-bandwidth of the hyperbola is roughly given
+by the zero crossings on the time axis of the main energy burst.
+I'll mention 50 Hz as a typical value, though you could encounter
+values four times higher or four times lower.
+Knowledge of a seismic velocity determines depth resolution.
+I'll suggest 3 km/sec, though once again you could encounter velocities four
+times greater or four times less.
+These values imply a seismic wavelength of  $v/f\ =\ 60$ meters.
+But the effective seismic wavelength is half the actual wavelength.
+The half comes from halving the velocity  $v$
+in exploding reflector calculations,
+or equivalently, from realizing that the seismic wavelength is
+divided equally into upgoing and downgoing parts.
+Resolving power is customarily defined as about half the
+effective wavelength or about 15 meters.
+(Whether seismic resolution should be
+{\em  half}
+the effective wavelength
+or a smaller fraction is an issue that involves
+signal-to-noise considerations outside our present study).
+\par
+The lateral resolution requires estimates of hyperbola width and focus width.
+Figure~\ref{fig:fwidth} shows three hyperbola widths.
+The widest,  $\Delta\, x_1$, includes about three-quarters of the
+energy in the hyperbola.
+Next is the width  $\Delta\, x_2$, called the
+{\em 
+Fresnel Zone.
+}
+It is measured across the hyperbola at the time when the first
+arrival has just changed polarity.
+Third is the smallest measurable width, found far out on a flank.
+This width,  $\Delta\, x_3$,
+is the shortest horizontal wavelength to be found.
+Resolution is the study of the size of error, and it is
+not especially useful to be precise about the error in the error.
+The main idea is that  $\Delta  x_1 >  \Delta x_2 > \Delta x_3$.
+The bandwidth of the spatial  $k_x$  spectrum
+is roughly  $1/ \Delta\, x_3$.
+How small a focus can migration make?
+It will be limited by the available bandwidth in the  $k_x$ spectrum.
+The size of the focus will be about
+the same as  $\Delta\, x_3$.
+\par
+Figure~\ref{fig:fresnel} shows the geometry
+of the Fresnel zone concept.
+\activesideplot{fresnel}{width=3.2in}{ER}{
+	Fresnel zone in $(x,z)$-space (left) and in $(x,t)$-space (right).
+	}
+A Fresnel zone is an intercept of a spherical wave with a plane.
+The intercept is defined when the spherical wave penetrates
+the plane to a depth of a half wavelength.
+What is the meaning of the Fresnel width  $\Delta\, x_2$?
+Imagine yourself in Berlin.
+There was a wall there.
+You could not go near it.
+Imagine a hole in the wall.
+You are shouting to a friend on the opposite side.
+How does the loudness of the sound depend on the size of
+the hole  $\Delta\, X$?
+It is not obvious, but it is well known, both
+theoretically and experimentally, that holes larger
+than the Fresnel zone cause little attenuation, but smaller holes
+restrict the sound in proportion to their size.
+\par
+Wave propagation is a convolutional filter that smears information
+from a region  $\Delta\, x_2$  along a reflector
+(or  $\Delta\, x_1$  in the subsurface).
+Migration, the reverse of wave propagation,
+is the deconvolution operation.
+The final amount of lateral resolution is limited by the spatial bandwidth
+of the data.
+\par
+Migration may be called for even where reflectors show no dip.
+When a well site is to be chosen
+within an accuracy of less than  $\Delta x_2$  then
+the interpreter is looking at subtle changes in amplitude
+or waveform along the reflector.
+Migration causes these amplitude and waveform variations to change
+and to move horizontally along the reflector.
+The distance moved is about equal the Fresnel zone.
+\par
+A basic fact of seismology is the resolution limitation caused by
+the increase with depth of the seismic velocity.
+What happens is that as the waves get deeper into the earth,
+their spatial wavelengths get longer because of the increasing velocity.
+The case of vertical resolution is simply this:
+longer wavelengths, less resolution.
+The case of horizontal resolution is similar,
+but the horizontal wavelength is directly measurable at the earth's surface.
+Figure~\ref{fig:hyp2} demonstrates this.
+\activesideplot{hyp2}{width=3in}{NR}{
+	Hyperboloids for an earth of velocity increasing with depth.
+	Observable lateral wavelengths get longer with increasing depth.
+	Thus lateral resolving power decreases with depth.
+	}
+Hyperboloids from shallow and deep scatterers are shown.
+Shallow hyperbolas have early tops and steep asymptotes.
+Deep scatterers have late tops and less steep asymptotes.
+The less steep asymptotes have longer horizontal wavelength.
+Horizontal wavelengths measured at the surface are unchanged at depth,
+even though velocity increases with depth.
+Thus, lateral spatial resolution gets worse with depth.
+Compounding the above reason for decreasing resolution is
+the loss of high-frequency energy at late travel time.
+
+\subsection{Rays and fronts}
+\par
+Figure~\ref{fig:front} depicts a ray moving down into the earth
+at an angle $ \theta $ from the vertical.
+\activesideplot{front}{width=3.3in}{NR}{
+	Downgoing ray and wavefront.
+	}
+Perpendicular to the ray is a wavefront.
+By elementary geometry the angle between the wavefront and the earth's surface
+is also  $ \theta $.
+The ray increases its length at a speed  $v$.
+The speed that is observable on the earth's surface is the intercept
+of the wavefront with the earth's surface.
+This speed, namely  $ v / \sin \, \theta $,  is faster than  $v$.
+Likewise, the speed of the intercept of the wavefront and
+the vertical axis is  $ v / \cos \, \theta $.
+A mathematical expression for a straight line would be
+\begin{equation}
+z \ \ =\ \  z_0 \ -\  x \  \tan \, \theta
+\label{eqn:2p1}
+\end{equation}
+like that shown to be the wavefront
+in Figure~\ref{fig:front}.
+\par
+In this expression  $ z_0 $  is the intercept between the wavefront
+and the vertical axis.
+To make the intercept move downward, replace it by the
+appropriate velocity times time:
+\begin{equation}
+z \ \ =\ \  v \, {t \over  \cos \, \theta } \ -\  x \  \tan \, \theta
+\label{eqn:2p2}
+\end{equation}
+Solving for time gives
+\begin{equation}
+t(x,z) \ \ =\ \  {z\over v }\ \cos\,\theta \ +\  {x \over v }\  \sin \, \theta
+\label{eqn:2p3}
+\end{equation}
+Equation~(\ref{eqn:2p3}) tells the time that the wavefront will pass any
+particular location  $(x , z)$.
+The expression for a shifted waveform
+of arbitrary shape is  $ f(t \ -\  t_0 ) $.
+Using (\ref{eqn:2p3}) to define the time shift $ t_0 $ gives an expression for
+a wavefield that is some waveform moving on a ray.
+\begin{equation}
+\hbox{moving wavefield} \ \ =\ \ 
+f\left( \ t\ -\  {x \over v}\ \sin\,\theta \ -\ {z\over v}\ \cos\,\theta\right)
+\label{eqn:2p4}
+\end{equation}
+
+\subsection{Waves in Fourier space}
+\par
+Arbitrary functions can be made from the superposition of sinusoids.
+Sinusoids and complex exponentials often occur.
+One reason they occur is that they are the solutions to linear partial
+differential equations (PDEs)
+with constant coefficients.
+The PDEs arise because most laws of physics are expressible as PDEs.
+\par
+Using Fourier integrals on time functions we encounter the
+{\em 
+Fourier kernel
+}
+$\  \exp ( -i \omega t ) $.
+Specializing the arbitrary function in equation~(\ref{eqn:2p4}) to be
+the real part of the function  $ \exp [ - i \omega (t-t_0 ) ]$  gives
+\begin{equation}
+\hbox{moving cosine wave} \ \ =\ \  \cos
+\left[ \  \omega \left(  {x \over v }\  \sin \, \theta \ +\ 
+{z \over v }\  \cos \, \theta \ -\  t \   \right) \   \right]
+\label{eqn:2p5}
+\end{equation}
+To use Fourier integrals on the
+space-axis  $x$  the spatial angular frequency must be defined.
+Since we will ultimately encounter many space axes
+(three for shot, three for geophone, also the midpoint and offset),
+the convention will be to use a
+subscript on the letter  $k$  to denote the
+axis being Fourier transformed.
+So  $ k_x $  is the angular spatial frequency on
+the $x$-axis and  $ \exp ( i k_x x ) $  is
+its Fourier kernel.
+For each axis and Fourier kernel there is the question of the 
+sign of  $i$.
+The sign convention used here is the one used in most physics books,
+namely, the one that agrees with equation~(\ref{eqn:2p5}).
+With this convention, a wave moves in the
+{\em  positive}
+direction along the space axes.
+Thus the Fourier kernel for  $(x , z , t)$-space
+will be taken to be
+\begin{equation}
+\hbox{Fourier kernel} \ =\  
+e^{ i \, k_x x} \  e^{ i \, k_z z} \  e^{ - \, i \omega t} 
+\ = \ 
+\exp [ i ( k_x x  \ +\  k_z z \ -\  \omega t ) ]
+\label{eqn:2p6}
+\end{equation}
+\par
+Now for the whistles, bells, and trumpets.
+Equating (\ref{eqn:2p5}) to the real part of (\ref{eqn:2p6}),
+physical angles and velocity are related to Fourier components.
+These relations should be memorized!
+\begin{equation}
+\vbox{\offinterlineskip
+  \def\tablerule{\noalign{\hrule}}
+  \hrule
+  \halign {&\vrule#&
+    \strut\quad\hfil#\quad\cr
+    height10pt &\multispan3 &\cr
+    &\multispan3 {\hfil\rm Angles and Fourier Components}\hfil&\cr
+    height10pt &\multispan3 &\cr
+    \tablerule
+    height10pt &\omit    &&\omit  &\cr
+    &$\sin \theta =\displaystyle {\strut v\ k_x \over \omega}$
+          &&$\cos \theta = \displaystyle {\strut v\ k_z \over \omega}$ &\cr
+   height10pt &\omit    &&\omit  &\cr
+  } 
+  \hrule}
+\label{eqn:2p7}
+\end{equation}
+
+\par\noindent
+Equally important is what comes next.
+Insert the angle definitions into the familiar
+relation  $ \sin^2 \theta + \cos^2  \theta = 1 $.
+This gives a most important relationship,
+seen earlier as the
+{\em 
+dispersion relation of the scalar wave equation.
+}
+
+\begin{equation}
+k_x^2 \ +\  k_z^2 \ \ =\ \  { \omega^2   \over  v^2 }
+\label{eqn:2p8}
+\end{equation}
+
+The importance of (\ref{eqn:2p8}) is that it enables
+us to make the distinction between
+an arbitrary function and a chaotic function
+that actually is a wavefield.
+Take any function  $p(t , x , z)$.
+Fourier transform it to  $ P( \omega , k_x , k_z ) $.
+Look in the  $ ( \omega , k_x , k_z ) $-volume for any nonvanishing
+values of  $P$.
+You will have a wavefield if and only if
+all nonvanishing $P$ have coordinates that satisfy (\ref{eqn:2p8}).
+Even better,
+in practice the  $(x , t)$-dependence at  $z = 0$  is usually known,
+but the $z$-dependence is not.
+Then the $z$-dependence is found by assuming  $P$  is a wavefield,
+so the $z$-dependence is inferred from (\ref{eqn:2p8}).
+
+\subsection{The input-output relation}
+\par
+At the heart of the migration process is the operation
+of downward continuing data.
+Given the input data on the plane of the earth's surface $z=0$,
+we must manufacture the data that could be recorded at depth  $z$.
+This is most easily done in the Fourier domain.
+Mathematically shifting on the $z$-axis is like
+shifting on the time $t$-axis.
+To shift on time by an amount $t_0$ we multiply by $\exp(i\omega t_0)$ and
+to shift on depth by an amount $z_0$ we multiply by $\exp(i k_z z_0)$.
+It is not quite this trivial however:
+the data field is not evidently a function of $k_z$ because
+we do not have data given on a $z$-axis so we cannot
+simply Fourier transform it to $k_z$.
+Instead we have
+\begin{equation}
+P( \omega , k_x , z ) \ \ =\ \  P( \omega , k_x , 0 )
+\  e^{ i\,k_z ( \omega , k_x ) z }
+\label{eqn:2p10}
+\end{equation}
+Since the operation is a multiplication in the Fourier domain,
+it may be described as the engineering diagram
+in Figure~\ref{fig:inout}.
+\activeplot{inout}{width=5.0in}{NR}{ }
+
+\par
+Downward continuation is a product relationship
+in both the $ \omega $-domain and the $ k_x $-domain.
+What does the filter look like in the time and space domain?
+It turns out like a cone, that is,
+it is roughly an impulse function
+of  $x^2 \,+\,z^2 \,- \  v^2  t^2$.
+More precisely, it is the Huygens secondary wave source
+that was exemplified by ocean waves entering a gap through a storm barrier.
+Adding up the response of multiple gaps in
+the barrier would be convolution over  $x$.
+Superposing many incident ocean waves would be convolution over  $t$.
+\par
+Now let us see why the downward continuation filter
+has the mathematical form stated.
+Every point in the $( \omega , k_x )$-plane refers to a sinusoidal plane wave.
+The variation with depth will also be sinusoidal,
+namely  $\exp ( i  k_z  z )$.
+The value of  $k_z$  for the plane wave
+is found simply by solving equation~(\ref{eqn:2p8}):
+\begin{eqnarray}
+k_z \ \  & = & \ \  \pm
+\sqrt{ { \omega^2   \over  v^2 } \ -\ k_x^2 }
+\label{eqn:2p11a}
+\\
+& = & \ \  \pm \  {\omega \over v }\  
+\sqrt{ 1 \ -\  { v^2 \, k_x^2  \over  \omega^2 } \ }
+\label{eqn:2p11b}
+\\
+& = &\ \  \pm \  {\omega \over v }\,\  \cos \, \theta
+\label{eqn:2p11c}
+\end{eqnarray}
+Choice of the %
+{\em  plus %
+} sign
+means that  $ \exp ( -i \omega t \  + \  i\,k_z z ) $  is a
+{\em  down%
+} going wave
+(because the phase will stay constant if  $z$  increases as  $t$  increases).
+Choice of a %
+{\em  minus %
+} sign makes the wave %
+{\em  up%
+} coming.
+The exploding-reflector concept requires upcoming waves,
+so we nearly always use the minus sign,
+whether we are migrating or modeling.
+
+\par
+Mathematically we can imagine an arbitrary function of $t$, $x$, and $z$.
+Its three-dimensional Fourier transform fills a volume in the space of
+$\omega$, $k_x$, and $k_z$.
+This arbitrary function is not a wavefield unless it vanishes
+everywhere except the cone-shaped surface
+$k_x^2 + k_z^2=\omega^2/v^2$ given by the wave equation.
+Thus equation (\ref{eqn:2p10}) makes sense even though we
+cannot Fourier transform data over the $z$-axis because we
+don't observe data along the $z$-axis.
+It makes sense because if we know the mathematical function
+is a wavefield and if we know its Fourier transform over
+$\omega$ and $k_x$, then we know its Fourier transform at any $k_z$
+and we can ``delay'' it in $z$ (downward shift)
+by multiplying by $\exp(i k_z z)$.
+
+\par
+The input-output filter, being of the form  $e^{ i \phi }$, appears
+to be a phase-shifting filter with
+{\em 
+no amplitude scaling.
+}
+This bodes well for our plans to deconvolve.
+It means that signal-to-noise power considerations will be much
+less relevant for migration than for ordinary filtering.
+
+\begin{exer}
+
+\item
+Suppose that you are able to observe some shear waves at
+ordinary seismic frequencies.
+Is the spatial resolution better, equal, or worse than usual?
+Why?
+\item
+Scan this book for hyperbolic arrivals on field data and measure the
+Fresnel zone width.
+Where zero offset recordings are not made,
+a valid approximation is to measure  $\Delta x_2$  along a %
+{\em  tilted %
+} line.
+\item
+Evolution of a wavefield with time is described by
+\begin{equation}
+p(x , z , t) \ =\ 
+\int  \int \  \left[\,P( k_x , k_z , t=0 )
+\, e^{ -i \omega ( k_x , k_z ) t } \right] \ 
+e^{ ik_x x + ik_z z }  dk_x \, dk_z 
+\end{equation}
+Let  $ P(k_x , k_z , 0  ) $  be constant, signifying a point
+source at the origin in  $(x , z)$-space.
+Let  $t$  be very large, meaning that
+phase = $ \phi = [ - \omega ( k_x , k_z ) \ +$
+$ k_x \  (x / t) \ +\  k_z \  (z /t) ] t $  in
+the integration is rapidly alternating with
+changes in  $ k_x $  and  $ k_z$.
+Assume that the only significant contribution
+to the integral comes when the phase is stationary,
+that is,
+where  $ \partial \phi / \partial k_x $  and
+$ \partial \phi / \partial k_z $  both vanish.
+Where is the energy in $(x , z , t)$-space?
+\item
+Downward continuation of a wave is expressed by
+\begin{equation}
+p(x , z , t) \ =\  \int \int \  \left[\,P( k_x , z=0 , \omega ) \  e^{
+ik_z ( \omega , k_x ) z } \right] \ 
+e^{{-i} \omega t + ik_x x } \  d \omega \, dk_x
+\end{equation}
+Let  $ P(k_x , 0 , \omega  ) $  be constant, signifying a point
+source at the origin in  $(x , t)$-space.
+Where is the energy in $(x , z , t)$-space?
+\end{exer}
+
+\subsection{Travel-time depth}
+\par
+Conceptually, the output of a
+migration program is a picture in the  $(x,z)$-plane.
+In practice the vertical axis is almost
+never depth  $z$;  it is the
+{\em 
+vertical travel time
+}
+$ \tau $.  In a constant-velocity earth the
+time and the depth are related by a simple scale factor.
+The meaning of the scale factor is that the  $(x, \tau$)-plane has a vertical
+exaggeration compared to the  $(x,z)$-plane.
+In reconnaissance work, the vertical is often exaggerated by about a
+factor of five.
+By the time prospects have been sufficiently narrowed for a drill
+site to be selected,
+the vertical exaggeration factor in use is likely to be about unity
+(no exaggeration).
+\par
+The travel-time depth  $ \tau $  is
+usually defined to include the time for both the wave
+going down and the wave coming up.
+The factor of two thus introduced quickly disappears into
+the rock velocity.
+Recall that zero-offset data sections are generally interpreted
+as exploding-reflector wavefields.
+To make the correspondence, the rock velocity is
+cut in half for the wave
+analysis:
+\begin{equation}
+\tau \ \ =\ \  {2\,z  \over  v_{\rm true} } \ \ =\ \  {z \over  v_{\rm half} }
+\label{eqn:3p1}
+\end{equation}
+\par
+The first task in interpretation of seismic data is
+to figure out the approximate
+numerical value of the vertical exaggeration.
+It probably won't be printed on the data header
+because the seismic velocity is not really known.
+Furthermore, the velocity usually
+{\em  increases}
+with depth, which means that the vertical exaggeration
+{\em  decreases}
+with depth.
+For velocity-stratified media, the time-to-depth conversion formula is
+\begin{equation}
+\tau (z) \ \ =\ \  \int_0^z \  {dz \over v (z) }
+\ \ \ \ \ \ \ \ \  {\rm or} \ \ \ \ \ \ \ \ 
+{ d \tau   \over dz }\ \ =\ \  {1 \over v }
+\label{eqn:3p2}
+\end{equation}
+
+\section{SUMMATION AND SUPERPOSITION OF CONICS}
+\par
+The methods of hyperbola summation
+and semicircle superposition are the most comprehensible of all known methods.
+\par
+Recall the equation for a
+conic section,  that is, a circle in  $(x,z)$-space
+or a hyperbola in  $(x,t)$-space.
+Converting to travel-time depth  $ \tau $
+\begin{eqnarray}
+x^2 \ +\  z^2 \ \ &=&\ \  v^2 \, t^2
+\label{eqn:3p3a}
+\\
+{ x^2   \over  v^2 } \ \ +\  \tau^2 \ \ &=&\ \  t^2
+\label{eqn:3p3b}
+\end{eqnarray}
+\par
+Figure~\ref{fig:schneider},
+which is from Schneider's classic paper [1971],
+illustrates the
+{\em  semicircle-superposition}
+method.
+\activeplot{schneider}{height=3.1in}{NR}{
+	The process may be described in numerous ways. 
+	Two very simple and equally valid representations are indicated
+	in Figures \protect\ref{fig:schneider}
+	and \protect\ref{fig:schneider2}.
+	Shown here is a representation of the process
+	in terms of what happens to a single input trace
+	plotted in depth (time may also be used)
+	midway between its source and receiver.
+	Each amplitude value of this trace is mapped
+	into the subsurface along a curve
+	representing the loci of points for which the travel time
+	from source to reflection point to receiver is constant.
+	If the velocity is constant, these curves are
+	ellipses with source and receiver as foci.
+	The picture produced by this operation
+	is simply a wavefront chart modulated
+	by the trace amplitude information.
+	This clearly is not a useful image in itself, but when the
+	map is composited with similar maps from neighboring traces
+	(and common-depth-point traces of different offsets),
+	useful subsurface images are produced by virtue of constructive
+	and destructive interference between wavefronts
+	in the classical Huygens sense.
+	For example, wavefronts from neighboring traces will all
+	intersect on a diffraction source,
+	adding constructively to produce an image of the diffractor
+	as a high-amplitude blob whose  $(z,x)$  resolution
+	is controlled by the pulse bandwidth
+	and the horizontal aperture of the array
+	of neighboring traces composited.
+	For a reflecting surface, on the other hand,
+	wavefronts from adjacent traces are tangent to the surface
+	and produce an image of the reflector by constructive interference of
+	overlapping portions of adjacent wavefronts.
+	In subsurface regions devoid of reflecting and scattering bodies, the
+	wavefronts tend to cancel by random addition.
+	(figure and caption from Schneider, W. A., 1971 \mbox{[by permission]})
+	}
+Taking the data field to contain a few impulse functions, the output
+should be a superposition of the appropriate semicircles.
+Each semicircle denotes the spherical-reflector earth model
+that would be implied by a dataset with a single pulse.
+Taking the data field to be one thousand seismograms of one
+thousand points each,
+then the output is a superposition of one million semicircles.
+Since a seismogram has both positive and negative polarities, about
+half the semicircles will be superposed with negative polarities.
+The resulting superposition could look like almost anything.
+Indeed, the semicircles might mutually destroy one another almost
+everywhere except at one isolated impulse in  $(x, \tau$)-space.
+Should this happen you might rightly suspect that the
+input data section in  $(x,t)$-space is a Huygens secondary source,
+namely, energy concentrated along a hyperbola.
+This leads us to the
+{\em 
+hyperbola-summation
+}
+method.
+
+\par
+The
+{\em 
+hyperbola-summation
+}
+method of migration is depicted in Figure~\ref{fig:schneider2}. 
+\activesideplot{schneider2}{width=3.0in}{NR}{
+	A second description of the process is provided here.
+	The process is represented in terms of how an output trace
+	is developed from an ensemble of input traces,
+	shown as CDP-stacked traces in the upper half of the figure.
+	The output in the lower half reflects how each amplitude value
+	at  $(x,z)$  is obtained
+	by summing input amplitudes along the travel-time curve shown.
+	This curve defines a diffraction hyperbola.
+	If a diffraction source existed in the subsurface 
+	at the output point shown,
+	then a large amplitude would result.
+	The process also works for reflectors
+	since a reflector may be regarded
+	as a continuum of diffracting elements
+	whose individual images merge to produce a smooth continuous boundary.
+	(figure and caption from Schneider, 1971) 
+	}
+The idea is to create one point in  $(x, \tau )$-space at a time,
+unlike in the semicircle method,
+where each point in  $(x, \tau )$-space is built
+up bit by bit as the one million semicircles are stacked together.
+To create one fixed point in the output  $(x, \tau$)-space,
+imagine a hyperbola,
+equation (\ref{eqn:3p3b}),
+set down with its top on
+the corresponding position of $(x,t)$-space.
+All data values touching the hyperbola are added together to produce a 
+value for the output at the appropriate place in $(x, \tau$)-space.
+In the same way, all other locations in $(x, \tau$)-space are filled.
+We can wonder whether the hyperbola-migration method
+is better or worse than or equivalent to the semicircle method.
+
+\par
+The opposite of data processing or building models from data
+is constructing synthetic data from models.
+With a slight change, the above two processing programs can
+be converted to modeling programs.
+Instead of
+{\em 
+hyperbola summation
+}
+or
+{\em 
+semicircle
+superposition,
+}
+you do
+{\em 
+hyperbola superposition
+}
+or
+{\em 
+semicircle summation.
+}
+We can also wonder whether the processing programs
+really are inverse to the modeling programs.
+Some factors that need to be considered are (1) the angle-dependence
+of amplitude (the obliquity function) of the Huygens waveform, (2) spherical
+spreading of energy, and (3) the phase-shift on the Huygens waveform.
+It turns out that results are reasonably good even when 
+these complicating factors are ignored.
+\par
+As other methods of migration were developed, the
+deficiencies of the earlier methods were more clearly understood and 
+found to be largely
+correctable by careful implementation.
+One advantage of the later methods is that they implement true all-pass
+filters.
+Such migrations preserve the general appearance of the data.
+This suggests restoration of high frequencies, which tend to be destroyed
+by hyperbolic integrations.
+Work with the Kirchhoff diffraction integral
+by Trorey [1970] and Hilterman [1970]
+led to forward modeling programs.
+Eventually (Schneider [1977]) this work suggested quantitative
+means of bringing hyperbola methods into agreement with other methods,
+at least for constant velocity.
+Common terminology nowadays is to refer to any hyperbola or semicircular
+method as a Kirchhoff method, although, strictly speaking, the
+Kirchhoff integral applies only in the constant-velocity case.
+
+\subsection{Hyperbola summation refined into the Kirchhoff method}
+\par
+Schneider [1978] states the analytic representation for the Huygens secondary
+wavelet
+\begin{equation}
+\hbox{FT}^{-1} ( e^{{i} \, k_z \, z } ) \eq
+{1 \over \pi }\  { \partial \    \over  \partial z_0  } \ 
+{{\rm step} ( t \,-\, r/v )  
+\over  \sqrt{ t^2 \,-\, r^2 / v^2 }}
+\label{eqn:3p10}
+\end{equation}
+where  $r$  is the distance  $\sqrt{ x^2 \,+\, (z-z_0 )^2 }$  between
+the (exploding reflector) source and the receiver.
+The function (\ref{eqn:3p10}) contains a pole
+and the derivative of a step function.
+Because of the infinities it really cannot be graphed.
+But from the mathematical form you immediately recognize
+that the disturbance concentrates on the expected cone.
+The derivative of the step function gives a positive impulsive arrival
+on the cone.
+The derivative of the inverse square root gives the impulse a tail
+of negative polarity decaying with a $-3/2$ power.
+The cosine obliquity arises because the derivative is a  $z$  derivative
+and not an  $r$  derivative.
+\par
+Equation (\ref{eqn:3p10}) states the %
+{\em  two%
+} -dimensional Huygens wavelet,
+not the %
+{\em  three%
+} -dimensional wavelet
+(which differs in some minor aspects).
+Although waves from point sources are mainly spherical,
+the focusing of bent layers is mainly a two-dimensional focusing,
+i.e.,
+bent layers are more like cylinders than spheres.
+\par
+You might wonder why anyone would prefer approximations,
+given the exact inverse transform (\ref{eqn:3p10}).
+The difficulty of graphing (\ref{eqn:3p10}) shows up in practice as a difficulty
+in convolving it with data.
+That is why early Kirchhoff migrations were generally recognizable
+by precursor noise above a flat sea floor.
+Chapters \ref{omx/paper:omx}, \ref{dspr/paper:dspr}, and \ref{crft/paper:crft},
+are largely devoted to extensions of (\ref{eqn:3p10}) that
+are valid with variable velocity and that are better representations
+on a data mesh.
+\par
+In the Fourier domain, the Huygens secondary source function
+is simple and smooth.
+It is a straightforward matter to evaluate the function on a rectangular mesh
+and inverse transform with \texttt{ft1axis()} \vpageref{/prog:ft1axis} and \texttt{ft2axis()} \vpageref{/prog:ft2axis}.
+Figure~\ref{fig:huygens}
+shows the result on a 256 $\times$ 64 point mesh.
+\activeplot{huygens}{height=3.5in}{ER}{
+	The Huygens wavelet (top) and a smoothed time integral (bottom).
+	}
+(In practice the mesh would be about 1024 $\times$ 256 or more,
+but the coarser mesh used here provides a plot of suitable detail).
+Because of the difficulty in plotting functions that resemble
+an impulsive doublet, a second plot of the time integral,
+(with gentle band limiting)
+is displayed in the lower part of Figure~\ref{fig:huygens}. 
+
+\section{THE PHASE-SHIFT METHOD}
+\par
+The phase-shift method proceeds straightforwardly by extrapolating
+downward with  $ \exp (ik_z z)$  and subsequently evaluating the
+wavefield at  $t = 0$ (the reflectors explode at $t=0$).
+Of all the wide-angle methods it most easily incorporates depth variation in
+velocity.
+Even the phase angle and obliquity function are correctly included,
+automatically.
+Unlike Kirchhoff methods, with this method
+there is no danger of aliasing the operator.
+\par
+The phase-shift method begins with a two-dimensional Fourier transform (2D-FT)
+of the dataset.
+Then the transformed data values, all in the  $( \omega , k_x )$-plane,
+are downward continued to
+a depth  $ \Delta z $  by multiplying by
+\begin{equation}
+e^{ i\,k_z \Delta z }
+\eq
+\exp \left\{  \  - \ i \, {\omega \over v }\ \sqrt{
+1 \ -\  \left( { v\,k_x   \over \omega } \right)^2 }
+\  \Delta z \right\}
+\label{eqn:3p4}
+\end{equation}
+Ordinarily the time-sample interval  $ \Delta \tau $  for the output-migrated
+section is chosen equal to the time-sample rate
+of the input data (often 4 milliseconds).
+Thus, choosing the depth  $ \Delta z = v \Delta \tau $,
+the downward-extrapolation operator for a single time unit is
+\begin{equation}
+C\eq
+\exp  \left\{ \  - \,i \, \omega \  \Delta \tau\,\sqrt{
+1 \ -\  \left( { v\,k_x   \over \omega } \right)^2 }
+\ \ \right\}
+\label{eqn:3p5}
+\end{equation}
+Data will be multiplied many times by  $C$,  thereby downward
+continuing it by many steps of  $\Delta \tau$.
+\par
+Next is the task of imaging.
+At each depth an inverse Fourier transform is followed
+by selection of its value at  $t = 0$.
+(Reflectors explode at  $t=0$).
+Luckily, only the Fourier transform at one point,  $t = 0$, is needed, so
+that is all that need be computed.
+The computation is especially easy since the value at  $t = 0$  is merely a
+summation of each  $ \omega $  frequency component.  (This may be seen
+by substituting  $t=0$  into the inverse Fourier integral).  Finally,
+inverse Fourier transform  $ k_x $  to  $x$.
+The migration process,
+computing the image from the upcoming wave  $u$,
+may be summarized in the following pseudo code:
+
+\def\eq{\quad =\quad}
+
+$$\vbox{
+\begin{tabbing}
+  $U(\omega, k_x, \tau = 0) = FT[u(t, x)]$                   \\
+  For \= $\tau = \triangle\tau, 2\triangle\tau$,
+         \ldots, end of time axis on seismogram   \\
+      \> For all \= $k_x$                        \\
+      \>         \> For all \= $\omega$            \\
+      \>         \>        \> $C = $exp$(-i\omega \triangle
+            \tau \sqrt{1 - v^2 k_x^2/ \omega^2}$   \\
+      \>         \>        \> $U(\omega, k_x, \tau) = 
+			       U(\omega, k_x, \tau - \Delta\tau ) \ast C$  \\
+      \> For all \= $k_x$                         \\
+      \>         \> Image$ (k_x, \tau) = 0$.        \\
+      \>         \> For all \= $\omega$            \\
+      \>         \>        \> Image$(k_x, \tau) = 
+			      $Image$(k_x, \tau) + U(\omega, k_x, \tau)$   \\
+      \> image$(x, \tau) = FT[$Image$(k_x, \tau)]$    \\
+\end{tabbing}
+}$$
+
+This pseudo code Fourier transforms a wavefield
+observed at the earth's surface $\tau =0$,
+and then it marches that wavefield down into the earth ($\tau>0$)
+filling up a three-dimensional function, $U(\omega, k_x, \tau)$.
+Then it selects $t=0$, the time of the exploding reflectors
+by summing over all frequencies $\omega$.
+(Mathematically,
+this resembles finding the signal at $\omega =0$ by summing over all $t$).
+
+\par
+Turning from pseudocode to real code,
+an important practical reality
+is that computer memories are not big enough
+for the three-dimensional function $U(\omega, k_x, \tau)$.
+But it is easy to intertwine the downward continuation
+with the summation over $\omega$
+so a three-dimensional function need not be kept in memory.
+This is done in the real code in subroutine {\tt phasemig()}.
+\progdex{phasemig}{migration}
+An aspect of the computation that was hidden in the pseudo code
+that you can see in the real code
+is that we must also handle negative frequencies.
+When doing so, we use the signum function
+$\sgn(\omega ) =\omega /|\omega |$ to choose the sign of $k_z$
+so that the sign of $k_z$ is always opposite that of $\omega$.
+
+\par
+Inverse migration (modeling) proceeds in much the same way.
+Beginning from an upcoming wave that is zero at great depth,
+the wave is marched upward in steps
+by multiplication with  $\exp ( i \, k_z \, \Delta \, z )$.
+As each level in the earth is passed,
+exploding reflectors from that level are added into the upcoming wave.
+Pseudo code for modeling the upcoming wave  $u$  is
+
+$$\vbox{
+\begin{tabbing}
+Image$(k_x, z) = FT[$image$(x, z)]$    \\
+For \= all $\omega$ and all $k_x$    \\
+    \> $U(\omega, k_x) = 0$.         \\
+For all $\omega$ \{                  \\
+For all $k_x$ \{                     \\
+For $z = z_{\rm max}, z_{\rm max} -\triangle z, z_{\rm max} -2\triangle z
+         $, \ldots, $0$ \{           \\
+    \> $C = \exp(+i\triangle z\omega\sqrt{v^{-2} -
+            {k_x}^2/\omega^2}$          \\
+    \> $U(\omega, k_x) = U(\omega, k_x) \ast C $     \\
+    \> $U(\omega, k_x) = U(\omega, k_x)  + $Image$(k_x, z)$     \\
+    \> \} \} \}                      \\
+$u(t, x) = FT[U(\omega, k_x)]$       \\
+\end{tabbing}
+}$$
+
+Some real code for this job is in subroutine {\tt phasemod()}.
+\progdex{phasemod}{diffraction}
+
+\par
+The positive sign in the complex exponential is a combination of two negatives,
+the {\em  up}
+coming wave and the {\em  up}ward extrapolation.
+The three loops on  $\omega$, $k_x$, and  $z$  are interchangeable.
+When the velocity  $v$  is a constant function of depth the program
+can be speeded by moving the computation
+of the complex exponential  $C$  out of the inner loop on  $z$.
+
+\section{THE STOLT METHOD}
+\par
+On most computers the Stolt [1978] method of migration is the fastest one---by
+a wide margin.
+For many applications, this will be its most important attribute.
+For a constant-velocity earth
+it incorporates the Huygens wave source exactly
+correctly.
+Like the other methods, this migration method can be reversed and made
+into a modeling program.
+One drawback,
+a matter of principle, is that
+the Stolt method does not handle depth variation in velocity.
+This drawback is largely offset in practice by an
+approximate correction that uses an axis-stretching procedure.
+A practical problem is the
+periodicity of all the Fourier transforms.
+In principle this is no problem at all, since it can be solved
+by adequately 
+surrounding the data by zeroes.
+\par
+A single line sketch of the Stolt method is this:
+$$
+p(x,t) \ \ \rightarrow \ \  P(k_x , \omega ) \ \  \rightarrow \ \ 
+P '  ( k_x ,k_z \ =\  \sqrt{ \omega^2 / v^2 \ -\  k_x^2 } )
+\ \  \rightarrow \ \  p'(x,z)
+$$
+\par
+To see why this works, begin with the input-output relation for
+downward extrapolation of wavefields:
+\begin{equation}
+P( \omega , k_x , z ) \ \ =\ \  e^{ i\,k_z z } \  P( \omega , k_x , z = 0 )
+\label{eqn:3p6}
+\end{equation}
+Perform a two-dimensional inverse Fourier transform:
+\begin{equation}
+p(t,x,z) \ \ =\ \  \int \int \  e^{ i\,k_x x - i \omega t + i\,k_z z } \ 
+P( \omega , k_x , 0 ) \  d \omega \  dk_x
+\end{equation}
+Apply the idea that the image at  $(x,z)$  is
+the exploding-reflector wave at time  $t = 0$:
+\begin{equation}
+\hbox{Image} (x,z) \ \ =\ \ 
+\int \int \  e^{ i\,k_x x } \ 
+e^{ i\,k_z ( \omega , k_x )\, z } \ 
+P( \omega , k_x , 0 ) \  d \omega \  dk_x
+\label{eqn:3p7}
+\end{equation}
+\par
+Equation (\ref{eqn:3p7}) gives the final image,
+but it is in an unattractive form,
+since it implies that a two-dimensional integration 
+must be done for each and every  $z$-level.
+The Stolt procedure converts the
+three-dimensional calculation thus implied by (\ref{eqn:3p7}) to
+a single two-dimensional Fourier transform.
+\par
+So far nothing has been done to specify an
+{\em  upcoming}
+wave instead of a downgoing wave.
+The direction of the wave is defined by
+the relationship of  $z$  and  $t$   that is required
+to keep the phase constant in the expression  exp$(-i \omega t \ +\  ik_z z )$.
+If  $ \omega $  were always positive, then  $+k_z $  would
+always refer to a downgoing wave and  $-k_z $  to an upcoming wave.
+Negative frequencies  $ \omega $  as well as positive frequencies are needed
+to describe waves that have real (not complex) values. 
+So the proper description for a downgoing wave is that the signs
+of  $ \omega $  and  $ k_z $  must be the same.
+The proper description for an upcoming wave is the reverse.
+With this clarification the integration variable in (\ref{eqn:3p7})
+will be changed from  $ \omega $  to  $ k_z $.
+\begin{eqnarray}
+ \omega \ \  & =& \ \ 
+-\,\sgn (k_z ) \ v \sqrt {  k_x^2 \ +\  k_z^2  }
+\label{eqn:3p8a}
+\\
+{ d \omega \    \over  d k_z } \ \  & =& \ \ 
+-\,\sgn (k_z ) \  v \  { k_z   \over  \sqrt { k_x^2 \ +\  k_z^2 } }
+\label{eqn:3p8b}
+\\
+{ d \omega \    \over  d k_z } \ \  & = &\ \ 
+	{-\,v | k_z |  \over  \sqrt { k_x^2 \ +\  k_z^2 } }
+\label{eqn:3p8c}
+\end{eqnarray}
+Put (\ref{eqn:3p8a}),
+(\ref{eqn:3p8b}) and (\ref{eqn:3p8c}) into (\ref{eqn:3p7}),
+and include also a minus sign so that
+the integration on  $ k_z $  goes from minus infinity
+to plus infinity as was the integration on  $ \omega $.
+\begin{equation}
+\hbox{Image}(x,z) \eq
+\int \int  e^{ ik_z z + ik_x x } \,
+\left\{ \  
+P [ \omega ( k_x , k_z ) , k_x , 0 ] \,
+{ v | k_z |   \over   \sqrt { k_x^2 + k_z^2 } } \, \right\}
+\, dk_z \, dk_x
+\label{eqn:3p9}
+\end{equation}
+Equation (\ref{eqn:3p9}) states the result as a two-dimensional inverse Fourier
+transform.
+The Stolt migration method is a direct implementation of (\ref{eqn:3p9}).
+The steps of the algorithm are
+\par
+\begin{itemize}
+\item
+Double 
+Fourier transform data from  $p(t,x,0)$  to  $P( \omega , k_x , 0)$.
+\item
+Interpolate  $P$  onto a new mesh so that it is a
+function of  $ k_x $  and  $ k_z $.
+Multiply  $P$  by the scale factor (which has the
+interpretation  $ \cos \, \theta $).
+\item
+Inverse Fourier transform to  $(x,z)$-space.
+\end{itemize}\par\noindent
+\par
+Samples of Stolt migration of impulses are shown in Figure~\ref{fig:stolt}. 
+\activeplot{stolt}{width=6in}{ER}{
+	Response of Stolt method to data with impulses.
+	Semicircles are seen, along with computation artifacts.
+	}
+You can see the expected semicircular smiles.
+You can also see a semicircular frown
+hanging from the bottom of each semicircle.
+The worst frown is on the deepest spike.
+The semicircular mirrors have centers
+not only at the earth's surface  $z=0$  but
+also at the bottom of the model  $z=z_{\rm max}$.
+It is known that these frowns
+can be suppressed by interpolating more carefully.
+(Interpolation is the way you convert from a uniform mesh in  $\omega$,
+to a uniform mesh in  $k_z$).
+Interpolate with say a
+{\em  sinc}
+function instead of a linear interpolator.
+A simpler alternative is to stay away from the bottom of the model,
+i.e. pad with lots of zeroes.
+
+\activesideplot{stolt4}{width=3in}{ER}{
+	Periodicity of the output of the Stolt migration program.
+	}
+
+\par
+It seems that an extraordinary amount of zero padding
+is required on the time axis.
+To keep memory requirements reasonable,
+the algorithm can be reorganized as described in an exercise.
+Naturally, the periodicity in  $x$  also requires
+padding the $x$-axis with zeroes.
+
+\par
+Below is a subroutine for Stolt migration.
+Its input is assumed to be data after 2-D Fourier transformation
+to $(\omega ,k_x)$-space,
+and its output is the image in 
+to $(k_z, k_x)$-space,
+so it needs a final transformation to $(z,x)$-space.
+\progdex{stoltmig}{migration}
+{\tt stoltmig()} uses the linear interpolation routine
+\texttt{cinterp1()} \vpageref{/prog:cinterp1}  %XXXXX
+and the signum function $\sgn(x) = x/|x|$ done by routine
+\texttt{signum()} \vpageref{/prog:signum}.
+In {\tt stoltmig()} I have omitted
+the theoretically required $\cos\theta$ multiplication.
+This angle-dependent scaling can be left as an exercise.
+The effect of such an angle-dependent multiplier
+is to scale the signal amplitude along the hyperbola
+according to the local slope of the hyperbola.
+\progdex{cinterp1}{interpolation}
+\progdex{signum}{signum}
+
+\section{INFLUENCES ON MIGRATION QUALITY}
+Several things can degrade of the quality of a migrated image.
+Some, such as spatial aliasing and velocity uncertainty
+affect all migration methods.
+Other quality differences stem from the migration method.
+
+\subsection{Spatial aliasing concept}
+\par
+{\em 
+Spatial aliasing
+}
+means insufficient sampling of the data along the space axis.
+This difficulty is so universal, that all migration methods
+must consider it.
+\par
+Data should be sampled at more than two points per wavelength.
+Otherwise the wave arrival direction becomes ambiguous.
+Figure~\ref{fig:alias} shows synthetic data that is
+sampled with insufficient density along the $x$-axis.
+\activesideplot{alias}{width=3.0in}{ER}{
+	Insufficient spatial sampling of synthetic data.
+	To better perceive the ambiguity of arrival angle,
+	view the figures at a grazing angle from the side.
+	}
+You can see that the problem becomes more acute at high frequencies 
+and steep dips.
+\par
+There is no generally-accepted, automatic method for migrating
+spatially aliased data.
+In such cases, human beings may do better than machines,
+because of their skill in recognizing true slopes.
+When the data is adequately sampled, however, computer migration
+based on the wave equation gives better results than manual methods.
+Contemporary surveys are usually adequately sampled along the
+line of the survey, but there is
+often difficulty in the perpendicular direction.
+\par
+The hyperbola-sum-type methods run the risk 
+of the migration operator itself becoming spatially aliased.
+This should be avoided by careful implementation.
+The first thing to realize is that you should be
+{\em  integrating}
+along a hyperbolic trajectory.
+A summation incorporating only one point per trace is a poor approximation.
+It is better to incorporate more points,
+as depicted in Figure~\ref{fig:lineint}. 
+\activesideplot{lineint}{width=3in}{ER}{
+	For a low-velocity hyperbola,
+	integration will require more than one point per channel.
+	}
+The likelihood of getting an aliased operator
+increases where the hyperbola is steeply sloped.
+In production examples an aliased operator often stands
+out above the sea-floor reflection,
+where---although the sea floor may be flat---it
+acquires a noisy precursor due to the steeply flanked hyperbola
+crossing the sea floor.
+
+\subsection{Sensitivity of migration to velocity error}
+\par
+Figure~\ref{fig:sensitive} shows how
+the migration impulse response depends on velocity.
+\activeplot{sensitive}{height=1.5in}{NR}{
+	Velocity error sensitivity increases with angle up to $90^\circ$.
+	Migration of a data impulse as a function of velocity.
+	Three possible choices of constant velocity
+	are shown superposed on one plane.
+	}
+Recall that migrated data is ordinarily displayed as a {\em  time} section.
+Arbitrary velocity error makes no difference for horizontal bedding.
+\par
+Different people have different accuracy criteria.
+A reasonable criterion is that the positioning error of the energy
+in the semicircles should be less than a half-wavelength.
+For the energy moving horizontally,
+the positioning error is simply related to the dominant period
+$\Delta T$  and the travel time  $T$.
+The ratio  $T/ \Delta T$  is rarely observed to exceed 100.
+This 100 seems to be a fundamental observational parameter
+of reflection seismology in sedimentary rock.
+(Theoretically, it might be related to the ``$Q$'' of sedimentary rock
+or it may relate to generation of chaotic internal multiple reflections.
+Larger values than 100 occur when
+(1) much of the path is in water or (2) at time
+depths greater than about 4 seconds).
+Figure~\ref{fig:senser} compares two nearby migration velocities.
+\activesideplot{senser}{width=3.0in}{NR}{
+	Timing error of the wrong velocity increases with angle.
+	}
+The separation of the curves increases with angle.
+For the separation to be less than a wavelength,
+for $90^\circ$ dip the velocity error must be less than one part in 100.
+For $45^\circ$ migration velocity error could be larger by $\sqrt{2}$. 
+
+\par
+Velocities are rarely known this accurately.
+So we may question the value of migration at wide angles.
+
+\subsection{Subjective comparison and evaluation of methods}
+\par
+The three basic methods of migration described in this section are compared
+subjectively in the following table.
+
+\begin{table}
+\begin{center}
+\begin{tabular}{|p{1.15in}|p{1.15in}|p{1.15in}|p{1.15in}|}
+  \hline
+ & Hyperbola Sum or Semicircle Superpose &
+\multicolumn{1}{c|}{Phase Shift} & 
+\multicolumn{1}{c|} {Stolt}   \\  \hline
+$v(z)$ & \multicolumn{1}{c|}{ray tracing} &
+\multicolumn{1}{c|}{easily} &
+approximately by stretching \\ \hline
+wide angle? & Beware of data alias and operator alias. &
+Beware of data alias. & Beware of data alias. \\ \hline
+correct phase and obliquity? & possible with some effort 
+                               for const $v$ & 
+easy for any $v(z)$ & \multicolumn{1}{c|}{for const $v$}
+                               \\   \hline
+wraparound noise? &\multicolumn{1}{c|}{no} &
+on $x$ &
+on $x$ \\ \hline
+$v(x)$ & Production programs have serious pitfalls. &
+approximately by iteration and interpolation &
+no known program \\ \hline
+side boundaries and irregular spaceing &
+\multicolumn{1}{c|}{excellent} &\multicolumn{1}{c|}{poor}
+&\multicolumn{1}{c|}{poor}   \\  \hline
+Speed &\multicolumn{1}{c|}{slow}
+      &\multicolumn{1}{c|}{average} 
+&\multicolumn{1}{c|}{very fast} \\  \hline
+\end{tabular}
+\end{center}
+\caption{Subjective comparison of three wide-angle migration methods.}
+\end{table}
+
+\par
+The perspective of later chapters
+makes it possible to remark
+on the quality of the wide-angle methods as a group,
+and it is useful to do that now.
+Their greatest weakness is their difficulties with lateral velocity variation.
+Their greatest strength, wide-angle capability, is reduced 
+by the weakness of other links in the
+data collection
+and processing chain, namely:
+\begin{itemize}
+\item
+Shot-to-geophone offset angles are often large but ignored.
+A CDP stack is not a zero-offset section.
+\item
+Why process to the very wide angles seen in the survey line
+when even tiny angles perpendicular to the line are being ignored?
+\item
+Data is often not sampled densely enough to represent steeply dipping data
+without aliasing.
+\item
+Accuracy in the knowledge of velocity is seldom enough to justify
+processing to wide angles.
+\item
+Noise eventually overpowers all echoes,
+say at time $t_{\rm max}$.
+Given a depth of interest,
+the maximum angle is $\cos (z/vt)$.
+For example, imagine oil reservoirs at a time depth of two seconds,
+where data recording stopped at four seconds.
+The implied angle cutoff is at $60^\circ$.
+\end{itemize}
+
+\subsection{Evanescence and ground roll}
+\par
+Completing the physical derivation of the dispersion relation,
+\begin{equation}
+k_x^2 \ +\  k_z^2 \eq { \omega^2   \over  v^2 }
+\label{eqn:4p12}
+\end{equation}
+we can now have a new respect for it.
+It carries more meaning than could have been anticipated
+by the earlier geometrical derivation.
+The dispersion relation was originally regarded
+merely as  $ \sin^2  \theta + \cos^2  \theta  = 1 $
+where  $ \sin  \theta = v  k_x / \omega $.
+There was no meaning in  $ \sin \, \theta $  exceeding unity,
+in other words, in  $ v \, k_x $  exceeding  $ \omega $.
+Now there is.
+There was a hidden ambiguity in two of the previous migration methods.
+Since data could be an arbitrary function in
+the  $(t,x)$-plane, its
+Fourier transform could be an arbitrary function
+in the  $ ( \omega , k_x )$-plane.
+In practice then, there is always energy with an angle sine greater than one.
+This is depicted in Figure~\ref{fig:evtheory}.
+What should be done with this energy?
+\activesideplot{evtheory}{width=2.9in}{NR}{
+	The triangle(s) of reflection
+	energy  $| \omega | > v(z) \, | k_x | $  become narrower
+	with velocity, hence with depth.
+	Ground roll is energy that is propagating at the
+	surface, but evanescent at depth.
+	}
+\par
+When  $v\,k_x$  exceeds  $\omega$, the familiar downward-extrapolation
+expression is better rewritten as
+\begin{equation}
+e^{ \pm \,i\, \sqrt { \omega^2 / v^2 \,-\, k_x^2 } \, z }
+\eq
+e^{ \pm \sqrt { k_x^2 \,-\, \omega^2 / v^2 } \, z }
+\label{eqn:4p13}
+\end{equation}
+This says that the depth-dependence of the physical solution is a growing
+or a damped exponential.
+These solutions are termed
+{\em  evanescent}
+waves.
+In the most extreme
+case,  $ \omega = 0 $, $ k_x $ is real, and  $ k_z = \pm i k_x $.
+For elastic waves, that would be the deformation of
+the ground under a parked airplane.
+Only if the airplane can move faster than the speed of sound in the earth
+will a wave be radiated into the earth.
+If the airplane moves at a subsonic speed the deformation is said to be
+{\em 
+quasi-static.
+}
+\par
+Perhaps a better physical description is 
+a thought experiment with a 
+sinusoidally corrugated sheet.
+Such metallic sheet is sometimes used for roofs or garage doorways.
+The wavelength of the corrugation fixes  $ k_x $.
+Moving such a sheet past your ear at
+velocity  $V$  you would hear a frequency of
+oscillation equal to  $ V \, k_x $,  regardless of whether  $V$  is 
+larger or smaller than the speed of sound in air.
+But the sound you hear would get weaker exponentially with distance from
+the sheet unless it moved very fast,  $ V > v $,  in which case
+the moving sheet would be radiating sound to great distances.
+This is why supersonic airplanes use so much fuel.
+\par
+What should a migration program do with energy that moves
+slower than the sound speed?
+Theoretically, such energy should be exponentially damped in the direction
+going away from the source.
+The damping in
+the offending region of  $ ( \omega , k_x )$-space
+is, quantitatively, extremely rapid.
+Thus, simple exploding-reflector theory predicts that there should be
+almost no energy in the data at these low velocities.
+\par
+The reality is that,
+instead of tiny amounts of energy in the evanescent region
+of $( \omega , k_x )$-space, there is often a great deal.
+This is another breakdown of the exploding-reflector concept.
+The problem is worst with land data.
+Waves that are evanescent in deep, fast rocks of interest
+can be propagating in the low-velocity soil layer.
+This energy is called 
+{\em 
+ground roll.
+}
+Figure~\ref{fig:evdata} shows an example.
+\activesideplot{evdata}{width=3in}{ER}{
+	Florida shallow marine profile, exhibiting
+	ground roll with frequency dispersion. (Conoco, Yedlin)
+	}
+This data is not a zero-offset section.
+The shot is on the left, and the traces to the right are from
+geophones at increasing distances from the shot.
+First draw a line on the figure going through origin
+and at a slope of the water velocity, 1.5 km/sec.
+Steeper slopes are slower surface waves.
+Geological events have lesser slopes.
+Like the surface of the earth, which varies greatly from place to place,
+the immediate subsurface which controls
+the ground roll varies substantially.
+So although Figure~\ref{fig:evdata} is a nice example,
+no example can really be typical.
+In this figure there are two types of ground roll,
+one at about half of water velocity, and a stronger one at about
+a quarter of water velocity.
+The later and stronger one shows an interesting feature known as
+{\em 
+frequency dispersion.
+}
+Viewing the data from the side, you should be able to notice that
+the high frequencies arrive before the low frequencies.
+\par
+Ground roll is unwanted noise since its exponential decay effectively prevents
+it from being influenced by deep objects of interest.
+In practice, energy in the offending region of $ ( \omega , k_x )$-space
+should be attenuated.
+A mathematical description is to say that the composite mapping from
+model space to data space and back to model space again is
+not an identity transformation but an idempotent transformation.
+
+\begin{exer}
+\item
+Why does \texttt{phasemig()} \vpageref{/prog:phasemig} use a negative sign on $k_z$
+whereas \texttt{phasemod()} \vpageref{/prog:phasemod} uses a positive sign
+even though both
+are dealing with {\em  upcoming} waves?
+\item
+The wave modeling program sketch assumes that the exploding reflectors
+are impulse functions of time.
+Modify the program sketch for wave modeling to include
+a source waveform  $s(t)$.
+\item
+The migration program sketch allows the velocity to vary with depth.
+However the program could be speeded considerably when the velocity
+is a constant function of depth.
+Show how this could be done.
+\item
+Define the program sketch for the inverse to the Stolt algorithm---that is,
+create synthetic data from a given model.
+\item
+The Stolt algorithm can be reorganized
+to reduce the memory requirement
+of zero padding the time axis.
+First Fourier transform  $x$  to  $k_x$.
+Then select, from the $(t,k_x )$-plane of data,
+vectors of constant  $k_x$.
+Each vector can be moved into the space of a long vector, then
+zero padded and interpolated.
+Sketch the implied program.
+\item
+Given seismic data that is cut off at four seconds,
+what is the deepest travel time depth from which 80$^\circ$ dips
+can be observed?
+\end{exer}
+
+\section{THE PARAXIAL WAVE EQUATION}
+
+\par
+The scalar wave equation, unlike Fourier equations,
+allows arbitrary spatial variation in density and velocity.
+Because of this you might expect that it would be used directly in
+the manufacture of migrated sections.
+But it is used little for migration, and
+we will first review why this is so.
+Then we will meet the
+{\em 
+paraxial wave equation,
+}
+which is the basis for most production migration.
+\par
+Philosophically, the paraxial wave equation is an intermediary
+between the simple concepts of rays and plane waves
+and deeper concepts embodied in the wave equation.
+(The paraxial wave equation is also called the
+{\em  single-square-root} equation,
+or a {\em  parabolic} wave equation).
+The derivation of the parabolic wave equation
+does not proceed from simple concepts of classical physics.
+Its development is more circuitous,
+like the Schroedinger equation of quantum physics.
+You must study it for a while to see why it is needed.
+When I introduced the parabolic wave equation to seismic calculations in 1970,
+it met with considerable suspicion.
+Fortunately for you, 
+years of experience have enabled me to do a better job of explaining it,
+and fortunately for me,
+its dominance of the industrial scene
+will give you the interest to persevere.
+\par
+The paraxial equation will be introduced by means of Fourier methods.
+Fourier methods are incompatible with space-variable coefficients.
+Since we want to incorporate spatial variations in velocity,
+this limitation is ultimately to be avoided,
+so after getting the paraxial equation in the Fourier
+domain,  $ik_z$  is replaced by  $\partial / \partial z$,
+and  $ik_x$  is replaced by  $\partial / \partial x$.
+Then, being in the space domain,
+the velocity can be space-variable.
+The result is a partial differential equation
+often solved by the finite-differencing method.
+This procedure turns out to be valid,
+but new students of migration
+understandably regard it with misgiving.
+Thus, the final part of this section is a derivation of the
+paraxial wave equation which makes no use of Fourier methods.
+
+\subsection{Why the wave equation is rarely used for migration}
+\par
+Life would be simpler if migration could be done with the
+scalar wave equation instead of the paraxial equation.
+Indeed, migration can be done with the scalar wave equation,
+and there are some potential advantages (Hemon [1978],
+Kosloff and Baysal [1983]).
+But more than 99\% of current industrial migration is done with
+the paraxial equation.
+\par
+The main problem with the scalar wave equation is that it
+will generate unwanted internal multiple reflections.
+The exploding-reflector concept cannot deal with multiple reflections.
+Primary reflections can be modeled with only upcoming waves,
+but multiple reflections involve both up and downgoing paths.
+The multiple reflections observed in real life are completely different
+from those predicted by the exploding-reflector concept.
+For the sea-floor multiple reflection,
+a sea-floor two-way travel-time depth
+of  $t_0$  yields sea-floor multiple reflections
+at times  $2t_0 , \ 3t_0 , \ 4t_0 , ...$.
+In the exploding-reflector conceptual model,
+a sea-floor one-way travel-time depth
+of  $t_0$  yields sea-floor multiple reflections
+at times  $3t_0 , \ 5t_0 , \ 7t_0 , ...$.
+In building a telescope, microscope, or camera, the designer
+takes care to suppress backward reflected light because
+it creates background noise on the image.
+Likewise, in building a migration program we do not
+want to have energy moving around that does not contribute
+to the focused image.
+The scalar wave equation
+with space-variable coefficients will generate such energy.
+This unwanted energy 
+is especially troublesome if it is coherent and migrates
+to a time when primaries are weak.
+It is annoying, as the reflection of a bright window
+seen on a television screen is annoying.
+So if you were trying to migrate with the scalar wave equation,
+you would make the velocity as smooth as possible.
+\par
+Another difficulty of imaging with the scalar wave equation
+arises with evanescent waves.
+These are the waves that are exponentially growing or decaying with depth.
+Nature extrapolates waves forward in time,
+but we are extrapolating them in depth.
+Growing exponentials can have tiny sources, even numerical round-off, and
+because they grow rapidly, some means must be found to suppress them.
+\par
+A third difficulty of imaging with the scalar wave equation
+derives from initial conditions.
+The scalar wave equation has a second depth $z$-derivative.
+This means that two boundary
+conditions are required on the $z$-axis.
+Since data is recorded at  $z\,=\,0$, it seems natural that these 
+boundary conditions should
+be knowledge of  $P$  and  ${\partial P}/{\partial z}$  at  $\,z=\,0$.
+But  ${\partial P}/{\partial z}$  isn't recorded.
+\par
+Luckily, in building an imaging device that operates wholly
+within a computer, we have ideal materials to work with,
+i.e., reflectionless lenses.
+Instead of the scalar wave equation of the real world we have the
+paraxial wave equation.
+
+\subsection{Fourier derivation of the paraxial wave equation}
+\par
+Start from the dispersion relation of the scalar wave equation:
+\begin{equation}
+k_x^2 \ \ +\ \  k_z^2 \ \eq\  {\omega^2  \over v^2}
+\label{eqn:5p1}
+\end{equation}
+Take a square root.
+\begin{equation}
+k_z \eq \pm \ 
+\sqrt {  {\omega^2  \over v^2} \ \ -\ \  k_x^2     }
+\label{eqn:5p2}
+\end{equation}
+The simple act of selecting the minus sign in (\ref{eqn:5p2})
+includes the upcoming waves
+and eliminates the downgoing waves.
+Equation (\ref{eqn:5p1}) is the three-dimensional Fourier transform of
+the scalar wave equation.
+Inverse transforming (\ref{eqn:5p2}) will give us an equation for
+upcoming (or downgoing) waves only, without the other.
+Inverse Fourier transformation over a dimension is just a matter
+of selecting one or more of the following substitutions:
+\begin{eqnarray}
+{\partial \   \over \partial t} &=& -\,i\,\omega
+\label{eqn:5p3a}
+\\
+{\partial \   \over \partial x} &=& \ \  i\,k_x
+\label{eqn:5p3b}
+\\
+{\partial \   \over \partial z} &=& \ \  i\,k_z
+\label{eqn:5p3c}
+\end{eqnarray}
+After inverse transformation over  $z$  there is a differential
+equation in  $z$  in which the velocity may be taken  to be $z$-variable.
+Likewise for  $x$.
+Any equation resulting from any of the substitutions of (\ref{eqn:5p3a}),
+(\ref{eqn:5p3b}) and (\ref{eqn:5p3c}) into
+(\ref{eqn:5p2}) is called a paraxial equation.
+Here we will go into great detail about the
+meaning of these equations.
+Before beginning this interpretation
+the paraxial wave equation will be derived
+without the use of Fourier transformation.
+Besides giving a clear path to the basic migration equation,
+this derivation also gives a better understanding
+of what the equation really does,
+and how it differs from the scalar wave equation.
+
+\subsection{Snell waves}
+\par
+It is natural to begin studies of waves
+with equations that describe plane waves
+in a medium of constant velocity.
+However, in reflection seismic surveys the velocity
+contrast between shallowest and deepest
+reflectors ordinarily exceeds a factor of two.
+Thus depth variation of velocity is almost always included
+in the analysis of field data.
+Seismological theory needs to consider waves
+that are just like plane waves except that they bend
+to accommodate the velocity stratification  $v(z)$.
+Figure~\ref{fig:airplane} shows this in an idealized geometry:
+waves radiated from the horizontal flight of a supersonic airplane.
+\activeplot{airplane}{width=6.0in}{NR}{
+	Fast airplane radiating a sound wave into the earth.
+	From the figure you can deduce that
+	the horizontal speed of the wavefront
+	is the same at depth  $z_1$  as it is at depth  $z_2$.
+	This leads (in isotropic media) to Snell's law.
+	}
+The airplane passes location $x$ at time $t_0(x)$
+flying horizontally at a constant speed.
+Imagine an earth of horizontal plane layers.
+In this model there is nothing to distinguish any point
+on the $x$-axis from any other point on the $x$-axis.
+But the seismic velocity varies from layer to layer.
+There may be reflections, head waves, shear waves,
+and multiple reflections.
+Whatever the picture is, it moves along with the airplane.
+A picture of the wavefronts near the airplane moves along with the airplane.
+The top of the picture and the bottom of the picture both move laterally at
+the same speed even if the earth velocity increases with depth.
+If the top and bottom didn't go at the same speed,
+the picture would become distorted,
+contradicting the presumed symmetry of translation.
+This horizontal speed, or rather its inverse  ${\partial t_0}/{\partial x}$,
+has several names.
+In practical work it is called the
+{\em  stepout.}
+In theoretical work it is called the
+{\em  ray}
+{\em  parameter.}
+It is very important to note that  ${\partial t_0}/{\partial x}$
+does not change with depth,
+even though the seismic velocity does change with depth.
+In a constant-velocity medium, the angle of a wave
+does not change with depth.
+In a stratified medium,
+${\partial t_0}/{\partial x}$  does not change with depth.
+
+\par
+Figure~\ref{fig:frontz} illustrates the differential geometry of the wave.
+\activeplot{frontz}{height=1.8in}{NR}{
+	Downgoing fronts and rays in stratified medium  $v(z)$.
+	The wavefronts are horizontal translations of one another.
+	}
+The diagram shows that
+\begin{eqnarray}
+{\partial t_0 \over \partial x} \ \ \ &=&\ \ \  { \sin \, \theta  \over v }
+\label{eqn:5p4a}
+\\
+{\partial t_0 \over \partial z} \ \ \ &=&\ \ \  { \cos \, \theta  \over v }
+\label{eqn:5p4b}
+\end{eqnarray}
+These two equations define two (inverse) speeds.
+The first is a horizontal speed,
+measured along the earth's surface,
+called the
+{\em 
+horizontal phase velocity.
+}
+The second is a vertical speed, measurable in a borehole, called the
+{\em 
+vertical phase velocity.
+}
+Notice that both these speeds
+{\em  exceed}
+the velocity  $v$  of wave propagation in the medium.
+Projection of wave
+{\em  fronts}
+onto coordinate axes gives speeds larger than  $v$,
+whereas projection of
+{\em  rays}
+onto coordinate axes gives speeds smaller than $v$.
+The inverse of the phase velocities is called the
+{\em  stepout}
+or the 
+{\em  slowness.}
+\par
+Snell's law relates the angle of a wave in one layer with the angle in another.
+The constancy of equation (\ref{eqn:5p4a}) in depth is really just
+the statement of Snell's law.
+Indeed, we have just derived Snell's law.
+All waves in seismology propagate in a
+velocity-stratified medium.  So they cannot be called
+plane waves.  But we need a name for waves that are
+near to plane waves.  A %
+{\em  Snell wave %
+} will be defined to be the generalization of a plane wave
+to a stratified medium  $v(z)$.
+A plane wave that happens to enter a medium
+of depth-variable velocity  $v(z)$  gets changed into a Snell wave.
+While a plane wave has an angle of propagation, a
+Snell wave has instead a %
+{\em  Snell parameter %
+} $p\,=\,{\partial t_0}/{\partial x}$.
+\par
+It is noteworthy that
+Snell's parameter  $p\,=\,{\partial t_0}/{\partial x}$  is directly
+observable at the surface,
+whereas neither  $v$  nor  $\theta$  is directly observable.
+Since  $p\ =\ {\partial t_0}/{\partial x}$  is not only observable,
+but constant in depth, it is customary to use it
+to eliminate  $\theta$  from equations (\ref{eqn:5p4a}) and (\ref{eqn:5p4b}):
+\begin{eqnarray}
+{\partial t_0  \over \partial x} \ \ \ &=&\ \ \ {\sin\,\theta  \over v }\eq p
+\label{eqn:5p5a}
+\\
+{\partial t_0  \over \partial z}\ \ \ &=&\ \ \ 
+{\cos\,\theta  \over v }\eq \sqrt{
+ {1 \over v (z)^2}\ -\ p^2  }
+\label{eqn:5p5b}
+\end{eqnarray}
+\par
+Taking the Snell wave to go through the origin at
+time zero, an expression for the 
+arrival time of the Snell wave at any other location
+is given by
+\begin{eqnarray}
+t(x,z) \ \ \ &=&\ \ \ {\sin\,\theta  \over v }\  x\ +\ \int_0^z\ 
+{\cos\,\theta  \over v }\ d z 
+\label{eqn:5p6a}
+\\
+t(x,z)\ \ \ &=&\ \ \ p\,x\ +\ \int_0^z\ 
+\sqrt{ {1 \over v ( z ) ^2 }\ -\ 
+p^2 } \ \ d z 
+\label{eqn:5p6b}
+\end{eqnarray}
+The validity of (\ref{eqn:5p6b}) is readily checked by
+computing  $\partial t_0 / \partial x$  and  $\partial t_0 / \partial z $,
+then comparing with (\ref{eqn:5p5a}) and (\ref{eqn:5p5b}).
+\par
+An arbitrary waveform  $f(t)$  may be carried by the Snell wave.
+Use (\ref{eqn:5p6a}) and (\ref{eqn:5p6b}) to {\em  define} the time $t_0$ for
+a delayed wave  $f[t-t_0 (x,z)]$  at the location  $(x,z)$.
+\begin{equation}
+\hbox{SnellWave}(t,x,z)\eq f \, \left( \  t\ -\ 
+p\,x\ -\  \int_0^z\ 
+\sqrt{ {1 \over v ( z )^2}\ -\ p^2 } \ \ dz \  \right)
+\label{eqn:5p7}
+\end{equation}
+
+\subsection{Time-shifting equations}
+\par
+An important task is to predict
+the wavefield inside the earth
+given the waveform at the surface.
+For a downgoing plane wave this can be done by
+the time-shifting partial differential equation
+\begin{equation}
+{\partial P(t,z)  \over \partial z} \eq -\ {1 \over v }\ {\partial P(t,z) 
+\over \partial t}
+\label{eqn:5p8}
+\end{equation}
+as may be readily verified by substituting either of the trial solutions
+\begin{eqnarray}
+P(t,z) &=& f \left( \  t\ -\ {z \over v }\  \right)\ \ \ \ \ \ \ \ \ \ \  
+						{\rm for\ constant\ \ }v
+\label{eqn:5p9}
+\\
+P(t,z) &=& f \left( \ t\ -\ \int_0^z\  {dz \over v (z) } \  \right)
+						\ \ \ \ \ \ {\rm for} \ v(z)
+\label{eqn:5p10}
+\end{eqnarray}
+\par
+This also works for nonvertically incident waves
+with the partial differential equation
+\begin{equation}
+{\partial P(t,x,z)  \over \partial z} \eq 
+-\  {\partial t_0  \over \partial z} \  {\partial P(t,x,z)  \over \partial t}
+\label{eqn:5p11}
+\end{equation}
+which has the solution
+\begin{equation}
+P(t,x,z) \eq f ( t\ -\ p\,x\ -\ \int_0^z\ 
+{\partial t_0  \over \partial z} \  dz )
+\label{eqn:5p12}
+\end{equation}
+In interpreting (\ref{eqn:5p11}) and (\ref{eqn:5p12}) recall
+that  $1/({\partial t_0}/{\partial z}$  is the apparent velocity in a borehole.
+The partial derivative of wavefield  $P(t,x,z)$  with respect
+to depth  $z$  is taken at constant  $x$, i.e., the
+wave is extrapolated down the borehole.
+The idea that downward extrapolation can
+be achieved by merely time shifting holds only when a
+{\em  single}
+Snell wave is present; that is, the
+{\em  same}
+arbitrary time function must be seen at all locations.
+\par
+Substitution from (\ref{eqn:5p5a}) and (\ref{eqn:5p5b}) also enables
+us to rewrite (\ref{eqn:5p11}) in the various forms
+\begin{eqnarray}
+{\partial P(t,x,z) \over \partial z}\ \ \ &=&\ \ \ -\ {\cos\,\theta  \over v }\ 
+				{\partial P(t,x,z) \over \partial t}
+\label{eqn:5p13a}
+\\
+{\partial P(t,x,z) \over \partial z}\ \ \ &=&\ \ \ -\  
+				\sqrt{ {1 \over v ( z )^2}\ -\ p^2 }\ \ 
+				{\partial P(t,x,z)  \over \partial t}
+\label{eqn:5p13b}
+\\
+{\partial P(t,x,z)  \over \partial z}\ \ \ &=&\ \ \ - \  
+\sqrt{ {1 \over v(z)^2}\ -\ 
+{ \left( {\partial t_0  \over \partial x}  \right)}^2 } \ \ 
+				{\partial P(t,x,z)  \over \partial t}
+\label{eqn:5p13c}
+\end{eqnarray}
+Equations (\ref{eqn:5p13a}),
+(\ref{eqn:5p13b}) and (\ref{eqn:5p13c}) are paraxial wave equations.
+Since  ${\partial t_0}/{\partial x} = p$  can be measured
+along the surface of the earth,
+it seems that equation (\ref{eqn:5p13c}),
+along with an assumed velocity  $v(z)$  and some observed data  $P(t,x,z=0)$,
+would enable us to determine  $\partial P / \partial z$, which
+is the necessary first step of downward continuation.
+But the presumption was that there was only a single Snell wave
+and not a superposition of several Snell waves.
+Superposition of different waveforms on different Snell paths
+would cause different time functions to be seen at different places.
+Then a mere time shift would not achieve downward continuation.
+Luckily, a complicated wavefield that is variable from place to place
+may be decomposed into many Snell waves,
+each of which can be downward extrapolated
+with the differential equations (\ref{eqn:5p13a}), 
+(\ref{eqn:5p13b}) and (\ref{eqn:5p13c}) or their solution (\ref{eqn:5p12}).
+One such decomposition technique is
+{\em 
+Fourier analysis.
+}
+
+\subsection{Fourier decomposition}
+\par
+Fourier analyzing the function  $f(x,t,z=0)$,  seen on the earth's surface,
+requires the Fourier kernel  $\exp ( -\, i \omega t\,+\,i\,k_x x )$.
+Moving on the earth's surface at an inverse speed
+of  $ {\partial t_0}/{\partial x} \,=\, k_x / \omega $,
+the phase of the Fourier kernel, hence the kernel itself, remains constant.
+Only those sinusoidal components that move at the same speed
+as the Snell wave can have a nonzero correlation with it.
+So if the disturbance is a single Snell wave,
+then all Fourier components vanish
+except for those that satisfy  $p\,=\,k_x / \omega$.
+You should memorize these basic relations:
+
+\begin{equation}
+\label{eqn:5p14}
+\fbox{\rule[-.4cm]{0cm}{1cm}$\displaystyle
+{\strut \partial t_0 \over \partial x}
+\hspace{.2in} =\hspace{.2in}\displaystyle {\strut \sin\theta \over v}
+\hspace{.2in} =\hspace{.2in} p \hspace{.2in}=\hspace{.2in}
+\displaystyle {\strut k_x \over \omega}$}
+\end{equation}
+
+In theoretical seismology a square-root function
+often appears as a result of using
+(\ref{eqn:5p14}) to make a cosine.
+\par
+Utilization of this Fourier domain interpretation
+of Snell's parameter  $p$  enables us to write
+the square-root equations (\ref{eqn:5p13a}), 
+(\ref{eqn:5p13b}) and (\ref{eqn:5p13c}) in an even more useful form.
+But first the square-root equation must be reexpressed in the Fourier domain.
+This is done by replacing the  $\partial / \partial t$  operator
+in (\ref{eqn:5p13a}), (\ref{eqn:5p13b}) and (\ref{eqn:5p13c})
+by $- i \omega$.
+The result is
+\begin{equation}
+{\partial P( \omega , k_x ,z)  \over \partial z} \eq +\ {i \omega} \ 
+\sqrt{
+{1 \over  v(z)^2} \ \ -\ { k_x^2  \over \omega^2}
+ } \ \ P( \omega , k_x ,z)
+\label{eqn:5p15}
+\end{equation}
+At present it is equivalent to specify either the
+differential equation (\ref{eqn:5p15}) or its solution (\ref{eqn:5p12})
+with  $f$  as the complex exponential: 
+\begin{equation}
+P( \omega , k_x ,z)
+ \eq \exp \left( \,  i \omega
+ \int_0^z\ 
+\sqrt{{1 \over v(z)^2}\ -\ {k_x^2  \over \omega^2 }\  } \ \ dz \   \right)
+\label{eqn:5p16}
+\end{equation}
+Later, when we consider lateral velocity variation  $v(x)$,
+the solution (\ref{eqn:5p16}) becomes wrong, whereas
+the differential equation (\ref{eqn:5p13c}) is a valid description of any
+{\em  local}
+plane-wave behavior.
+But before going to lateral velocity gradients
+we should look more carefully at vertical velocity gradients.
+
+\subsection{Velocity gradients}
+\par
+Inserting the Snell wavefield expression into
+the scalar wave equation, we discover that
+our definition of a Snell wave does not
+satisfy the scalar wave equation.
+The
+discrepancy arises only in the presence
+of velocity gradients.
+In other words, if there is a shallow constant
+velocity  $v_1$  and a deep
+constant velocity  $v_2$, the
+equation is satisfied everywhere except where  $v_1$  changes
+to  $v_2$.
+Solutions to the scalar wave equation must
+show amplitude changes across an interface, because
+of transmission coefficients.
+Our definition of a Snell wave
+is a wave of constant amplitude with depth.
+The paraxial wave equation could be modified
+to incorporate a transmission coefficient effect.
+The reason it rarely is modified may be the same reason
+that density gradients are often ignored.
+They add clutter to
+equations while their contribution to better results---namely,
+more correct amplitudes and possible tiny phase shifts---has marginal utility.
+Indeed, if they are included, then other deeper questions should
+also be included, such as the question, why
+use the acoustic equation instead of various other 
+forms of scalar elastic equations?
+\par
+Even if the paraxial wave equation were modified
+to incorporate a transmission coefficient effect,
+its solution would still fail to satisfy the scalar wave equation
+because of the absence of the reflected wave.
+But that is just fine, because it is the paraxial equation,
+with its reflection-free lenses, that is desired for data processing.
+
+\begin{exer}
+\item
+Devise a mathematical expression for a plane wave
+that is an impulse function of time with a propagation angle of 15$^\circ$
+from the vertical $z$-axis in the plus  $z$  direction.
+Express the result in the domain of
+\item[{}]
+(a)$\ \ (t,x,z)$
+\item[{}]
+(b)$\ \ ( \omega ,x,z)$
+\item[{}]
+(c)$\ \ ( \omega , k_x , z)$
+\item[{}]
+(d)$\ \ ( \omega ,p,z)$
+\item
+Find an amplitude function  $A(z)$  which, when multiplied
+by $f$ in equation (\ref{eqn:5p12}), yields an approximate solution
+to the scalar wave equation for stratified media  $v(z)$.
+\end{exer}
+
+
+
+
+
+
+
+
+
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                        

@@ -1,0 +1,256 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Synthesizing the Snell wave experiment</TITLE>
+<META NAME="description" CONTENT="Synthesizing the Snell wave experiment">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node23.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html286"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html295"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node23.html">What's wrong with Snell</A>
+<B> Up:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">SNELL WAVES AND SKEWED</A>
+<B> Previous:</B> <A NAME="tex2html287"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node21.html">Muting and data recording</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+Synthesizing the Snell wave experiment</A>
+</H2>
+<P><P>
+Let us synthesize a downgoing Snell wave with field data,
+then imagine how the upcoming wave will look and how
+it will carry to us information about the subsurface.
+<P><P>
+Slant stacking will take the survey line data  <I>P</I>(<I>s</I>,<I>g</I>,<I>t</I>), which is a function
+of shot location  <I>s</I>, geophone location  <I>g</I>, and travel time  <I>t</I>,
+and sum over the shot dimension, thereby
+synthesizing the upcoming wave  <I>U</I>(<I>g</I>,<I>t</I>),  which should have been
+recorded from a downgoing Snell wave.
+This should be the case even though
+there may be lateral velocity variation and multiple reflections.
+<P><P>
+The summation process is confusing
+because three different kinds of time are involved:
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>t</I></TD>
+<TD ALIGN="LEFT" NOWRAP>=&nbsp;&nbsp;</TD>
+<TD ALIGN="LEFT">travel time in the point-source field
+experiments.</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>t</I>'</TD>
+<TD ALIGN="LEFT" NOWRAP>=</TD>
+<TD ALIGN="LEFT"><IMG WIDTH="112" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img69.gif"
+ ALT="$t\ -\ p(g - s)\ =\ $"> interpretation time.
+The shallowest reflectors are seen just after
+<IMG WIDTH="49" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img70.gif"
+ ALT="$\ t'\ =\ 0$">.</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><IMG WIDTH="43" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img71.gif"
+ ALT="$t_{\rm pseudo}$">&nbsp;&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>=</TD>
+<TD ALIGN="LEFT">time in the Snell pseudoexperiment
+with a moving source.</TD>
+</TR>
+</TABLE></DIV>
+<P><P>
+Time in the pseudoexperiment in a horizontally layered earth
+has the peculiar characteristic that the further you move out the geophone axis,
+the later the echoes will arrive.
+Transform directly from the field experiment time  <I>t</I> to
+interpretation time  <I>t</I>' by
+<A NAME="eqn:3p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p1">&#160;</A><IMG WIDTH="343" HEIGHT="21"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img72.gif"
+ ALT="\begin{displaymath}
+t' \eq t_{\rm pseudo}\ -\ \,p\, x \eq t\ -\ p ( g \ -\ s )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:snellwave">11</A> depicts a downgoing Snell wave.
+<P><CENTER>
+<A NAME="fig:snellwave">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/snellwave.gif" height=150 ALT = "snellwave"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/snellwave.gif">snellwave</A>
+<BR>
+Figure 11</STRONG> 
+	Wavefront of a Snell wave that reflects from two layers, carrying
+	information back up to  <I>g<SUB>1</SUB></I>.
+<P>
+<BR>
+ <A HREF="../Gif/snellwave_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:cspss">12</A> shows a hypothetical common-geophone gather,
+which could be summed to simulate the Snell wave seen at
+location <I>g<SUB>1</SUB></I> in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:snellwave">11</A>.
+The lateral offset of  <I>B</I> from  <I>C</I> is identical in 
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:snellwave">11</A>
+with that in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:cspss">12</A>
+(at two places in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:cspss">12</A>.
+<P><CENTER>
+<A NAME="fig:cspss">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/cspss.gif" height=322 ALT = "cspss"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/cspss.gif">cspss</A>
+<BR>
+Figure 12</STRONG> 
+	On the left is a common-geophone gather at  <I>g<SUB>1</SUB></I> over
+	two flat reflectors.
+	In the center the data is shifted by linear moveout in preparation
+	for the generation of the synthetic Snell wave by summation over shots.
+	On the right is shown the Snell wave trace recorded at geophone  <I>g<SUB>1</SUB></I>.
+	A Snell wave seismic section consists of many
+	side-by-side traces like  <I>g<SUB>1</SUB></I>.
+<P>
+<BR>
+ <A HREF="../Gif/cspss_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Repeating the summation for all geophones synthesizes an upcoming wave
+from a downgoing Snell wave.
+<P><P>
+The variable  <I>t</I>' may be called an interpretation coordinate,
+because shallow reflectors are seen just after  <I>t</I>'    =  0,
+and horizontal beds give echoes that arrive with no horizontal stepout,
+unlike the pseudo-Snell wave.
+For horizontal beds, the detection of lateral location
+depends upon lateral change in the reflection coefficient.
+In Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:snellwave">11</A>,
+the information about the reflection strength at <I>B</I> is
+recorded rightward at  <I>g<SUB>1</SUB></I> instead of being
+seen above  <I>B</I>,  where it would be on conventional stack.
+The moving of received data to an appropriate lateral location is
+thus an additional requirement for full interpretation.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html#fig:interpcoord">13</A>
+shows the same two flat layers as figures 1 and 2,
+but there are also anomalous reflection coefficients
+at points  <I>A</I>,  <I>B</I>, and  <I>C</I>.
+<P><CENTER>
+<A NAME="fig:interpcoord">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/interpcoord.gif" width=450 ALT = "interpcoord"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/interpcoord.gif">interpcoord</A>
+<BR>
+Figure 13</STRONG> 
+	Top left is three point scatterers on two reflectors.
+	Top right is the expected Snell wave.
+	Bottom left is the Snell wave after linear moveout.
+	Bottom right is after transform to full interpretation coordinates.
+	At last <I>a</I>, <I>b</I>, and <I>c</I> are located where <I>A</I>, <I>B</I>, and <I>C</I> began.
+<P>
+<BR>
+ <A HREF="../Gif/interpcoord_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Point  <I>A</I> is directly above point  <I>B</I>.
+The path of the wave reflected at  <I>B</I> leads directly to  <I>C</I> and
+thence to  <I>g<SUB>1</SUB></I>.
+Subsequent frames show the diffraction hyperbolas
+associated with these three points.
+Notice that the pseudo-Snell waves reflecting from the flat layers
+step out at a rate  <I>p</I>.
+Hyperbolas from the scatterers  <I>A</I>,  <I>B</I>, and  <I>C</I> come tangent
+to the Snell waves at points  <I>a</I>,  <I>b</I>, and  <I>c</I>.
+Notice that  <I>b</I> and  <I>c</I> lie directly under  <I>g<SUB>1</SUB></I> because
+all are aligned along a raypath with Snell parameter  <I>p</I>.
+The points  <I>A</I>,  <I>B</I>, and  <I>C</I> locate the tops of the hyperbolas
+since the earliest arrival must be directly above the point scatterer,
+no matter what the incident wavefield.
+Converting to the interpretation coordinate  <I>t</I>' in the next frame
+offers the major advantage that arrivals from
+horizontal layers become horizontal.
+But notice that the hyperboloids have become skewed.
+Limiting our attention to the arrivals with little stepout, we find
+information about the anomalous reflection coefficients
+entirely in the vicinities of  <I>a</I>,  <I>b</I>, and  <I>c</I>,
+points which originally lay on hyperbola flanks.
+These points will not have the correct geometrical location,
+namely that of  <I>A</I>,  <I>B</I> and  <I>C</I>, until
+the data is laterally shifted to the left, to,
+say,  <I>g</I>' =<I>g</I>-<I>f</I> ( <I>t</I>'  ).
+Then  <I>a</I> will lie above  <I>b</I>.
+The correct amount of shift  <I>f</I>(<I>t</I>'  ) is a subject that relates 
+to velocity analysis.
+The velocity analysis that pertains to this
+problem will be worked out in the next section.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html286"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html292"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html295"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node23.html">What's wrong with Snell</A>
+<B> Up:</B> <A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">SNELL WAVES AND SKEWED</A>
+<B> Previous:</B> <A NAME="tex2html287"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node21.html">Muting and data recording</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

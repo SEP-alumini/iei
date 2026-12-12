@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Retarded Muir recurrence</TITLE>
+<META NAME="description" CONTENT="Retarded Muir recurrence">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node37.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node35.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node37.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html453"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node35.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html459"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html461"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node37.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html462"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node37.html">Stepping in depth</A>
+<B> Up:</B> <A NAME="tex2html460"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Previous:</B> <A NAME="tex2html454"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node35.html">Viscosity and causality</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00143000000000000000">
+Retarded Muir recurrence</A>
+</H2>
+<P><P>
+The  <I>k</I><SUB><I>z</I></SUB> square root may be computed with the square root function
+in your computer or by Muir's expansion.
+For Fourier domain calculations incorporating causality,
+you must use a complex square root function.
+This will also take care of the
+evanescent region automatically--you no longer have the discontinuity
+between evanescent and nonevanescent regions.
+The square root of a complex number is multivalued,
+so you better first check that your computer
+chooses the phase as described in Figure&nbsp;<A HREF="#fig:kzplane"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Mine did.
+But I found that limited numerical accuracy prevented me from
+achieving strict positivity of the real part of the impedance
+until I replaced the expression  <IMG WIDTH="114" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img144.gif"
+ ALT="$\sqrt{s^2 \,+\, v^2 k^2}\,-\,s$"> by
+its algebraic
+equivalent  <IMG WIDTH="165" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img145.gif"
+ ALT="$v^2 k^2 / ( \sqrt { s^2 \,+\, v^2 k^2} \,+\,s)$">.<P><P>
+For finite differencing we will need the Muir recurrence.
+Let  <I>r<SUB>0</SUB></I> define the cosine of the angle that starts
+the Muir recurrence, often 0<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img20.gif"
+ ALT="$^\circ$"> or 45<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img20.gif"
+ ALT="$^\circ$">.This is another free parameter for optimization.
+This angle is also an angle of exact fit
+for all orders of the recurrence.
+<A NAME="eqn:6p29">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p29">&#160;</A><IMG WIDTH="103" HEIGHT="13"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img146.gif"
+ ALT="\begin{displaymath}
+s \eq - \, i\, \hat \omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(52)</TD></TR>
+</TABLE>
+Starting from  <IMG WIDTH="63" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img147.gif"
+ ALT="$R_0 = r_0 \,s$"> the Muir recursion is
+equation  (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:6p30">53</A>):
+<A NAME="eqn:6p30">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p30">&#160;</A><IMG WIDTH="204" HEIGHT="42"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img148.gif"
+ ALT="\begin{displaymath}
+R_{n+1} \eq s\ +\ { v^2 \, k_x^2 \over s \ +\ R_n }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(53)</TD></TR>
+</TABLE>
+<P><P>
+For a diffraction program we will be evaluating  <IMG WIDTH="67" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img149.gif"
+ ALT="$\exp ( -Rz)$">.Since  <I>R</I> can be proven to have a positive real part,
+the exponential should never grow.
+Finite difference calculations are normally done with retarded time.
+To retard time,  <IMG WIDTH="67" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img149.gif"
+ ALT="$\exp ( -Rz)$"> is expressed as
+<A NAME="eqn:7p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p1">&#160;</A><IMG WIDTH="257" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img150.gif"
+ ALT="\begin{displaymath}
+e^{ -\,R\,z/v } \eq e^{ -\,( R\,-\,s)\,z/v} \ \ e^{ - s\,z/v }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(54)</TD></TR>
+</TABLE>
+As discussed earlier in this chapter,
+you probably don't want the time shift of retardation
+to be associated with viscous effects.
+So you will probably want to downward continue instead with
+<A NAME="eqn:7p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p2">&#160;</A><IMG WIDTH="191" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img151.gif"
+ ALT="\begin{displaymath}
+e^{ -\,[ R( -i \hat \omega ) \,+\, i \hat \omega ]\,z/v } \ \ 
+e^{ + i \omega\,z/v}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(55)</TD></TR>
+</TABLE>
+Notice the signs and distinction of  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> from  <IMG WIDTH="10" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img128.gif"
+ ALT="$ \hat \omega$">.<P><P>
+From equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:6p30">53</A>)
+we see that  <I>R</I>-<I>s</I> should have a positive real part.
+I found that numerical roundoff sometimes prevented it.
+So the Muir recurrence was reorganized to incorporate the retardation.
+Let
+<A NAME="eqn:7p3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p3">&#160;</A><IMG WIDTH="128" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img152.gif"
+ ALT="\begin{displaymath}
+R ' \eq R \ -\ s\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(56)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:6p30">53</A>) becomes
+<A NAME="eqn:7p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p4">&#160;</A><IMG WIDTH="175" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img153.gif"
+ ALT="\begin{displaymath}
+R ' _{n+1} \eq { v^2 \, k_x^2 \over 2\,s \ +\ R ' _n }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(57)</TD></TR>
+</TABLE>
+From Muir's rules,
+you can see that <I>R</I> ' will always have a positive real part
+if we start it that way, so we start it from
+<A NAME="eqn:7p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p5">&#160;</A><IMG WIDTH="168" HEIGHT="45"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img154.gif"
+ ALT="\begin{displaymath}
+{R ' }_1 \eq { v^2 \,k_x^2 \over s\, ( 1 \ +\ r_0 ) }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(58)</TD></TR>
+</TABLE>
+(Combining (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:7p5">58</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:7p3">56</A>)
+gives the same 15<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img20.gif"
+ ALT="$^\circ$"> equation as does (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:6p30">53</A>).)
+Mathematically (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:7p2">55</A>) is identical to
+<A NAME="eqn:7p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p6">&#160;</A><IMG WIDTH="124" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img155.gif"
+ ALT="\begin{displaymath}
+e^{ - \, R ' \, z/v} \ \ e^{ + i \omega \,z/v }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(59)</TD></TR>
+</TABLE>
+but numerically the exponential in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:7p6">59</A>) is assured to decay in <I>z</I>.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html453"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node35.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html459"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html461"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node37.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html462"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node37.html">Stepping in depth</A>
+<B> Up:</B> <A NAME="tex2html460"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Previous:</B> <A NAME="tex2html454"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node35.html">Viscosity and causality</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

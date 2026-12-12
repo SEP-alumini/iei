@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The magic of color</TITLE>
+<META NAME="description" CONTENT="The magic of color">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node3.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node3.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node3.html">Survey of migration technique</A>
+<B> Up:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00101000000000000000">
+The magic of color</A>
+</H2>
+<P><P>
+The first thing we will consider in this chapter is signal strength.
+Echoes get weaker with time.
+This affects the images, and requires compensation.
+<P><P>
+Next, seismic data is colored by filtering.
+This filtering can be done in space as well as time.
+Time-series analysis involves the concept of
+enhancing the signal-to-noise ratio by filtering to suppress
+some spectral regions and enhance others.
+Spectral weighting can also be used on wavefields in
+the space of  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> and  <I>k</I>.
+In the absence of noise,
+wave-equation theory tells us what filters to use.
+Loosely, the wave equation is a filter with a flat amplitude
+response in <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img2.gif"
+ ALT="$( \omega , k)$">-space and a phase response that 
+corresponds to the time delays of propagation.
+The different regions of  <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img2.gif"
+ ALT="$( \omega , k)$">-space have different amounts of noise.
+But the different regions need not all be displayed
+at the strength proposed by the wave equation,
+any more than data must be displayed with  <IMG WIDTH="64" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img3.gif"
+ ALT="$\Delta x = \Delta z$">.<P><P>
+An example of the mixture of filter theory and migration theory
+is provided by the behavior of the spatial Nyquist frequency.
+Because seismic data is often spatially aliased,
+this example is not without practical significance.
+Think of an impulse function with its Nyquist frequency removed.
+The removal has little relative effect on the impulse,
+but a massive <EM>relative </EM> effect on the zeroes surrounding the impulse.
+When migrating an impulse by frequency domain methods,
+spatial frequencies just below the spatial Nyquist are treated
+much differently from frequencies just above it.
+One is treated as left dip, the other as right dip.
+This discontinuity in the spatial frequency domain
+causes a spurious, spread-out response in the space domain
+shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node2.html#fig:hypnoise">1</A>.
+<P><CENTER>
+<A NAME="fig:hypnoise">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/hypnoise.gif" height=262 ALT = "hypnoise"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/hypnoise.gif">hypnoise</A>
+<BR>
+Figure 1</STRONG> 
+	Hyperbola amplified to exhibit surrounding Nyquist noise (top)
+	removed by filtering (bottom).
+<P>
+<BR>
+ <A HREF="../Gif/hypnoise_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/hypnoise_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/hypnoise_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/hypnoise_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/hypnoise_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+The spurious Nyquist noise is readily suppressed,
+not by excluding the Nyquist frequency from the display,
+but by a narrow band filter such as used in the display, namely
+<IMG WIDTH="253" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img4.gif"
+ ALT="$(1\,+\,\cos \, k_x \Delta x ) /(1\,+\,.85\,\cos \, k_x \Delta x ) $">which goes smoothly to zero at the spatial Nyquist frequency.
+This filter has a simple tridiagonal representation in the <I>x</I>-domain.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html99"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html100"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node3.html">Survey of migration technique</A>
+<B> Up:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

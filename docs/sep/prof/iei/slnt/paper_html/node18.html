@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The rho filter</TITLE>
+<META NAME="description" CONTENT="The rho filter">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">SNELL WAVES AND SKEWED</A>
+<B> Up:</B> <A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">SLANT STACK</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node17.html">Reflection coefficients spherical versus</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION001210000000000000000">
+The rho filter</A>
+</H2>
+<P><P>
+In practical work, the  <EM>rho </EM> filter is often ignored
+because it can be absorbed into the rest of the filtering effects
+of the overall data recording and processing activity.
+However, the  <EM>rho </EM> filter is not inconsequential.
+The integrations in the slant stack enhance low frequencies,
+and the  <EM>rho </EM> filter pushes them back to their appropriate level.
+Let us inspect this filter.
+The  <EM>rho </EM> filter has the same spectrum as does the time derivative,
+but their time functions are very different.
+The finite-difference representation of a time derivative is short,
+only  <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img60.gif"
+ ALT="$\Delta t$"> in time duration.
+Because of the sharp corner in the absolute-value function,
+the  <EM>rho </EM> filter has a long time duration.
+The Hilbert kernel  -1/<I>t</I> has a Fourier transform  <IMG WIDTH="53" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img61.gif"
+ ALT="$i\,\sgn( \omega )$">.Notice that <IMG WIDTH="159" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img62.gif"
+ ALT="$\vert \omega \vert = (-i \omega ) \,\times\, i\,\sgn ( \omega ) $">.In the time domain this means that  <I>d</I>/<I>dt</I> (-1/<I>t</I>) = 1/<I>t<SUP>2</SUP></I>,
+so  <IMG WIDTH="143" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img63.gif"
+ ALT="$\ \it\hbox{rho} (t) = 1/t^2+\delta (t)$">.<P><P>
+An alternate view is that the
+<EM>rho </EM> filter
+should be divided into two parts,
+with half going into the forward slant stack
+and the other half into the inverse.
+Then slant stacking would not cause the power spectrum of the data to change.
+An interesting way to divide the  <IMG WIDTH="17" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img51.gif"
+ ALT="$\vert \omega \vert$"> is 
+<IMG WIDTH="113" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img64.gif"
+ ALT="$\vert \omega \vert = \sqrt{-i \omega}\,\sqrt{i \omega }$">.The expression
+<IMG WIDTH="41" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img65.gif"
+ ALT="$\sqrt{-i \omega }$"> has a causal
+time function and  <IMG WIDTH="28" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img66.gif"
+ ALT="$\sqrt{i \omega}$"> has an anticausal one.
+<P><P>
+In practice, slant stack is not so cleanly invertible as 2-D FT,
+so various iteration and optimization techniques are often used.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Assume that  <I>v</I>(<I>z</I>)=const and prove that the width of a Fresnel
+zone increases in proportion to  <IMG WIDTH="18" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img23.gif"
+ ALT="$\sqrt{t}$">.<LI>
+Given  <I>v</I>(<I>z</I>), derive the width of the Fresnel zone as a function of <I>t</I>.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">SNELL WAVES AND SKEWED</A>
+<B> Up:</B> <A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">SLANT STACK</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node17.html">Reflection coefficients spherical versus</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

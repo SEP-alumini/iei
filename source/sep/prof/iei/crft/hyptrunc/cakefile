@@ -1,0 +1,18 @@
+#define IEI
+#define CHAPTER crft
+#define USRLIBS VPLOTLIB
+#include <SEP.defs>
+#define FIGLIST hyptrunc
+
+default&: tube
+
+FIGDIR/hyptrunc.v: hyptrunc.x
+	hyptrunc.x 
+	vppen hyptronic.v rotate=90 | vppen align=lb > junk.hyp
+	mv junk.hyp FIGDIR/hyptrunc.v
+
+clean&: jclean
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

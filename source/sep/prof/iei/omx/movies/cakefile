@@ -1,0 +1,42 @@
+#define IEI
+#define CHAPTER omx
+#define USRLIBS SEPLIB -lsepclass
+#include <SEP.defs>
+#define FIGLIST trick Mfocus15 Mdipplane Mexpandsphere Mzeroslope Mfortyfive Mlateralvel Mcompart Mabsorbside 
+$#define TUBE rpen
+
+#define FIGDIR .
+
+default& : tube
+
+FIGDIR/trick.v: 6a.vr 6b.vr
+	vp_SideBySideAniso 6a.vr 6b.vr > FIGDIR/trick.v
+
+$	vppen 6a.vr 6b.vr gridnum=2,1 gridsize=4.125,3.75 xcenter=3.0 ycenter=3.0 scale=3 > FIGDIR/trick.v
+
+FIGDIR/%.v : %.vr
+	cp %.vr FIGDIR/%.v
+
+%.V %.vr :	%.x
+	%.x - > junk.V
+$	<junk.V Taplot| Ta2vplot transp=n yreverse=n out=%.vr > %.V
+	<junk.V Taplot| Ta2vplot transp=y yreverse=y fastplot=20 out=%.vr > %.V
+
+Wavemovie.M: Wavemovie
+	Wavemovie - > junk.H
+	<junk.H Byte > Wavemovie.M
+
+movie&: Wavemovie.M
+	Movie par=Wavemovie.M
+
+Mfocus15.idoc&: Wavemovie.M
+	Watcher <Wavemovie.M
+	clean
+
+clean&	: jclean
+	@-/bin/rm *.M *.vr
+	@-/bin/rm -f Mdipplane Mfocus15
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

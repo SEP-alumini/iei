@@ -1,0 +1,139 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Discrete Fourier transform</TITLE>
+<META NAME="description" CONTENT="Discrete Fourier transform">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node2.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel--><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif"> 
+<A NAME="tex2html21"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html23"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node2.html">FT AS AN INVERTIBLE</A>
+<B> Up:</B> <A NAME="tex2html22"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Discrete Fourier transform</H1>
+<P><A NAME="7">&#160;</A>
+<P><A NAME="paper:dft">&#160;</A>
+<P>
+Happily, Fourier sums are exactly invertible:
+given the output, the input can be quickly found.
+Because signals can be transformed to the frequency domain,
+manipulated there, and then returned to the time domain,
+convolution and correlation can be done faster.
+Time derivatives can also be computed with more accuracy
+in the frequency domain
+than in the time domain.
+Signals can be shifted a fraction of the time sample,
+and they can be shifted back again exactly.
+In this chapter we will see how
+many operations we associate with the time domain can often
+be done better in the frequency domain.
+We will also examine some two-dimensional Fourier transforms.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node2.html#SECTION00110000000000000000">
+FT AS AN INVERTIBLE MATRIX</A>
+<UL>
+<LI><A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node3.html#SECTION00111000000000000000">
+The Nyquist frequency</A>
+<LI><A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node4.html#SECTION00112000000000000000">
+Laying out a mesh</A>
+</UL>
+<LI><A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node5.html#SECTION00120000000000000000">
+INVERTIBLE SLOW FT PROGRAM</A>
+<UL>
+<LI><A NAME="tex2html29"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node6.html#SECTION00121000000000000000">
+The simple FT code</A>
+</UL>
+<LI><A NAME="tex2html30"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html#SECTION00130000000000000000">
+SETTING UP THE FAST FOURIER TRANSFORM </A>
+<UL>
+<LI><A NAME="tex2html31"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node8.html#SECTION00131000000000000000">
+Shifted spectrum</A>
+</UL>
+<LI><A NAME="tex2html32"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node9.html#SECTION00140000000000000000">
+TWO-DIMENSIONAL FT</A>
+<UL>
+<LI><A NAME="tex2html33"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node10.html#SECTION00141000000000000000">
+Basics of two-dimensional Fourier transform</A>
+<LI><A NAME="tex2html34"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node11.html#SECTION00142000000000000000">
+Signs in Fourier transforms</A>
+<LI><A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node12.html#SECTION00143000000000000000">
+Examples of 2-D FT</A>
+</UL>
+<LI><A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node13.html#SECTION00150000000000000000">
+References</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel--><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif"> 
+<A NAME="tex2html21"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html23"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node2.html">FT AS AN INVERTIBLE</A>
+<B> Up:</B> <A NAME="tex2html22"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>ACCURACY--THE CONTRACTOR'S VIEW</TITLE>
+<META NAME="description" CONTENT="ACCURACY--THE CONTRACTOR'S VIEW">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html418"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html422"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html424"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html425"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">Lateral derivatives</A>
+<B> Up:</B> <A NAME="tex2html423"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html419"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html">Time and depth derivatives</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+ACCURACY--THE CONTRACTOR'S VIEW</A>
+</H1>
+<P><P>
+A chain is no stronger than its weakest link.
+Economy dictates that all the links should be equally strong.
+Many broad questions merit study
+such as the errors associated with velocity uncertainty and 
+with migration after, rather than before, stack.
+Having read this far,
+you are now qualified to attack these broad questions.
+Now we will narrow our focus
+and examine only the errors in downward continuation
+that result from familiar data processing approximations.
+<P><P>
+In the construction of a production program for wave-equation migration,
+weakness arises from approximations made in many different places.
+Economy dictates that funds to purchase accuracy should be
+distributed where they will do the most good.
+Geophysical contractors naturally become experts
+on accuracy/cost trade-offs in the migration of stacked data.
+Contractors will use the equations and program gathered below
+to obtain best results for the lowest cost.
+Users of reflection data are interested
+in learning to recognize imperfect migrations,
+so they may want to use the program
+to see the effect of various shortcuts.
+<P><P>
+In preparation for a big production job
+there are two general approaches to examining accuracy.
+The first approach,
+which gives the best insight into qualitative phenomena,
+is to make synthetic hyperbolas by the various methods.
+The synthetic hyperboloids can be be compared to the data at hand
+with a video movie system or by plotting on transparent paper.
+In the second approach
+you compute travel times of hyperboloids or spheroids
+of waves of different stepouts and frequencies for different mesh sizes, etc.
+Then an optimization program can be run to minimize the average error over
+the important range of parameters.
+<P><P>
+It is not necessary to write
+a time domain 45<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img20.gif"
+ ALT="$^\circ$"> finite difference migration program
+to see what its synthetic hyperboloids would look like.
+We can simply express all the formulas in the <IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img32.gif"
+ ALT="$ ( \omega , k_x ) $">-domain
+and then do an inverse two-dimensional Fourier transformation.
+To facilitate comparisons between the many migration methods
+we will gather equations from different parts of the book
+in the order that they are needed.
+Then I'll present the program
+that makes the diffraction hyperbolas for many methods.
+Using the same equations you can compute travel times and solve
+the optimization problem as you wish.
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html426"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html#SECTION00141000000000000000">
+Lateral derivatives</A>
+<LI><A NAME="tex2html427"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node35.html#SECTION00142000000000000000">
+Viscosity and causality</A>
+<LI><A NAME="tex2html428"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#SECTION00143000000000000000">
+Retarded Muir recurrence</A>
+<LI><A NAME="tex2html429"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node37.html#SECTION00144000000000000000">
+Stepping in depth</A>
+<LI><A NAME="tex2html430"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node38.html#SECTION00145000000000000000">
+Lightning phase shift migration</A>
+<LI><A NAME="tex2html431"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node39.html#SECTION00146000000000000000">
+Final appearances</A>
+<LI><A NAME="tex2html432"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node40.html#SECTION00147000000000000000">
+Program</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html418"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html422"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html424"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html425"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">Lateral derivatives</A>
+<B> Up:</B> <A NAME="tex2html423"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html419"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html">Time and depth derivatives</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

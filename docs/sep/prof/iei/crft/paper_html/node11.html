@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Controlling Stolt migration wraparound</TITLE>
+<META NAME="description" CONTENT="Controlling Stolt migration wraparound">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html164"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">Stolt stretch</A>
+<B> Up:</B> <A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">Stopping phase-shift migration wraparound</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00123000000000000000">
+Controlling Stolt migration wraparound</A>
+</H2>
+<P><P>
+As with the phase-shift algorithm,
+the key to reducing the computational artifacts of the Stolt algorithm
+is to suppress the time-domain wraparound.
+We will see that this amounts to accurate frequency-domain interpolation.
+<P><P>
+First, consider an impulse function at time  <I>t<SUB>0</SUB></I>.
+Its Fourier transform is  <IMG WIDTH="76" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img57.gif"
+ ALT="$\exp ( -i \omega t_0 )$">.If  <I>t<SUB>0</SUB></I> is large, then the Fourier transform is a rapidly
+oscillating function of  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$">.Rapidly oscillatory functions are always difficult to interpolate.
+It is better to shift backward the time function,
+thereby smoothing its frequency function,
+then to interpolate the frequency function,
+and  finally to undo the shift.
+Given seismic data on the time interval  0&lt;<I>t</I>&lt;<I>T</I>,
+the frequency function will be smoother if the data is shifted
+to an interval  -<I>T</I>/2&lt;<I>t</I>&lt;<I>T</I>/2.
+So the first proposed improvement to the Stolt migration program
+is to multiply in the frequency domain by  <IMG WIDTH="78" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img58.gif"
+ ALT="$\exp ( i \omega T/2 )$">,then interpolate,
+and finally multiply by  <IMG WIDTH="90" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img59.gif"
+ ALT="$\exp ( -i \omega T/2 )$">.<P><P>
+Linear interpolation is almost the easiest form of interpolation.
+On the other hand, Fourier transform theory suggests interpolation
+with the  <I>sinc</I> function (by definition <IMG WIDTH="55" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img60.gif"
+ ALT="${\rm sinc} \, u \,=$"> <IMG WIDTH="62" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img61.gif"
+ ALT="$ (\sin\,u)/u$">).
+The  <I>sinc</I> function of frequency,
+when brought back into the time domain is a rectangle function of time.
+Take this rectangle function to be nonzero on the interval  -<I>T</I>/2&lt;<I>t</I>&lt;<I>T</I>/2.
+Recall that the fast (inverse) Fourier transform algorithm
+sums at uniform intervals in the frequency domain.
+This implicitly assumes zero between sample points,
+which in turn assumes that the time-domain function is periodic
+outside the given time interval.
+Now take the rectangle function of time to be the multiplier
+in the time domain that converts the periodic time function
+to the observed transient one.
+This multiplication in the time domain is equivalent to a convolution
+in the frequency domain with the appropriate  <I>sinc</I> function.
+Convolution of the continuous  <I>sinc</I> function with the
+given discrete-interval frequency function
+is really interpolation.
+Unfortunately, the  <I>sinc</I> function extends infinitely down the frequency axis.
+Worse yet, it decays slowly.
+So some approximation or truncation of the  <I>sinc</I> is used.
+Bill Harlan showed that tapered  <I>sinc</I> functions
+achieve satisfactory accuracy more cheaply than zero padding.
+It seems, however, that the best approach is both to zero pad
+and to use some <I>sinc</I>-like interpolation.
+A definitive study of interpolation is that of Rosenbaum and Boudreaux [1981].
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html164"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html170"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">Stolt stretch</A>
+<B> Up:</B> <A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html165"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">Stopping phase-shift migration wraparound</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

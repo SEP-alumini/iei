@@ -1,0 +1,64 @@
+#define DEBUG
+#define USRLIBS -lsepclass
+#define BINDIR .
+#include <SEP.defs>
+
+default&: view phase.x
+
+view&:
+	texpr -s -2 -v assignment.tex
+
+print&:
+	texpr -s -2  assignment.tex
+
+see%&:  
+	<%.H Wiggle poly=y | Tube
+
+print%&:
+	<%.H Wiggle poly=y | Pspen
+
+#define PHASE Phase.o phaseshift.o
+#define PHASEDOWN Phase.o phasedown.o
+
+phase.x:  PHASE Phase.fs phaseshift.r
+          FLINK(PHASE,phase.x)
+
+phasedown.x: PHASEDOWN Phase.fs phasedown.rt
+	     FLINK(PHASEDOWN,phasedown.x)
+
+
+Spike.H:
+       Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=16,32,48 d1=.010 d2=10 >Spike.H
+
+Model&:
+       Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=16,32,48 d1=10 d2=10 >M.H
+	<M.H phase.x nt=64 dt=0.01 conj=1 add=0 v=2000. >Model.H
+	<Model.H Wiggle poly=y label1='Time (s)' label2='X (m)'>Model.v
+	<Model.v Tube
+
+Image&:
+	<Model.H phase.x nz=64 dz=10 conj=0 add=0 v=2000. >Image.H
+	<Image.H Wiggle poly=y label1='Depth (m)' label2='X (m)' >Image.v
+	<Image.v Tube
+
+Phasemod&: 
+	Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=16,32,48 d1=10 d2=10 >M.H
+        <M.H phasedown.x nt=64 dt=0.01 conj=1 add=0 v=2000. phasedown=PDM.H  >Model.H
+	<PDM.H Taplot gainpanel=all >PDM.A
+	<PDM.A Animator
+
+Phasemig&: 
+        <Model.H phasedown.x nz=64 dz=10 conj=0 add=0 v=2000. phasedown=PDD.H  >Image.H
+	<PDD.H Taplot gainpanel=all >PDD.A
+	<PDD.A Animator
+
+clean&:
+	-RM_CMD *.x *.o  a.out core j* H* *.f *.T *.h *.V *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+
+
+
+
+

@@ -1,0 +1,165 @@
+\righthead{Computer Assignment 5}
+\lefthead{GP284} 
+
+\title{Phase shift downward continuation and migration}
+
+{\bf Due April, 26th}
+
+{\bf Your Name:}
+
+\ABS{
+Here we downward continue real seismic data, which are recorded on the surface,
+to the sea floor.
+\parab
+Subtle changes in the data are often easier visible on raster plots. 
+You can plot rasters by using:
+{\tt Taplot <Hbarrier pclip=98. |Ta2vplot |Tube}.
+}
+
+
+\mhead{YOUR JOB:}
+
+\begin{itemize}
+
+\item[1.] Depth extrapolation:
+	  In Figure \ref{unmig} a marine zero-offset data set is shown. 
+	  The sources and  receivers were located at the ocean surface.
+	  Imagine we are annoyed by the presence of the water layer and 
+	  decided we would like to see the data as if they were recorded
+	  directly on the ocean floor. We can simulate such a data set from
+	  the data we got already, since we know the water velocity.
+	  Modify the migration routine so that it downward continues the input
+	  data to a specific depth level (ocean floor) in one step.
+	  (Hint:   depth extrapolation is simpler than migration since there
+	  is no need to image, i.e. there is no sum over $\omega$).
+	  Hand in a listing of the modified code.
+
+
+\item[2.] Downward continue the real data set {\tt Hfowler} to the ocean floor.
+	   Hand in a plot and include comments on differences from the original
+	   data. 
+
+\item[3.] Compile and execute the program {\tt phase.x} as given, using 
+	a velocity of {\tt vel=5} and {\tt Hbarrier} as input. 
+	Run it first in modeling mode {\tt conj=1},
+        save the output into a file {\tt Hmod}. 
+	Run the program again, this time
+        with the option {\tt conj=0} and {\tt Hmod} as the input. 
+	Hand in a hardcopy of the input, modeled
+	output and migrated output.
+
+\item[4.] Change the modeling and migration subroutines, so that 
+	  evanescent energy is not set to zero, but is properly included.
+	  (What happens when the argument of the square root is negative?)
+	  Test your program with {\tt Hbarrier}.
+	  Compare the results with evanescent energy to the results from 3. 
+
+
+
+\end{itemize}
+
+\mhead{PROGRAM}
+
+The main program {\tt Phase.rs}, written in ratfor-saw, 
+handles all the in/output of
+parameters and data. It calls the subroutines {\tt phasemod.r} and
+{\tt phasemig.r}. In this exercise you will work on the subroutine 
+{\tt phasemig.r}.
+
+\shead{Listing of {\tt phasemig.rt}}
+
+%\listing{../../../../iei/Lib/phasemig.rt}
+\listing{phasemig.rt}
+
+
+\mhead{COMMANDS:}
+
+\begin{itemize}
+\item	Compile the program with the command:
+
+		{\tt cake phase.x}
+
+\item   Generate synthetic input data:
+
+		{\tt cake Hbarrier}
+
+\item   Generate real input data:
+
+		{\tt cake Hfowler}
+
+
+\item	Run it and plot the output on your terminal with the commands:
+
+		{\tt phase.x <Hbarrier vel=5. conj=1 >Hmod}
+
+		{\tt Taplot <Hmod pclip=98. | Ta2vplot |Tube}
+
+		or 
+        
+             	{\tt Wiggle <Hmod | Tube}
+
+
+\item   Compiling your own programs: Have a look at the {\tt Cakefile}.
+        Imagine you did
+
+	{cp Phase.rs Myphase.rs}
+
+	and
+
+	{\tt cp phasemig.r myphasemig.r}
+
+	and now you would like to compile your new program. You have to 
+	add the lines to you {\tt Cakefile}:
+
+\begin{verbatim}
+#define MYPHASE Myphase.o myphasemig.o
+
+myphase.x: MYPHASE
+           FLINK (MYPHASE,myphase.x) 
+\end{verbatim}
+
+	After adding the lines you can compile the program by typing:
+
+	{\tt cake myphase.x}
+
+
+\item   On {\bf workstations} you can  compare results of different 
+        migration velocities easily, by merging the original and migrated
+	data:
+
+	{\tt Merge Hfowler Hfowlermig1 Hfowlermig2 space=n >Hcomp} .
+	
+	next plot it on the screen by 
+
+	{\tt Taplot gainpanel=every <Hcomp |Watcher} .
+  
+        {\tt Watcher} allows you to flip easily between data sets.
+
+	Typing {\tt q} in the Watcher window, quits the program.
+	Typing {\tt ?} gives you more information on commands.
+
+\end{itemize}
+	
+%\def\figdir{.}
+\passiveplot{unmig}{width=6.in}{.}{The unmigrated marine data set. Sources and receivers were located at the ocean surface.}
+
+\boxit{Include a plot in your document, by doing the following:
+\parab
+	{\tt Taplot <Hfowler |Ta2vplot out=plot.v >/dev/null} ,
+\parab
+	and
+\parab
+        {\tt pstexpen plot.v plot.ps} .
+\parab
+        Add necessary lines to your assignment.tex.
+        See your TA's, if you have problems.
+}
+
+
+
+
+
+
+
+
+

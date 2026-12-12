@@ -1,0 +1,47 @@
+#define IEI
+#define CHAPTER xrf
+#define USRLIBS -lvplot
+#include <SEP.defs>
+#define RASTER2VPLOT Byte qclip=100 | Ta2vplot fastplot=20
+#define WIGGLE  Wiggle yreverse=1 transp=y pclip=100 fastplot=20
+#define FIGLIST dip
+
+default&: tube
+
+a.v : a.H 
+	<a.H WIGGLE > junk.H out=a.v
+
+b.v : b.H 
+	<b.H WIGGLE > junk.H out=b.v
+
+FIGDIR/dip.v :	7ab.v 7c.v 7d.v 
+	vp_SideBySideAniso 7c.v 7d.v > junk.v
+	vp_OverUnderAniso 7ab.v junk.v > FIGDIR/dip.v
+
+7ab.v : 7ab 
+	7ab top=3.2 c1=.9 c2=6.8
+	<7ab.v vppen xscale=.57 yscale=1.2> junk
+	cp junk 7ab.v
+
+%.v :	%.H 
+	< %.H RASTER2VPLOT > junk.H out=%.v
+
+a.H b.H : 3 syn.p
+	-/bin/rm a.H b.H
+	3 par=syn.p a.H=a.H b.H=b.H > 3.H
+
+7c.H: 7c
+	-/bin/rm plot7c
+	7c - > 7c.H
+
+7d.H: 7d
+	-/bin/rm plot7d
+	7d - > 7d.H
+
+clean&: jclean
+	@-/bin/rm *.f *.o core junk Hjunk *.v *.H
+	@-/bin/rm -f 3 7ab 7c 7d
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

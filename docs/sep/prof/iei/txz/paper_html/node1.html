@@ -1,0 +1,269 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Splitting and working in the time domain</TITLE>
+<META NAME="description" CONTENT="Splitting and working in the time domain">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node35.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel--><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif"> 
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">SPLITTING AND FULL SEPARATION</A>
+<B> Up:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Splitting and working in the time domain</H1>
+<A NAME="paper:txz">&#160;</A>
+<P>
+Here we will first look at some general principles
+having to do with splitting a process into separate,
+but simpler processes,
+and how this can be understood by inspecting
+differential equations.
+Then we'll look at finite-difference migration in the time domain.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html#fig:freqhyp">1</A> illustrates
+the differences between Fourier domain calculations
+and time domain calculations.
+<P><CENTER>
+<A NAME="fig:freqhyp">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/txz/Gif/freqhyp.gif" height=262 ALT = "freqhyp"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/txz/Gif/freqhyp.gif">freqhyp</A>
+<BR>
+Figure 1</STRONG> 
+        Frequency domain hyperbola (top) and time domain hyperbola (bottom).
+<P>
+<BR>
+ <A HREF="../Gif/freqhyp_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/freqhyp_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/freqhyp_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/freqhyp_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/freqhyp_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+The figure was calculated on a 256<IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img1.gif"
+ ALT="$\times$">64 mesh to exacerbate for display
+the difficulties in either domain.
+Generally, you notice wraparound noise in the Fourier calculation,
+and frequency dispersion
+in the time domain calculation.
+(The ``time domain'' hyperbola in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html#fig:freqhyp">1</A>
+is actually a frequency domain
+simulation--to wrap the entire hyperbola into view).
+In this chapter we will see how to do the time domain calculations.
+A more detailed comparison of the domains is in chapter <A HREF="#dspr_paper:dspr"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+<P><P>
+Even if you always migrate in the frequency domain,
+it is worth studying time domain methods
+to help you choose parameters to get a good time domain response.
+For example both parts of Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html#fig:freqhyp">1</A>
+were done in the frequency domain,
+but one simulated the time domain calculation to get a more causal response.
+<P><P>
+Much of seismology amounts to measuring time shifts.
+The word
+<EM>stepout</EM>
+denotes a change of travel time with a change in location.
+Frequency-domain calculations usually conclude with
+a transform to the time domain to let us see the shifts.
+An advantage of time-domain computations is that
+time shifts of wave packets can be measured as the computation proceeds.
+In the frequency domain it is not difficult to reference one single time point,
+or to prescribe a shift of the whole time function.
+But it is not easy to access separate wavelets or wave packets
+without returning to the time domain.
+<P><P>
+The upward and downward wavefield extrapolation
+filter  <IMG WIDTH="108" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img2.gif"
+ ALT="$\exp [ i\,k_z ( \omega , k_x ) z ]$"> is basically
+a causal all-pass filter.
+(Under some circumstances it is anticausal).
+It moves energy around without amplification or attenuation.
+I suppose this is why migration filtering
+is more fun than minimum-phase filtering.
+Migration filters gather energy from all
+over and drop it in a good place, whereas
+minimum-phase filters hardly move things
+at all--they just scale some frequencies up and others down.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html#SECTION00110000000000000000">
+SPLITTING AND FULL SEPARATION</A>
+<UL>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node3.html#SECTION00111000000000000000">
+The heat-flow equation</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node4.html#SECTION00112000000000000000">
+Splitting</A>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node5.html#SECTION00113000000000000000">
+Full separation</A>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node6.html#SECTION00114000000000000000">
+Application to lateral velocity variation</A>
+<LI><A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node7.html#SECTION00115000000000000000">
+Application to 3-d downward continuation</A>
+<LI><A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node8.html#SECTION00116000000000000000">
+Separability of 3-d migration (Jakubowicz)</A>
+<LI><A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node9.html#SECTION00117000000000000000">
+Separability in shot-geophone space</A>
+<LI><A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node10.html#SECTION00118000000000000000">
+Validity of the splitting and full-separation concepts</A>
+</UL>
+<LI><A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html#SECTION00120000000000000000">
+RECURSIVE DIP FILTERS</A>
+<UL>
+<LI><A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html#SECTION00121000000000000000">
+Definition of a recursive dip filter </A>
+<LI><A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html#SECTION00122000000000000000">
+Recursive-dip-filter implementation</A>
+<LI><A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html#SECTION00123000000000000000">
+Side boundaries</A>
+<LI><A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node15.html#SECTION00124000000000000000">
+Slicing pies</A>
+<LI><A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html#SECTION00125000000000000000">
+Higher dimensionality</A>
+</UL>
+<LI><A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html#SECTION00130000000000000000">
+RETARDED COORDINATES</A>
+<UL>
+<LI><A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node18.html#SECTION00131000000000000000">
+Definition of independent variables</A>
+<LI><A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node19.html#SECTION00132000000000000000">
+Definition of dependent variables</A>
+<LI><A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node20.html#SECTION00133000000000000000">
+The chain rule and the high frequency limit</A>
+<LI><A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node21.html#SECTION00134000000000000000">
+Fourier transforms in retarded coordinates</A>
+<LI><A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node22.html#SECTION00135000000000000000">
+Interpretation of the modulated pressure variable Q</A>
+<LI><A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node23.html#SECTION00136000000000000000">
+Einstein's special relativity theory</A>
+</UL>
+<LI><A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node24.html#SECTION00140000000000000000">
+FINITE DIFFERENCING IN  (t, x, z)-SPACE</A>
+<UL>
+<LI><A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node25.html#SECTION00141000000000000000">
+Migration in  (z, t)-space </A>
+<LI><A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node26.html#SECTION00142000000000000000">
+(t,x,z)-Space, 15 degree Diffraction Program</A>
+<LI><A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node27.html#SECTION00143000000000000000">
+You Can't Time Shift in the Time Domain.</A>
+<LI><A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node28.html#SECTION00144000000000000000">
+(t,x,z)-Space, 45 degree equation</A>
+</UL>
+<LI><A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html#SECTION00150000000000000000">
+INTRODUCTION TO STABILITY</A>
+<UL>
+<LI><A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html#SECTION00151000000000000000">
+Stability of the explicit heat-flow equation</A>
+<LI><A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html#SECTION00152000000000000000">
+Explicit 15 degree migration equation</A>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html#SECTION00153000000000000000">
+Implicit equations</A>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html#SECTION00154000000000000000">
+Leapfrog equations</A>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html#SECTION00155000000000000000">
+Tridiagonal equation solver</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel--><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif"> 
+<A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">SPLITTING AND FULL SEPARATION</A>
+<B> Up:</B> <A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

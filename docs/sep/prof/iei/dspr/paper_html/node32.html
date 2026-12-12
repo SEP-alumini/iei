@@ -1,0 +1,260 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Time and depth derivatives--the bilinear transform</TITLE>
+<META NAME="description" CONTENT="Time and depth derivatives--the bilinear transform">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html410"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html414"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html416"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html417"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Up:</B> <A NAME="tex2html415"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">FREQUENCY DISPERSION IN WAVE-MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html411"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">The 1/6 trick</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00134000000000000000">
+Time and depth derivatives--the bilinear transform</A>
+</H2>
+<P><P>
+You might be inclined to think a second derivative is a
+second derivative and that there is no mathematical reason to do 
+time derivatives differently than space derivatives.
+This is not the case.
+A hint of disparity 
+between  <I>t</I> and  <I>x</I> derivatives comes from boundary conditions.
+With time derivatives
+(and often with the depth <I>z</I> derivative)
+we must consider causality--which
+means the future is determined solely from the present and past.
+Appropriate boundary conditions on the time axis
+are initial conditions--the function (and perhaps some derivatives)
+is specified at
+<EM>one</EM>
+point, the initial point in time.
+For depth  <I>z</I> that special point is the earth's surface at  <I>z</I>=0.
+But lateral space derivatives are different:
+they require boundary conditions at two widely separated points,
+usually at the left and right sides of the volume.
+<P><P>
+The differential equation
+<A NAME="eqn:3p10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p10">&#160;</A><IMG WIDTH="167" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img122.gif"
+ ALT="\begin{displaymath}
+{dq \over dz } \eq \,i\,{ {k }_z ( \omega , k_x ) } \,q\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(42)</TD></TR>
+</TABLE>
+is associated with the very definition of  <I>k</I><SUB><I>z</I></SUB> .
+The analogous difference equation will define  <IMG WIDTH="13" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img77.gif"
+ ALT="$ \hat k_z $">:<A NAME="eqn:3p11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p11">&#160;</A><IMG WIDTH="283" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img123.gif"
+ ALT="\begin{displaymath}
+{ q_{{z} + \Delta z} \ -\ q_z \over \Delta z }
+ \eq \,i\, {\hat k}_z \ 
+{ q_{{z} + \Delta z} \ +\ q_z \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(43)</TD></TR>
+</TABLE>
+Inserting the 
+solution of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html#eqn:3p10">42</A>)
+<IMG WIDTH="110" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img124.gif"
+ ALT="$q = q_0 \exp ( i {k_z } z )$"> into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html#eqn:3p11">43</A>) gives
+us the relation between the desired  <I>k</I><SUB><I>z</I></SUB> and the actual  <IMG WIDTH="13" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img77.gif"
+ ALT="$ \hat k_z $">.<A NAME="eqn:3p12">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p12">&#160;</A><IMG WIDTH="459" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img125.gif"
+ ALT="\begin{displaymath}
+\,i\, {\hat k}_z \, \Delta z \eq 
+2 \ 
+{ e^{ i {k_z } \, \De...
+ ...{k_z } \, \Delta z /2 } \ +\ e^{{-} i {k_z } \, \Delta z /2 } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(44)</TD></TR>
+</TABLE>
+This equation is known as the bilinear transform.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:3p13">&#160;</A><A NAME="eqn:3p14">&#160;</A><A NAME="eqn:3p13">&#160;</A><A NAME="eqn:3p14">&#160;</A><A NAME="eqn:3p14">&#160;</A><A NAME="eqn:3p13">&#160;</A><IMG WIDTH="247" HEIGHT="89" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img126.gif"
+ ALT="\begin{eqnarray}
+\,i\, {\hat k}_z \, \Delta z \ \ \ &=&\ \ \ 
+2 \, i \ { \sin \,...
+ ... z \over 2 }\ \ \ &=&\ \ \ 
+\tan \, { {k_z } \, \Delta z \over 2 }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(45)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(46)</TD></TR>
+</TABLE>
+<P><P>
+Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html#eqn:3p14">46</A>) gives the accuracy of
+first derivatives obtained using the Crank-Nicolson method.
+Recall the migration differencing schemes in chapter <A HREF="#txz_paper:txz"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+We did the time differencing in the same way that we did the depth
+differencing.
+So the same accuracy limitation must apply, namely,
+<A NAME="eqn:3p15">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p15">&#160;</A><IMG WIDTH="165" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img127.gif"
+ ALT="\begin{displaymath}
+{ \hat \omega \, \Delta t \over 2 } \eq 
+ \tan \, { \omega \, \Delta t \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(47)</TD></TR>
+</TABLE>
+Series expansion shows
+that  <IMG WIDTH="10" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img128.gif"
+ ALT="$ \hat \omega$"> goes to  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> as  <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img129.gif"
+ ALT="$ \Delta t $"> goes to zero.
+Relative errors in  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> at  (4, 10, and 20) points per wavelength
+are (30%, 3%, and 1%).
+These errors are quite large,
+calling for either a choice
+of small <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img129.gif"
+ ALT="$ \Delta t $"> or a more accurate method than (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html#eqn:3p14">46</A>).
+<P><P>
+The bad news is that there does not seem to exist a representation of causal
+differentiation that is any more accurate than the Crank-Nicolson 
+representation.
+There is nothing like the 1/6 trick.
+Thus the sample intervals of  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img130.gif"
+ ALT="$ \Delta z $"> and  <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img129.gif"
+ ALT="$ \Delta t $"> must be reduced
+considerably from the Nyquist criterion.
+The practical picture may not be as bleak as the one I am painting.
+Many people are pleased with both the speed and accuracy of time-domain
+migrations at  <IMG WIDTH="47" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img98.gif"
+ ALT="$\Delta t = 4\ $"> milliseconds.
+<P><P>
+Stolt's classic paper [1978]
+besides introducing the fast Fourier transform migration method,
+points out that more accuracy can be achieved
+when the requirement of causality is dropped.
+Stolt shows how dropping causality at the known depth level
+while retaining it at the next level allows stable finite differencing.
+With the depth <I>z</I>-axis we are stuck with causal derivatives,
+although Fourier methods could be used for discrete layers.
+The depth axis is not so troublesome as
+the  <I>x</I>-  and  <I>t</I>-axes, however, because it affects computer time only,
+not data storage.
+<P><P>
+Finite difference solutions don't just approximate the frequency--what
+they really do is to approximate  <IMG WIDTH="68" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img131.gif"
+ ALT="$\exp i k_z \Delta z$">.Solve (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html#eqn:3p11">43</A>) for the unknown.
+<A NAME="eqn:3p16">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p16">&#160;</A><IMG WIDTH="261" HEIGHT="48"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img132.gif"
+ ALT="\begin{displaymath}
+{q_{{z} + \Delta z} }
+ \eq 
+\left(
+{1 \ +\ i\, {\hat k}_z { ...
+ ...\over 1 \ -\ i\, {\hat k}_z { \Delta z } / 2 }
+\right)
+\ {q_z }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(48)</TD></TR>
+</TABLE>
+So for  <I>N</I><SUB><I>z</I></SUB> layers in depth  <IMG WIDTH="65" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img133.gif"
+ ALT="$z = N \Delta z$"> we
+have the approximation
+<A NAME="eqn:3p17">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p17">&#160;</A><IMG WIDTH="263" HEIGHT="53"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img134.gif"
+ ALT="\begin{displaymath}
+e^{ i k_z N \Delta z }
+\ \ \ \approx \ \ \ 
+\left(
+{1 \ +\ i...
+ ...} / 2 
+\over 1 \ -\ i\, {\hat k}_z { \Delta z } / 2 }
+\right)^N\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(49)</TD></TR>
+</TABLE>
+which will be of later use
+for Fourier domain simulations of finite difference programs.
+Such simulations
+enable us to compare the accuracy
+of various migration methods.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html410"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html414"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html416"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html417"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Up:</B> <A NAME="tex2html415"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html">FREQUENCY DISPERSION IN WAVE-MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html411"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html">The 1/6 trick</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

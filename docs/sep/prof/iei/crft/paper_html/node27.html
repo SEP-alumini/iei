@@ -1,0 +1,266 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Application to 45 degree wavefield extrapolation</TITLE>
+<META NAME="description" CONTENT="Application to 45 degree wavefield extrapolation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node26.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node24.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node28.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html330"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html334"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html336"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html337"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node28.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node24.html">THE BULLETPROOFING OF MUIR</A>
+<B> Previous:</B> <A NAME="tex2html331"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node26.html">Stability of the difference</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00143000000000000000">
+Application to 45 degree wavefield extrapolation</A>
+</H2>
+<P><P>
+The scalar wave equation for the extrapolation of a downgoing wavefield is
+<A NAME="eqn:8p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p8">&#160;</A><IMG WIDTH="211" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img228.gif"
+ ALT="\begin{displaymath}
+{d q\over dz } \eq i\, k_z q\eq - \, R\, q\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(87)</TD></TR>
+</TABLE>
+where the  <I>R</I> operator takes the usual form
+<A NAME="eqn:8p9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p9">&#160;</A><IMG WIDTH="314" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img229.gif"
+ ALT="\begin{displaymath}
+R\eq - \, i \, k_z \eq { - \, i \omega \over v }\ 
+\sqrt { 1 \ -\ { v^2 \, k_x^2 \over \omega^2 } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(88)</TD></TR>
+</TABLE>
+<P><P>
+Our plan is to approximate the square root
+by the usual continued fraction expansion
+and then identify  <IMG WIDTH="21" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img230.gif"
+ ALT="$ i \, k_x $"> with  <IMG WIDTH="13" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img231.gif"
+ ALT="$ \partial_x $"> to obtain
+a space-domain equation.
+The main effort we must make stems from our refusal to
+make the usual assumption that  <I>v</I>(<I>x</I>,<I>z</I>) is
+independent of  <I>x</I>.
+Since  <IMG WIDTH="31" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img232.gif"
+ ALT="$ \partial_x v q $">differs from  <IMG WIDTH="30" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img233.gif"
+ ALT="$ v \partial_x q $">,  the space representation does not seem
+to be unique, and we may wonder how the
+variable  <I>q</I> relates to physical
+wave variables like pressure and displacement.
+Since (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p9">88</A>) is purely imaginary,
+the depth-invariance of the quadratic  <IMG WIDTH="23" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img215.gif"
+ ALT="$q^ { {\rm *} \, } q$">can be interpreted
+as the downward energy flux
+across the datum at depth  <I>z</I>.
+Our main effort will be to assure that  <IMG WIDTH="23" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img215.gif"
+ ALT="$q^ { {\rm *} \, } q$">does indeed remain depth-invariant when  <IMG WIDTH="127" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img234.gif"
+ ALT="$v(x,z) \ \ != \ \ const$">.The task of determining the relation between the
+energy flux variable  <I>q</I> and
+the physical variables will be left to the reader.
+<P><P>
+First  <I>v<SUP>2</SUP></I> <I>k</I><SUB><I>x</I></SUB><SUP>2</SUP> must be represented in the space domain.
+Thinking of the  <I>x</I>-derivative
+operator  <IMG WIDTH="91" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img235.gif"
+ ALT="$ \partial / \partial x \ \ =\ \ \partial_x $"> as a large
+bidiagonal matrix with  <IMG WIDTH="76" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img236.gif"
+ ALT="$(1,-1)/ \Delta x $"> along the diagonal
+and  <I>V</I>(<I>x</I>) as a diagonal matrix, we are attracted to expressions
+like  <IMG WIDTH="92" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img237.gif"
+ ALT="$( V\partial_x )^T( V\partial_x ) $">or  <IMG WIDTH="92" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img238.gif"
+ ALT="$ ( V\partial_x ) ( V\partial_x )^T$">because they are symmetric, positive, semidefinite matrices.
+In simplest form, such numerical representations are tridiagonal matrices that
+can be abbreviated as either
+<A NAME="eqn:8p10a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p10a">&#160;</A><IMG WIDTH="186" HEIGHT="21"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img239.gif"
+ ALT="\begin{displaymath}
+T\ \eq \ 
+{ ( V\partial_x ) \, ( V\partial_x )^T}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(89)</TD></TR>
+</TABLE>
+or
+<A NAME="eqn:8p10b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p10b">&#160;</A><IMG WIDTH="185" HEIGHT="21"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img240.gif"
+ ALT="\begin{displaymath}
+T\ \eq \ 
+{ ( V\partial_x )^T\, ( V\partial_x ) }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(90)</TD></TR>
+</TABLE>
+At a later time accuracy or some other consideration
+could determine the choice in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p10a">89</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p10b">90</A>).
+Even other expressions could be used,
+provided they are real, symmetric, and positive definite.
+<P><P>
+In the previous section
+the constant velocity, 45<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img15.gif"
+ ALT="$^\circ$"> expansion of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p9">88</A>) was shown to be
+<A NAME="eqn:8p11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p11">&#160;</A><IMG WIDTH="217" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img241.gif"
+ ALT="\begin{displaymath}
+R\eq {1 \over v }\ \ { v^2 k_x^2 \over 
+- \,i \omega \,2 \ +\ { v^2 k_x^2 \over - \,i \omega \,2 }}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(91)</TD></TR>
+</TABLE>
+This scalar  <I>R</I> always has a positive real part
+because  <IMG WIDTH="29" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img242.gif"
+ ALT="$ - \,i \omega $"> is always represented in an impedance form,
+and the whole expression is built up satisfying Muir's rules
+for combining impedance functions.
+In going to the  <I>x</I>-domain notice
+that  <IMG WIDTH="106" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img243.gif"
+ ALT="$(i k_x )^2 \ =\ - \partial_{xx}$">and  <IMG WIDTH="99" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img244.gif"
+ ALT="$(\partial_x )^T\ =\ -\, \partial_x$">.So the positive scalar  <I>v<SUP>2</SUP></I> <I>k</I><SUB><I>x</I></SUB><SUP>2</SUP> corresponds to the positive
+eigenvalues of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p10a">89</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p10b">90</A>).
+<P><P>
+The expression of the bulletproof, square-root
+operator  <I>R</I> in the space domain will now be given as
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8p12a">&#160;</A><A NAME="eqn:8p12b">&#160;</A><A NAME="eqn:8p12a">&#160;</A><A NAME="eqn:8p12b">&#160;</A><A NAME="eqn:8p12b">&#160;</A><A NAME="eqn:8p12a">&#160;</A><IMG WIDTH="232" HEIGHT="70" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img245.gif"
+ ALT="\begin{eqnarray}
+M\ \ \ &=&\ \ \ 
+{T\over - \,i \omega\, 2 \,I\ +\ {T\over -\,i ...
+ ...,2 } }
+\\ R\ \ \ &=&\ \ \ V^{ - {1\over 2}} \ M\ V^{ - {1\over 2}}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(92)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(93)</TD></TR>
+</TABLE>
+Use of the division sign in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p12a">92</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p12b">93</A>)
+is justifiable
+because the matrix  <I>T</I> commutes with the identity matrix  <I>I</I>.
+(A hazard in this work is that  <I>T</I> does not 
+commute with the diagonal matrix  <I>V</I>).
+The matrix  <I>M</I> has the properties
+required of  <I>R</I> since a basic matrix theorem 
+says that the eigenvalues of a polynomial of a real symmetric matrix are the
+polynomials of the eigenvalues.
+In other words, replacing <I>T</I> in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p12a">92</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#eqn:8p12b">93</A>)
+by one of its eigenvalues produces a
+complex  <I>M</I> whose real part is positive,
+so that  <IMG WIDTH="71" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img246.gif"
+ ALT="$ M^ { {\rm *} \, } \ +\ M$"> is positive as required.
+What is needed is to show that the following matrix is positive definite:
+<A NAME="eqn:8p13">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p13">&#160;</A><IMG WIDTH="300" HEIGHT="25"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img247.gif"
+ ALT="\begin{displaymath}
+R\ +\ R^ { {\rm *} \, } \eq
+ V^{ - {1\over 2} } \ ( M\ +\ M^ { {\rm *} \, } )
+\, V^{ - {1\over 2}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(94)</TD></TR>
+</TABLE>
+A matrix  <I>A</I> is positive definite if
+for arbitrary  <I>d</I>, the scalar  <IMG WIDTH="39" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img248.gif"
+ ALT="$ d^ { {\rm *} \, } A\, d $"> is positive.
+The diagonal matrix  <IMG WIDTH="29" HEIGHT="18" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img249.gif"
+ ALT="$ V^{{-} {1\over 2} }$"> can certainly be
+absorbed into  <I>d</I> and  <I>d</I> will still be
+arbitrary, so the proof is complete.
+<P><P>
+In programming it is a nuisance to put  <IMG WIDTH="29" HEIGHT="18" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img249.gif"
+ ALT="$ V^{{-} {1\over 2} }$">on each side of the matrix  <I>M</I>.
+Actually you can put  <I>V<SUP>-1</SUP></I> on either side.
+In general, some other quadratic form such as
+<IMG WIDTH="38" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img250.gif"
+ ALT="$ q^ { {\rm *} \, } U\, q$"> where  <I>U</I> is
+strictly positive definite
+will be decreasing if
+<IMG WIDTH="90" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img251.gif"
+ ALT="$ R^ { {\rm *} \, } U\ +\ U\,R$"> is positive definite.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html330"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html334"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html336"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html337"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node28.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node24.html">THE BULLETPROOFING OF MUIR</A>
+<B> Previous:</B> <A NAME="tex2html331"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node26.html">Stability of the difference</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

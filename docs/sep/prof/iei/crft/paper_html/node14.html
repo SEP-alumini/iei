@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>IMPEDANCE</TITLE>
+<META NAME="description" CONTENT="IMPEDANCE">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node24.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">Beware of infinity!</A>
+<B> Up:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<B> Previous:</B> <A NAME="tex2html193"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">Gazdag's v(x) method</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+IMPEDANCE</A>
+</H1>
+<P><P>
+Classical physics gives much attention to energy conservation and dissipation.
+Engineering filter theory gives much attention to causality--that
+there can be no response before the excitation.
+In geophysics we often need to ensure both causality and energy loss.
+We need to incorporate both,
+not only in theoretical derivations,
+but also in computations,
+and sometimes in computations that are discretized in time.
+There is a special class of mathematical functions called
+<EM>impedance</EM>
+functions that describe causal, linear disturbances
+in physical objects that dissipate energy.
+<P><P>
+Nature evolves forward in time.
+Naturally,
+impedance functions play a fundamental role in any modeling calculation
+where time evolves from past to future.
+Besides their use in physical modeling,
+impedances also find use in the depth extrapolation of waves.
+We geophysicists take data on the earth's surface and extrapolate downward
+to get information at depth.
+It is not the same as nature's extrapolation in time.
+In principle we don't require impedance functions
+to extrapolate in depth.
+But depth extrapolations made without impedance functions
+could exhibit growing oscillations,
+much like a physical system receiving energy from an external source.
+In fact, ``straightforward'' implementations of physical equations
+often exhibit unstable extrapolations.
+By formulating our extrapolation problems with impedance functions,
+we ensure stability.
+Of all the virtues a computational algorithm can have--stability,
+accuracy, clarity, generality, speed, modularity, etc.--the
+most important seems to be stability.
+<P><P>
+In this section we examine the theory of impedance functions,
+their precise definition,
+their computation in the world of discretized time,
+and the rules for combining simple impedances
+to get more complicated ones.
+We will also examine other special functions, the
+<EM>minimum-phase</EM>
+filter
+and the
+<EM>reflectance</EM>
+filter in their relation to the impedance filter.
+Wide-angle wave extrapolation and migration in the time domain
+will be formulated with impedance functions.
+Rocks are unlike ``pure'' substances because they contain
+irregularities at all scales.
+A particularly simple impedance function will be found that
+mimics the dissipation of energy in rocks,
+unlike the classical equations of Newtonian viscoelasticity.
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html202"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html#SECTION00131000000000000000">
+Beware of infinity!</A>
+<LI><A NAME="tex2html203"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node16.html#SECTION00132000000000000000">
+Z - transform</A>
+<LI><A NAME="tex2html204"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html#SECTION00133000000000000000">
+Review of impedance filters</A>
+<LI><A NAME="tex2html205"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html#SECTION00134000000000000000">
+Causal integration</A>
+<LI><A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html#SECTION00135000000000000000">
+Muir's rules for combining impedances</A>
+<LI><A NAME="tex2html207"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html#SECTION00136000000000000000">
+Impedance defined from reflectance</A>
+<LI><A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html#SECTION00137000000000000000">
+Functional analysis</A>
+<LI><A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html#SECTION00138000000000000000">
+Wide-angle wave extrapolation</A>
+<LI><A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node23.html#SECTION00139000000000000000">
+Fractional integration and constant  Q</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">Beware of infinity!</A>
+<B> Up:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<B> Previous:</B> <A NAME="tex2html193"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">Gazdag's v(x) method</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

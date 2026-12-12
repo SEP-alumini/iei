@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Impedance defined from reflectance</TITLE>
+<META NAME="description" CONTENT="Impedance defined from reflectance">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html261"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html">Functional analysis</A>
+<B> Up:</B> <A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html262"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">Muir's rules for combining</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00136000000000000000">
+Impedance defined from reflectance</A>
+</H2>
+<P><P>
+The size of the class of filters called
+<EM>impedances</EM>
+will be seen to be large, because impedances are derived
+by transformation from an easily specified family of filters called
+<EM>reflectances,</EM>
+say,  <I>c</I><SUB><I>t</I></SUB> and its Fourier transform  <IMG WIDTH="34" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img140.gif"
+ ALT="$C( \omega )$">.To be a reflectance, the time function must be strictly causal,
+and the frequency function must be strictly less than unity.
+By
+<EM>strictly</EM>
+<EM>causal</EM>
+it is meant that the time function vanishes
+both at zero time and before.
+For example, take  <IMG WIDTH="110" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img141.gif"
+ ALT="$-1\ < \ \rho\ < \ +1$"> and the
+reflectance  <I>c</I><SUB><I>t</I></SUB> to
+be an impulse of size  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img132.gif"
+ ALT="$\rho$"> after a time  <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img142.gif"
+ ALT="$\Delta t$">.The Fourier transform is
+<A NAME="eqn:6p18">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p18">&#160;</A><IMG WIDTH="206" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img143.gif"
+ ALT="\begin{displaymath}
+C \eq \rho\, Z \eq \rho \ e^{ i \omega \Delta t }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(45)</TD></TR>
+</TABLE>
+Obviously, the product of two reflectances is another reflectance.
+<P><P>
+An impedance has been defined to be a causal filter with
+a causal inverse and a Fourier transform whose real part is positive.
+It will be shown that 
+from any reflectance  <I>C</I> the expression
+<A NAME="eqn:6p19">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p19">&#160;</A><IMG WIDTH="129" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img144.gif"
+ ALT="\begin{displaymath}
+R \eq {1\ -\ C \over 1\ +\ C}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(46)</TD></TR>
+</TABLE>
+generates an impedance.
+There are three things to show:
+<I>R</I> is causal, has a causal inverse, and is PR.
+First because of the assumption that  <I>C</I> has a magnitude
+strictly less than unity, <IMG WIDTH="63" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img145.gif"
+ ALT="$C \bar C \ < \ 1$">,the denominator expands to a convergent  <IMG WIDTH="128" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img146.gif"
+ ALT="$1\,+\,C\,+\,C^2 \,+ \cdots$">.Second, the inverse of  <I>R</I> is found by simply changing the sign of  <I>C</I>.
+Third, multiply top and bottom by the complex conjugate:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p20a">&#160;</A><A NAME="eqn:6p20b">&#160;</A><A NAME="eqn:6p20a">&#160;</A><A NAME="eqn:6p20b">&#160;</A><A NAME="eqn:6p20b">&#160;</A><A NAME="eqn:6p20a">&#160;</A><IMG WIDTH="361" HEIGHT="90" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img147.gif"
+ ALT="\begin{eqnarray}
+\Re \ R &=& \Re \ {(1\ -\ C)\,(1\ +\ \bar C ) \over \ \rm{posit...
+ ... \ +\ \ \ \rm{imaginary} \over \ \rm{positive} }
+\ \ \ \ge \ \ \ 0\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(47)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(48)</TD></TR>
+</TABLE>
+which shows that  <I>R</I> has a real part that is positive.
+<P><P>
+The expression for  <I>R</I>(<I>C</I>) is easily back-solved for  <I>C</I>(<I>R</I>),
+but the converse theorem, that every  <I>R</I> generates a reflectance,
+is harder to show.
+Nevertheless, it will be proved, along with a deeper theorem.
+A filter that is both causal and PR is said to be CPR.
+The deeper theorem is that
+<EM>
+every CPR has an inverse and hence is an impedance.
+</EM>
+This will be proved by showing that every CPR--say,
+<IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img148.gif"
+ ALT="$\hat R$">, --can be used to construct a reflectance  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img149.gif"
+ ALT="$\hat C$">, which,
+since it is a reflectance,
+implies that the CPR  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img148.gif"
+ ALT="$\hat R$"> is an impedance  <I>R</I>.
+Backsolving gives
+<A NAME="eqn:6p21">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p21">&#160;</A><IMG WIDTH="129" HEIGHT="45"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img150.gif"
+ ALT="\begin{displaymath}
+\hat C \eq {1\ -\ \hat R \over 1\ +\ \hat R}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(49)</TD></TR>
+</TABLE>
+<P><P>
+Proof requires that two things be shown--first,
+that the magnitude of  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img149.gif"
+ ALT="$\hat C$"> is less than unity.
+To show this, form the magnitude of the denominator and
+subtract the magnitude of the numerator.
+The result is four times the real part of  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img148.gif"
+ ALT="$\hat R$">,  which is positive.
+Second,  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img149.gif"
+ ALT="$\hat C$"> must be proved causal.
+This is harder.
+<IMG WIDTH="77" HEIGHT="21" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img151.gif"
+ ALT="$(1\ +\ \hat R )^{-1} $"> can be expanded into
+a sum of positive powers of  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img148.gif"
+ ALT="$\hat R$"> and 
+hence of positive powers of the delay operator.
+But the convergence of the series is not assured, because
+nothing requires  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img148.gif"
+ ALT="$\hat R$"> to be less than unity.
+<P><P>
+To prove that  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img149.gif"
+ ALT="$\hat C$"> is causal,
+we will take advantage of rule 1, namely, that an impedance can be
+scaled by any real positive number that you like,
+and it will still be an impedance.
+Consider a function that is similar to  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img149.gif"
+ ALT="$\hat C$">.<A NAME="eqn:6p22">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p22">&#160;</A><IMG WIDTH="139" HEIGHT="45"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img152.gif"
+ ALT="\begin{displaymath}
+B \eq { 1 \ -\ \epsilon \, \hat R \over 1\ +\ \epsilon \, \hat R }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(50)</TD></TR>
+</TABLE>
+Choose <IMG WIDTH="5" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img129.gif"
+ ALT="$\epsilon$"> small enough
+that for all  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$">,  <IMG WIDTH="55" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img153.gif"
+ ALT="$\epsilon \vert \hat R \vert < 1$">.This ensures a convergent expansion for the denominator in
+positive powers of  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img148.gif"
+ ALT="$\hat R$"> and hence  <I>Z</I>.
+The expansion contains only positive powers in the delay operator.
+Thus  <I>B</I> is a reflectance, and its corresponding
+impedance is  <IMG WIDTH="5" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img154.gif"
+ ALT="$\hat \epsilon$">.But an impedance can always be scaled by a positive number.
+Taking the number to be  <IMG WIDTH="21" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img155.gif"
+ ALT="$1/ \epsilon$"> shows that  <IMG WIDTH="11" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img148.gif"
+ ALT="$\hat R$"> is an impedance.
+This completes the proof that every CPR is an impedance.
+<P><P>
+So impedances arise more easily than you might think.
+It is not necessary to have a reflectance  <I>C</I> to insert into
+the relation  <I>R</I> = (1-<I>C</I>)/(1+<I>C</I>).
+We only need to have a CPR.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html261"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html269"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html">Functional analysis</A>
+<B> Up:</B> <A NAME="tex2html268"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html262"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">Muir's rules for combining</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

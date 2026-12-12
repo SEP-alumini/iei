@@ -1,0 +1,149 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Slanted deconvolution and inversion</TITLE>
+<META NAME="description" CONTENT="Slanted deconvolution and inversion">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node15.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html230"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html">The split Backus filter</A>
+<B> Up:</B> <A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Previous:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node15.html">Subtractive removal of multiple</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00125000000000000000">
+Slanted deconvolution and inversion</A>
+</H2>
+<P><P>
+Because of the wide offsets used in practice, it has become clear that
+seismologists must pay attention to differences in the sea floor
+from bounce to bounce.
+A straightforward and appealing method of doing so was
+introduced by Taner [1980]--that was his
+<EM>radial-trace</EM>
+method.
+A radial trace is a line cutting through a common-shot profile along
+some line of constant  <IMG WIDTH="55" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img27.gif"
+ ALT="$r\,=\,h/t$">.Instead of deconvolving a seismogram at constant offset,
+we deconvolve on a radial trace.
+The deconvolution can be generalized to
+a downward-continuation process.
+Downward continuation of a radial trace may be approximated by time shifting.
+Unfortunately, there is a problem when the data on the line
+consists of both sea-floor multiples and peglegs, because these
+require different trajectories.
+The problem is resolved, at least in principle, by means of Snell waves.
+Estevez, in his dissertation [1977],
+showed theoretically how Snell waves could also
+be used to resolve other difficulties,
+such as diffraction and lateral velocity variation (if known).
+An example illustrating the relevance of the 
+differing depths of the sea floor on different bounces, is shown in
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html#fig:estevez">15</A>.
+<P><P>
+<P><CENTER>
+<A NAME="fig:estevez">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/estevez.gif" width=450 ALT = "estevez"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/estevez.gif">estevez</A>
+<BR>
+Figure 15</STRONG> 
+	Time of multiple depends on sum of all times. (Estevez [1977])
+<P>
+<BR>
+ <A HREF="../Gif/estevez_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Incompleteness of the data causes us to have problems 
+with most inversion methods.
+Data can be incomplete in time, space, or in its spectrum.
+Any recursive method must be analyzed to ensure that
+an error made at shallow depths
+will not compound uncontrollably during descent.
+All data is spectrally incomplete.
+Also, with all data there is uncertainty about the shot waveform.
+At the <I>p</I>-values for which pegleg multiples are a problem,
+the first sea-floor bounce usually occurs
+too close to the ship to be properly recorded.
+To solve this problem,
+Taner built a special auxiliary recording system.
+<P><P>
+It is an advantage for Snell wave methods that
+slant stacking creates some signal-to-noise enhancement
+from the raw field data,
+but it is a disadvantage that the downward
+continuation must continue to all depths.
+The methods to be discussed next
+are before-stack methods, but they do not require downward
+continuation much below the sea floor.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html230"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html">The split Backus filter</A>
+<B> Up:</B> <A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Previous:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node15.html">Subtractive removal of multiple</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

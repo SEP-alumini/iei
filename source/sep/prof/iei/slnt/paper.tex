@@ -1,0 +1,1927 @@
+\chapter{Slanted waves}
+\label{paper:slnt}
+
+%\section{INTRODUCTION}
+\par
+In this final chapter of the book are gathered together imaging concepts
+that have been published,
+but have not yet come into routine industrial use.
+The first part of this chapter develops the mathematical concept
+of linear moveout and how it relates to velocity analysis.
+Data can be focused so that the interval velocity can be read directly.
+The latter part of the chapter is about multiple reflections.
+Here too linear moveout helps to define the problem.
+You will see basic mathematical tools that have the power
+to deal with multiple reflections and lateral velocity variations.
+This chapter has many data processing proposals.
+They are not descriptions of production processes!
+\subsection{Interpreting seismic data}
+\par
+Initially I regarded this chapter as one for specialists
+interested mainly in devising new processes.
+Then I realized that in dealing with things
+that don't seem to work as they are expected to,
+we are really, for the first time,
+struggling to contend with reality,
+not with what theory predicts.
+This can hold much interest for skilled interpreters.
+\par
+The heart of petroleum prospecting is the interpretation of
+reflection seismic data.
+What is seismic interpretation?
+To be a ``routine interpreter'' you must know
+everything on which theory and practice generally agree.
+To be a 
+{\em  good}
+interpreter you must know
+the ``noise level'' of alternate phenomena with similar effects.
+Anomalies in seismic data can arise from
+the complexity of the earth itself,
+from seismic wave propagation in the earth
+(deep, near surface, or out of plane),
+or from imperfections in recording and imaging techniques.
+To make realistic judgements in so wide a realm,
+you must be a seismologist
+who is part geologist, part engineer, and part mathematician.
+This chapter will not teach you to be a good interpreter,
+but it will offer you a chance to observe some critical thinking
+about the relationship of seismic theory to seismic data.
+\subsection{Leaning}
+\par
+Echo delay is much like depth.
+We usually measure angles by their departure from the
+{\em  vertical}
+ray,
+while in reality zero-offset data is rarely recorded.
+The best seismic data is usually far from vertical.
+In this chapter a pattern of thinking is developed that
+is oriented about a selected nonvertical ray.
+Rotation of coordinates does not solve the problem
+since after rotation,
+the plane on which measurements would be made
+would no longer be simply  $z=0$.
+Rotation would also make a mess of the simple seismic velocity
+function  $v(z)$  by making it a strongly two-dimensional
+function  $v'  ( x'  , z'  )$.
+The view of offset presented in chapter \ref{ofs/paper:ofs}
+may have seemed rather complete,
+but in fact it was not very general because
+square roots were expanded about the vertical ray.
+The Stolt stretch
+illustrated the advantage of leaving the hyperbola top
+and getting out on the flanks.
+\par
+Linear moveout (LMO) is the way to reorient our thinking
+about nonvertical rays.
+While not widely incorporated in the modern production environment,
+this deeper view of offset is of special interest to researchers.
+It offers an understanding of multiple reflections,
+a subject untouched in chapter \ref{ofs/paper:ofs}.
+It also offers a better understanding of velocity estimation.
+\subsection{Stepout review}
+\par
+\par
+Earlier a
+{\em  Snell} wave %
+\rm was defined
+as a plane wave that has become nonplanar
+by moving into a velocity-stratified medium  $v=v(z)$.
+A plane wave keeps its angle of propagation constant,
+while a Snell wave keeps its stepout  $dt/dx$  a constant
+function of  $z$.
+Figure~\ref{fig:fronts} shows a Snell wave incident on the earth's surface.
+\activeplot{fronts}{height=2.2in}{NR}{
+	Wavefront arrival at earth's surface, showing that
+	observation of  $dt/dx$  gives
+	the ratio  $dt/dx=( \sin \, \theta ) / v$.
+	}
+The wavefronts at successive times are not parallel to each other;
+they are horizontal translations of one another.
+The
+{\em  slowness}
+of horizontal motion is called the
+{\em  stepout.}
+It is measured in units of inverse velocity
+and is given as milliseconds per meter or as seconds per kilometer.
+The slowness, denoted as  $p$, is also called the
+{\em  ray}
+{\em  parameter}
+or the 
+{\em  Snell}
+{\em  parameter:}
+\begin{equation}
+p  \eq  {dt \over dx } \eq  {\sin \, \theta (z)   \over v (z)}
+  \eq \hbox{const} (z)
+\label{eqn:0p1}
+\end{equation}
+
+\section{RADIAL TRACES}
+\par
+Radial trace sections were introduced as an alternative
+to constant-offset sections.
+Previously
+the goal was to achieve a proper migration of 
+nonzero-offset data.
+We also saw the definition of dip moveout (DMO).
+DMO simplifies further analysis
+because after DMO we can analyze gathers
+assuming that they come from a horizontally layered earth.
+\par
+A %
+{\em  radial trace gather %
+} is defined by a deformation of
+an ordinary gather.
+Let the ordinary gather be denoted by  $P(x,t)$.
+Let the radial parameter be denoted by  $r=x/t$.
+Then the radial trace gather  $P'  (r,t)$  is defined
+by the deformation  $P'  (r,t) = P(rt,t)$.
+\par
+The horizontal location  $x$  of the tip of a ray moves according
+to  $x=vt\sin \theta$.
+So in a constant-velocity medium,
+the radial trace with a fixed  $r=x/t$  contains
+all the energy that propagates at angle  $\theta$.
+\par
+The constancy of propagation angle within a radial trace
+should be helpful in the analysis of multiple reflections.
+It should also be helpful in compensation for the shot waveform,
+since the antenna effects of the shot and geophone arrays
+are time-invariant on each radial trace.
+\par
+Assuming reflectors at depth  $z_j$  and constant velocity,
+hyperbolic travel-time curves are
+\begin{equation}
+t^2 \, v^2  \eq  x^2 \ +\  z_j^2
+\label{eqn:1p1}
+\end{equation}
+Let us see what happens to the hyperbola (\ref{eqn:1p1}) when the offset $x$ is
+transformed to the radial parameter  $r\,=\,x/t$.
+We get an equation for a family of curves
+in the $(r,t)$-plane (plotted in Figure~\ref{fig:radial1}.
+\begin{equation}
+z_j^2  \eq  t^2 \  ( \, v^2 \ -\  r^2 )
+\label{eqn:1p2}
+\end{equation}
+\activeplot{radial1}{height=2.7in}{ER}{
+	Family of hyperbolas before and after transformation to radial space.
+	}
+\par
+The asymptotes, instead of being 
+along sloping lines  $x^2 = \pm v^2 t^2$,
+are along vertical lines  $r= \pm v$.
+The filled region of the  $(r,t)$-plane is rectangular, while the filled
+region of the $(x,t)$-plane is triangular.
+\par
+Figure~\ref{fig:radial2} shows a field profile before and
+after transformation to radial space.
+\activeplot{radial2}{height=2.4in}{NR}{
+	Field profile from Alberta (Western Geophysical)
+	interspersed with zero traces,
+	shown before and after radial-trace deformation.
+	}
+Zero traces were interspersed between live ones
+to clarify the shape of the deformation.
+To understand this deformation,
+it helps to remember that
+a field trace is a curve of constant $x\,=\,rt$.
+\par
+An interesting aspect of the radial-trace transformation
+is its effect on ground roll.
+A simple model of ground roll
+is a wave traveling horizontally at a constant rate.
+So on a radial-trace gather the ground roll
+is found as d.c. (zero frequency) on a few radial
+traces near  $r= \pm v_{\rm roll}$.
+Figure~\ref{fig:radial3} shows an approximation to the idealization.
+\subsection{Moveout-corrected radial traces}
+\par
+Moveout correction may be regarded as a transformation
+from time to depth.
+When the moveout correction is properly done,
+all traces should show the same depth-dependent reflectivity.
+In principle, radial moveout correction proceeds by
+introducing  $z$  and
+eliminating  $t$  with the substitution  $t v =\sqrt { z^2 + x^2 }$.
+In practice you would prefer a travel-time-depth axis to a depth axis.
+So the transformation equation
+becomes  $t =\sqrt { \tau^2 + x^2 / v^2 }$.
+Eliminating  $x$  with  $rt$  we get
+\begin{equation}
+t  \eq   {\tau \over  \sqrt { 1 \ -\  {r^2} / {v^2} } }
+\label{eqn:1p3}
+\end{equation}
+\par
+Inspecting (\ref{eqn:1p3}) we see that moveout correction
+in radial-trace coordinates is a
+{\em  uniform}
+{\em  compression}
+of the time $t$-axis into a $\tau$-axis.
+The amount of compression is fixed when  $r$  is fixed.
+The amount of compression does not change with time.
+The uniformity of the compression is an aid to modeling
+and removing the effects of shot waveforms and multiple reflections.
+It is curious to note that
+moveout correction of radial traces
+{\em  compresses}
+time, while
+moveout correction of constant-offset data
+{\em  stretches}
+time nonuniformly.
+Figure~\ref{fig:radial3} shows a field profile before and after
+the radial-trace transformation.
+\activeplot{radial3}{width=6in}{NR}{
+	Field profile from Alberta (Western Geophysical)
+	shown before and after deformation into radial traces.
+	}
+\subsection{Snell traces}
+\par
+the radial-trace coordinate system can be used
+no matter what the velocity of the earth.
+But the coordinate system has a special advantage
+when the velocity is constant,
+because then it gathers all the energy of a fixed propagation angle.
+The logical generalization to stratified media is to gather all
+the energy with a fixed Snell parameter.
+A %
+{\em  Snell trace %
+} is defined (Ottolini)
+as a trajectory on the $(x,t)$-plane where
+the stepout  $p=dt/dx$  would be constant if the velocity were  $v(z)$.
+Where the velocity increases with depth,
+the Snell traces bend upward.
+The Snell trace trajectory is readily found
+by integrating the ray equations: 
+\begin{equation}
+x  \eq  \int_0^z \  \tan \, \theta \ dz
+\label{eqn:1p4a}
+\end{equation}
+\begin{equation}
+t  \eq  \int_0^z \  {dz \over  v \  \cos \, \theta }
+\label{eqn:1p4b}
+\end{equation}
+To do moveout correction on the Snell traces,
+introduce the vertical travel-time depth  $t$  such
+that  $dz=vd \tau$.
+The radial-trace moveout-correction equations become
+\begin{eqnarray}
+x(p, \tau ) \ \ \ &=&\ \ \ 
+\int_0^{\tau} \  {p\,v^2   \over  \sqrt{1-p^2 v^2 } }\ \ d \tau
+\label{eqn:1p5a}
+\\
+t(p, \tau ) \ \ \ &=&\ \ \ 
+\int_0^{\tau} \  {1 \over  \sqrt{1-p^2 v^2 } } \ \ d \tau 
+\label{eqn:1p5b}
+\end{eqnarray}
+\par
+Where the earth velocity is stratified,
+Snell traces have a theoretical advantage over radial traces.
+However they have the disadvantage that the curves could become multibranched,
+so that the transformation would not be one-to-one.
+So in practice you might use a simplified velocity model
+instead of your best estimate of the true velocity.
+\par
+More philosophically,
+the transition from constant-offset traces to radial traces is a big one,
+whereas the transition from radial traces to Snell traces is not so large.
+Since the use of radial traces is not widespread,
+we can speculate that the practical usefulness of Snell traces
+may be further limited.
+
+\section{SLANT STACK}
+\par
+Slant stack is a transformation of the offset axis.
+It is like steering a beam of seismic waves.
+I believe I introduced the term %
+{\em  slant stack %
+} (Schultz and Claerbout [1978])
+as a part of a migration method to be described next.
+I certainly didn't invent the slant-stack concept!
+It has a long history in exploration seismology going back to Professor Rieber
+in the 1930s and to Professor Riabinkin in the Soviet Union.
+Mathematically, the slant-stack concept
+is found in the Radon [1917] transformation.
+\par
+The slant-stack idea resembles the Snell trace method
+of organizing data around emergent angle.
+The Snell trace idea selects data based
+on a hypothetical velocity predicting the local stepout  $p= dt/dx$.
+Slant stack does not
+{\em  predict}
+the stepout, but
+{\em  extracts}
+it by filtering.
+Thus slant stack does its job correctly whether or not the
+velocity is known.
+When the velocity of the medium is known,
+slant stack enables immediate downward continuation
+even when mixed apparent velocities are present
+as with diffractions and multiple reflections.
+\subsection{Slant stacking and linear moveout}
+\par
+Looking on profiles or gathers for events
+of some particular stepout  $p=dt/dx$  amounts to
+scanning hyperbolic events to find
+the places where they are tangent to a straight line of slope  $p$.
+The search and analysis will be easier if the
+data is replotted with
+{\em  linear moveout}---that is, if energy located at offset  $x=g-s$  and
+time  $t$  in the $(x,t)$-plane
+is moved to time  $\tau  =  t-px$  in the  $(x, \tau )$-plane.
+This process is depicted in Figure~\ref{fig:lmo}.
+\activeplot{lmo}{width=6in}{NR}{
+	Linear moveout converts the task
+	of identifying tangencies to constructed parallel lines
+	to the task of locating the tops of convex events.
+	}
+The linear moveout converts all events
+stepping out at a rate  $p$ in $(x,t)$-space to
+``horizontal'' events in $(x, \tau )$-space.
+The presence of horizontal timing lines facilitates
+the search for and the identification and measurement
+of the locations of the events.
+
+\par
+After linear moveout $\tau = t - px$,
+the components in the data that have Snell parameters near  $p$  are 
+slowly variable along the $x' $-axis.
+To extract them, apply a low-pass filter on the $x' $-axis,
+and do so for each value of  $\tau$.
+The limiting case of low-frequency filtering is extracting the mean.
+This leads to the idea of slant stack.
+\par
+To %
+{\em  slant stack%
+} ,
+do linear moveout with  $\tau=t-p x $, then sum over  $x' $.
+This is the same as summing along slanted lines in $(t,x)$-space.
+In either case, the entire gather $ \  P ( x , t ) \  $ gets converted
+to a single trace that is a function of  $ \tau $.
+\par
+Slant stack assumes that the sum over observed offsets
+is an adequate representation of integration over all offset.
+The (slanted) integral over offset will receive its major contribution from 
+the zone in which
+the path of integration becomes tangent
+to the hyperboloidal arrivals.
+On the other hand,
+the contribution to the integral is vanishingly small
+when the arrival-time curve crosses the integration curve.
+The reason is that propagating waves have no zero-frequency component.
+\par
+The strength of an arrival depends on the length of the zone of tangency.
+The Fresnel definition of the length of the zone of tangency
+is based on a half-wavelength condition.
+In an earth of constant velocity (but many flat layers)
+the width of the tangency zone
+would broaden with time as the hyperbolas flatten.
+This increase goes as  $\sqrt{t}$, which accounts
+for half the spherical-divergence correction.
+In other words, slant stacking takes us from two dimensions to one,
+but a  $\sqrt{t}$  remains to correct the conical wavefront of three
+dimensions to the plane wave of two.
+\subsection{Slant-stack gathers are ellipses}
+\par
+A slant stack of a data gather yields a single trace
+characterized by the slant parameter  $p$.
+Slant stacking at many $p$-values yields a
+%
+{\em  slant-stack gather. %
+} (Those with a strong mathematical-physics background
+will note that slant stacking transforms travel-time curves
+by the Legendre transformation.
+Especially clear background reading is found in
+{\em  Thermodynamics,}
+by H.B. Callen, Wiley, 1960, pp. 90-95).
+
+\par
+Let us see what happens to the familiar family of hyperbolas
+$t^2 v^2 = z_j^2 + x^2$  when we slant stack.
+It will be convenient to consider the circle and hyperbola
+equations in %
+{\em  parametric %
+} form,
+that is,
+instead of  $ t^2 v^2 = x^2 + z^2$,
+we use  $z=vt\cos\theta$  and  $x=vt\sin\theta$  or  $x=z\tan\theta$.
+Take the equation for linear moveout
+\begin{equation}
+\tau  \eq  t \ \ -\ \  p \  x
+\label{eqn:2p1}
+\end{equation}
+and eliminate  $t$  and  $x$  with the parametric equations.
+\begin{equation}
+\tau  \eq  {z \over  v \  \cos \, \theta } \ \ -\ \ 
+{\sin \, \theta  \over v }\ \  z \  \tan \, \theta
+ \eq  {z \over v }\  \cos\,\theta
+\label{eqn:2p2}
+\end{equation}
+\begin{equation}
+\tau  \eq  {z \over v }\  \sqrt{ 1 \ -\  p^2 v^2 }
+\label{eqn:2p3}
+\end{equation}
+Squaring gives the familiar ellipse equation
+\begin{equation}
+\left( {\tau \over z } \right)^2 \ \ +\ \  p^2  \eq  {1 \over v^2}
+\label{eqn:2p4}
+\end{equation}
+Equation (\ref{eqn:2p4}) is plotted in Figure~\ref{fig:sstt}
+for various reflector depths $z_j$.
+\activeplot{sstt}{height=2.7in}{ER}{
+	Travel-time curves for a data gather on a multilayer earth model of
+	constant velocity before and after slant stacking.
+	}
+
+\subsection{Two-layer model}
+\par
+Figure~\ref{fig:sslayer} shows the travel times of waves in a two-layer model.
+\activeplot{sslayer}{height=2.65in}{ER}{
+	Identification of precritical reflection ($a$),
+	postcritical reflection ($b$),
+	and head wave ($c$).
+	}
+As is the usual case, the velocity is higher in the deeper layer.
+At the left are the familiar hyperboloidal curves.
+Strictly, the top curve is exactly a hyperbola
+whereas the lower curve is merely hyperboloidal.
+The straight line through the origin represents energy traveling
+horizontally along the earth's surface.
+The lower straight line is the head wave.
+(In seismology it is often called the
+{\em  refracted}
+wave, but this name can cause confusion).
+It represents a ray that
+hits the deeper layer at critical angle and then
+propagates horizontally along the interface.
+\par
+The right side of the figure shows the travel-time curves after slant stacking.
+Note that curves cross one another in the $(x,t)$-space
+but they do not cross one another in the $(p, \tau )$-space.
+The horizontal axis  $p=dt/dx$  has physical dimensions
+inverse to velocity.
+Indeed, the velocity of each layer may be read from its travel-time curve
+as the maximum $p$-value on its ellipse.
+The head waves---which are straight lines in $(x,t)$-space---are points
+in $(p, \tau )$-space located where the ellipsoids touch.
+The top curve in $(p, \tau )$-space is exactly an ellipse,
+and the lower curve is merely ellipsoidal.
+\subsection{Interval velocities from slant stacks}
+\par
+Earlier we showed that downward continuation of Snell waves
+is purely a matter of time shift.
+The amount of time shift depends only on the angle of the waves.
+For example, a frequency domain equation for the shifting is
+\begin{equation}
+P( \omega , p,z_2 )  \eq  
+P( \omega , p,z_1 ) \  e^{ - i\, {\omega \over v }\ 
+\sqrt { 1\ -\ p^2 v^2 }\ (z_2 \ -\  z_1 )}
+\label{eqn:2p5}
+\end{equation}
+Downward continuing to the first reflector,
+we find that 
+the first reflections should arrive at zero time.
+In migration it is customary to retard time with respect to the zero-dip ray.
+So downward continuation in retarded time flattens the first reflection
+without changing the zero-dip ray.
+Time shifting the data to align on the first-layer reflection
+is illustrated by the third panel in Figure~\ref{fig:schultz}.
+The first panel shows the velocity model,
+and the second panel shows the slant stacks at the surface.
+After the first reflector is time aligned,
+we have the data that should be observed at the bottom
+of the first layer.
+Now the next deeper curve is an exact ellipse.
+Estimate the next deeper velocity from that next deeper ellipse.
+Continue the procedure to all depths.
+This method of velocity estimation was proposed and tested by P. Schultz [1982].
+\par
+Figure~\ref{fig:schultz} illustrates the difficulty caused by a shallow,
+high-velocity layer.
+\activeplot{schultz}{height=1.2in}{ER}{
+	Schultz flattening on successive layers.
+	}
+Reflection from the bottom of any deeper, lower-velocity layer
+gives an incomplete ellipse.
+It does not connect to the ellipse above
+because it seems to want to extend beyond.
+The large $p$-values (dotted in the figure)
+are missing because they are blocked by the high-velocity
+(low $p$) layer above.
+The cutoff in  $p$  happens where waves in the high-velocity layer
+go horizontally.
+So there are no head waves on deeper, lower-velocity layer bottoms.
+\par
+Schultz's method of estimating velocity from an ellipse
+proceeds by summing on scanning ellipses of various velocities
+and selecting the one with the most power.
+So his method should not be troubled by shallow high-velocity layers.
+It is interesting to note that when the velocity
+does increase continuously with depth,
+the velocity-depth curve can be read directly from
+the rightmost panel of Figure~\ref{fig:schultz}.
+The velocity-depth curve would be the line connecting the ends (maximum $p$)
+of the reflections,
+i.e. the head waves.
+
+\subsection{Interface velocity from head waves}
+\par
+The determination of earth velocity from head waves
+is an old subject in seismology.
+Velocity measurement from head waves,
+where it is possible,
+refers to a specific depth---the depth of the interface---so
+it has even better depth-resolving power
+than an %
+{\em  interval %
+} velocity
+(the velocity of a depth interval between two reflections).
+\par
+Traditionally, head-wave velocity analysis
+involved identification (picking) of travel times.
+Travel times are hard to pick out on noisy data.
+Clayton and McMechan [1981] introduced a new method
+based on the wavefield itself,
+instead of on picked travel times.
+They did for the velocity analysis of head waves
+what wave-equation migration did for reflections.
+\activeplot{sshead}{width=6in}{NR}{
+	The upper figure (a) contains a synthetic head-wave profile
+	(plotted with linear moveout).
+	The data is transformed by slant stack
+	to the lower half of the figure (b).
+	The result of downward continuation of this slant-stacked wavefield (b)
+	is shown in Figure~\protect\ref{fig:sshead2}.
+	(Clayton \& McMechan)
+	}
+\par
+The same idea for getting velocity from
+back-scattered head waves on sections
+can be used on ordinary head waves on common-midpoint gathers.
+On gathers you have the extra information not on a section that
+downward continuation focuses energy on zero offset.
+The focus is not a featureless point.
+Take original data to consist of a head wave only, with no reflection.
+Downward continuation yields a focus at zero offset.
+The focus is a concentrated patch of energy
+oriented with the same stepout  $dt/dh$  as the original unfocused head wave.
+Summing through the focus at all possible orientations (slant stack)
+transforms the data   $u(h, \tau )$  to dip space, say  $\bar u (p,  \tau  )$.
+The velocity of the earth at travel-time depth  $ \tau $  is found
+where the seismic energy has concentrated on the  $(p,  \tau  )$-plane.
+The velocity is given directly by  $v( \tau ) = 1/p( \tau )$.
+Given  $v( \tau )$,  $v(z)$  is readily found.
+Or the entire calculation could 
+be done in depth  $z$  directly instead of in travel-time depth  $\tau$.
+\par
+Clayton and McMechan actually do the downward continuation
+and the slant stack in the opposite order.
+They slant stack first and then downward continue.
+In principle these processes
+can be done in either order.
+Remember that we are bootstrapping to the correct earth velocity.
+Slant stacking does not depend on the earth's velocity,
+but downward continuation does.
+Slant stacking need be done only once if it is done first,
+which is why Clayton and McMechan do it that way.
+Figures \ref{fig:sshead} and \ref{fig:sshead2} show
+one of their examples.
+\par
+\activesideplot{sshead2}{width=3.5in}{NR}{
+	The result of downward continuation of the slant-stacked wavefield
+	at the top of Figure~\protect\ref{fig:sshead} 
+	with the correct velocity-depth function (the solid line).  
+	(Clayton \& McMechan)
+	}
+\par
+Compare the method of Clayton and McMechan to that of Schultz.
+Schultz flattens the reflections by a method
+that is sensitive to the large $p$ parts of the ellipse.
+Clayton and McMechan look only at the largest $p$ part of the ellipse.
+Schultz has the advantage that a method based on reflection
+is not troubled by high-velocity layers,
+but the disadvantage that decision making is required during the descent.
+Clayton and McMechan present the interpreter with a plane of information
+from which the interpreter selects the velocity.
+Clayton and McMechan's velocity space is a linear, invertible function
+of the data.
+
+\subsection{Slant stack and Fourier transform}
+\par
+Let  $u(x,t)$  be a wavefield.
+The %
+{\em  slant stack %
+} $\bar u (p, \tau )$  of the wavefield
+is defined mathematically by
+\begin{equation}
+\begin{tabular}{|c|}   \hline
+  \\
+$\overline{u}(p, \tau) = \int u(x, \tau + px)\ dx$ 
+   \\             \\   \hline
+\end{tabular}
+\label{eqn:2p6}
+\end{equation}
+\par
+The integral across $x$ in (\ref{eqn:2p6}) is done at constant $\tau$, which
+is a slanting line in the $(x,t)$-plane.
+\par
+Slant stack is readily expressed in Fourier space.
+The definition of the two-dimensional Fourier transformation of the
+wavefield  $u(x,t)$  is
+\begin{equation}
+U(k, \omega )  \eq
+\int \int \  e^{{i} \omega t \,-\, i k x} \ u(x,t)\ dx\ dt
+\label{eqn:2p7}
+\end{equation}
+Recall the definition of Snell's parameter
+in Fourier space  $p=k/ \omega$  and
+use it to eliminate $k$ from the 2-D Fourier transform (\ref{eqn:2p7}).
+\begin{equation}
+U( \omega p , \omega )  \eq 
+\int \int \  e^{{i} \omega (t\,-\,px) } \ u(x,t)\ dx\ dt
+\label{eqn:2p8}
+\end{equation}
+Change the integration variable from  $t$  to  $\tau=t-px$.
+\begin{equation}
+U( \omega p , \omega )  \eq 
+\int \  e^{{i}\omega\tau} \ [\ \int \  u(x, \tau \,+\,px )\ dx\ ]\ d \tau
+\label{eqn:2p9}
+\end{equation}
+Insert the definition (\ref{eqn:2p6}) into (\ref{eqn:2p9}).
+\begin{equation}
+U( \omega p , \omega )  \eq 
+\int \  e^{{i} \omega \tau } \  \, {\bar u} ( p, \tau ) \ d \tau
+\label{eqn:2p10}
+\end{equation}
+Think of  $U( \omega p, \omega )$ as a one-dimensional function of  $\omega$
+that is extracted from the $(k, \omega )$-plane
+along the line  $k = \omega p$.
+\par
+The inverse Fourier transform of (\ref{eqn:2p10}) is
+\begin{equation}
+\begin{tabular}{|c|}   \hline
+  \\
+$\overline{u}(p, \tau)\ =\ \int e^{-i\omega\tau} 
+        U(\omega p, \omega)\ d\omega$    \\
+             \\   \hline
+\end{tabular}
+\label{eqn:2p11}
+\end{equation}
+\par
+The result (\ref{eqn:2p11}) states that a slant stack can be created
+by Fourier-domain operations.
+First you transform  $u(x,t)$  to  $U( k , \omega )$.
+Then extract  $U( \omega p , \omega ) $  from   $U( k , \omega )$.
+Finally, inverse transform from  $\omega$  to  $\tau$  and
+repeat the process for all interesting values of  $p$.
+\par
+Getting  $U( \omega p , \omega ) $  from   $U( k , \omega )$  seems easy,
+but this turns out to be the hard part.
+The line  $k= \omega p$  will not pass nicely through all
+the mesh points (unless $p=\Delta t / \Delta x$) so
+some interpolation must be done.
+As we have seen from the computational artifacts of Stolt migration,
+Fourier-domain interpolation should not be done casually.
+\par
+Both (\ref{eqn:2p6}) and (\ref{eqn:2p11}) are used in practice.
+In (\ref{eqn:2p6}) you have better control of truncation and aliasing.
+For large datasets, (\ref{eqn:2p11}) is much faster.
+\subsection{Inverse slant stack}
+\par
+{\em  Tomography}
+in medical imaging is based on the same mathematics as
+inverse slant stack.
+Simply stated, (two-dimensional) tomography
+or inverse slant stacking is the reconstruction
+of a function given line integrals through it.
+The inverse slant-stack formula will follow from the definition
+of two-dimensional Fourier integration:
+\begin{equation}
+u(x,t) \eq 
+\int\ e^{{-} i \omega t} \  [\  \int \  e^{{i} k x } \ 
+U(k, \omega ) \ dk\ ]\ d \omega
+\label{eqn:2p12}
+\end{equation}
+Substitute $k= \omega p$ and $dk=\omega\,dp$ into (\ref{eqn:2p12}).
+Notice that when  $\omega$  is negative the integration with  $dp$  runs from
+positive to negative instead of the reverse.
+To keep the integration in the conventional sense of negative to positive,
+introduce the absolute value  $| \omega |$.
+(More generally, a change of variable of volume integrals introduces
+the %
+{\em  Jacobian %
+} of the transformation).
+Thus,
+\begin{eqnarray}
+u(x,t)\ \ \ &=&\ \ \ 
+\int\ e^{{-} i \omega t} \ 
+[\ \int \ e^{i\omega px} \  U( \omega p , \omega ) \  | \omega |  \ dp\ ]
+\ d \omega
+\label{eqn:2p13}
+\\
+u(x,t)\ \ \ &=&\ \ \ 
+\int \  \ \  \int \ 
+e^{{-} i \omega t} \ 
+[ \ 
+U( \omega p , \omega ) \ 
+e^{{i} \omega p x } \ 
+| \omega | \ 
+] \ 
+d \omega \  \ \ 
+dp\ 
+\label{eqn:2p14}
+\end{eqnarray}
+Observe that the \{ \} in (\ref{eqn:2p14}) contain an inverse Fourier transform
+of a product of three functions of frequency.
+The product of three functions in the  $ \omega $-domain is
+a convolution in the time domain.
+The three functions are first  $U( \omega p , \omega )$,
+which by (\ref{eqn:2p11}) is the FT of the slant stack.
+Second is a delay operator  $ e^{{i} \omega p x }$,  i.e
+an impulse function of time at time  $px$.
+Third is an  $ | \omega | $  filter.
+The  $ | \omega | $  filter is called a %
+{\em  rho %
+} filter.
+The %
+{\em  rho %
+} filter does not depend on  $p$  so we may separate it
+from the integration over  $p$.
+Let ``*'' denote convolution.
+Introduce the delay  $px$  as an argument shift.
+Finally we have the inverse slant-stack equation we have been seeking:
+\begin{equation}
+\begin{tabular}{|c|}   \hline
+  \\
+$u(x, t)\ =\ rho (t)\ \ast\ \int\overline{u}(p, t-px)
+    \ dp$  \\      \\   \hline
+\end{tabular}
+\label{eqn:2p15}
+\end{equation}
+\par
+It is curious that the inverse to the slant-stack operation (\ref{eqn:2p6})
+is basically another slant-stacking operation (\ref{eqn:2p15}) with a sign change.
+\subsection{Plane-wave superposition}
+\par
+Equation (\ref{eqn:2p15}) can be simply interpreted
+as plane-wave superposition.
+To make this clear,
+we first dispose of the  %
+{\em  rho %
+} filter by means of a definition.
+\begin{equation}
+\tilde u (p, \tau )  \eq
+\ \it\hbox{rho} ( \tau ) \  {\rm *} \  \bar u ( p, \tau )
+\label{eqn:2p16}
+\end{equation}
+Equation (\ref{eqn:2p16}) will be seen to be more than a definition.
+We will see that $\tilde u (p, \tau )$  can be interpreted as the
+%
+{\em  plane-wave spectrum%
+} .
+Substituting the definition (\ref{eqn:2p16})
+into both (\ref{eqn:2p15}) and (\ref{eqn:2p6}) gives
+another transform pair:
+\begin{equation}
+\begin{tabular}{|c|}   \hline
+  \\
+$u(x, t)\ =\ \int\tilde{u}(p, t-px) dp$  \\
+                   \\   \hline
+  \\
+$\tilde{u}(x, t)\ =\ rho (\tau)\ \ast\ 
+      \int u(x, \tau+px)\ dx$  \\ 
+                    \\   \hline
+\end{tabular}
+\label{eqn:2p17}
+\end{equation}
+\par
+To confirm that  $\tilde u ( p, \tau )$  may be interpreted
+as the plane-wave spectrum,
+we take  $\tilde u ( p, \tau )$  to be the impulse
+function  $\delta (p\,-\,p_0 ) \, \delta ( \tau \,-\, \tau_0 )$  and
+substitute it into the top half of (\ref{eqn:2p17}).
+The result  $u(x,t) = \delta (t-p_0 x - \tau_0 )$
+is an impulsive plane wave, as expected.
+\subsection{Reflection coefficients---spherical versus planar}
+\par
+The amplitudes that you see on the reflected waves on a field profile
+are affected by many things.
+Assume that corrections can be made for the spherical divergence of the wave,
+the transmission coefficients through the layers,
+inner bed multiples, etc.
+What remains are the
+%
+{\em  spherical-wave reflection coefficients%
+} .
+Spherical-wave reflection strengths
+are not the same as the plane-wave reflection coefficients
+calculated in FGDP or by means of Zoeppritz [1919] equations.
+Theoretical analyses of reflection coefficient strengths
+are always based on Fourier analysis.
+The equations in (\ref{eqn:2p17}) provide a link
+between plane-wave reflection coefficients
+and cylindrical-wave reflection coefficients.
+See page 196 for going from cylinders to spheres.
+\subsection{The rho filter}
+\par
+In practical work, the  %
+{\em  rho %
+} filter is often ignored
+because it can be absorbed into the rest of the filtering effects
+of the overall data recording and processing activity.
+However, the  %
+{\em  rho %
+} filter is not inconsequential.
+The integrations in the slant stack enhance low frequencies,
+and the  %
+{\em  rho %
+} filter pushes them back to their appropriate level.
+Let us inspect this filter.
+The  %
+{\em  rho %
+} filter has the same spectrum as does the time derivative,
+but their time functions are very different.
+The finite-difference representation of a time derivative is short,
+only  $\Delta t$  in time duration.
+Because of the sharp corner in the absolute-value function,
+the  %
+{\em  rho %
+} filter has a long time duration.
+The Hilbert kernel  $-1/t$  has a Fourier transform  $i\,\sgn( \omega )$.
+Notice that $| \omega | = (-i \omega ) \,\times\, i\,\sgn ( \omega ) $.
+In the time domain this means that  $ d/dt (-1/t) = 1/t^2 $,
+so  $\ \it\hbox{rho} (t) = 1/t^2+\delta (t)$.
+\par
+An alternate view is that the
+{\em  rho %
+} filter
+should be divided into two parts,
+with half going into the forward slant stack
+and the other half into the inverse.
+Then slant stacking would not cause the power spectrum of the data to change.
+An interesting way to divide the  $| \omega |$  is 
+$| \omega | = \sqrt{-i \omega}\,\sqrt{i \omega }$.
+The expression
+$\sqrt{-i \omega }$  has a causal
+time function and  $\sqrt{i \omega}$ has an anticausal one.
+\par
+In practice, slant stack is not so cleanly invertible as 2-D FT,
+so various iteration and optimization techniques are often used.
+
+\begin{exer}
+\item
+Assume that  $v(z)=$const and prove that the width of a Fresnel
+zone increases in proportion to  $\sqrt{t}$.
+\item
+Given  $v(z)$, derive the width of the Fresnel zone as a function of $t$.
+\end{exer}
+
+\section{SNELL WAVES AND SKEWED COORDINATES}
+\par
+Slant stacks are closely related to Snell waves.
+But there is more to it than that.
+Three different types of gathers (CSP, CGP, and CMP) can be slant stacked,
+and the meaning is different in each case.
+\par
+A Snell wave can be synthesized by slant stacking ordinary reflection data.
+Snell waves are described by wave-propagation theory.
+You can expect to be able to write a wave equation that really describes the
+Snell wave despite complexities of lateral velocity variation,
+multiple reflections, shear waves, or all these complications at once.
+Contrast this to a CDP stack where downward continuation is already
+an approximation even when velocity is constant.
+Of course we can always return to data analysis in shot-geophone space.
+But the slant stack is a stack, and that means there is already
+some noise reduction and data compression.
+\subsection{Snell wave information in field data}
+\par
+The superposition principle allows us to create an impulse function
+by a superposition of sinusoids of all frequencies.
+A three-dimensional generalization is the creation of
+a point source by the superposition of plane waves going in all directions.
+Likewise, a plane wave can be a superposition
+of many Huygens secondary point sources.
+A Snell wave can be simulated by an appropriate superposition,
+called a
+{\em  slant}
+{\em  stack,}
+of the point-source data recorded in exploration.
+\par
+Imagine that all the shots in a seismic survey were shot off at the same time.
+The downgoing wave would be approximately a plane wave.
+(Let us ignore the reality that the world is 3-D and not 2-D).
+The data recorded from such an experiment
+could readily be simulated from conventional data
+simply by summing the data field  $P(s,g,t)$  over all  $s$.
+In each common-geophone profile the traces would be summed
+with no moveout correction.
+\par
+To simulate a nonvertical Snell wave,
+successive shots must be delayed
+(to correspond to a supersonic airplane),
+according to some prescribed  $p_s = dt/ds$.
+\par
+What happens if data is summed over the geophone axis
+instead of the shot axis?
+The result is point-source experiments recorded by receiver antennas
+that have been highly tuned to receive vertically propagating waves.
+Time shifting the geophones before summation
+simulates a receiver antenna that records a Snell wave,
+say,  $p_g = dt/dg$
+upcoming at an angle  $\sin  \theta = p_g  v$.
+\par
+Integration over an axis is an extreme case
+of low-pass filtering over an axis.
+Between the two extremes of the point-source case and the plane-wave
+case is the case of directional senders and receivers.
+\par
+The simple process of propagation spreads out 
+a point disturbance to a place where, from a distance, 
+the waves appear to be nearly plane waves or Snell waves.
+Little patches of data where arrivals appear to be
+planar can be analyzed as though they were Snell waves.
+\par
+In summary, a
+{\em  downgoing}
+Snell wave is achieved by dip filtering in
+{\em  shot}
+space, whereas an
+{\em  upcoming}
+Snell wave is achieved by dip filtering in
+{\em  geophone}
+space.
+\subsection{Muting and data recording}
+\par
+The basic goal of muting is to remove horizontally moving energy.
+Such energy is unrelated to a deeper image.
+Typically muting is 
+a weighting function zeroes data generally beyond some value of  $(g-s)/t$.
+There is no question that muting removes much horizontally moving energy,
+but more can be done.
+Because of back-scattering,
+horizontally moving energy can often be found inside the mute zone.
+The way to get rid of it is to use a dip filter instead of a weighting function.
+Before modern high-density recording, slow moving
+noises were often aliased on the geophone cable,
+so dip filtering wasn't feasible.
+If the emergent angle isn't close enough to vertical,
+that is, if  $dt/dg$  isn't small enough,
+then the waves can't have come from the exploration target.
+On explosion data, filtering is not so easily applied in shot space
+as it is in geophone space
+because data is not very densely recorded in shot space.
+Don't fall into the trap of thinking that this
+dip filtering can be done on a common-$mid$point gather.
+Back-scattered ground roll
+has no moveout on a common-midpoint gather.
+\par
+Marine water-bottom scatter is frequently so strong
+that it is poorly suppressed by conventional processing.
+Earlier
+we saw the reason: point scatterers imply hyperbolic arrivals,
+which have steep dip, hence they have the stacking velocities
+of sediment rather than water.
+What is needed are two dip filters---one
+to reject waves leaving the shots at nonpenetrating angles,
+and the other to reject waves arriving at
+the geophones at nonpenetrating angles.
+\par
+Present-day field arrays filter on the basis of spatial frequency  $k_x$.
+More high-frequency energy would be left in the data
+if the recording equipment used dip $(k/ \omega )$ filters
+instead of spatial-frequency $k$ filters.
+The causal dip filters described earlier might work nicely.
+\subsection{Synthesizing the Snell wave experiment}
+\par
+Let us synthesize a downgoing Snell wave with field data,
+then imagine how the upcoming wave will look and how
+it will carry to us information about the subsurface.
+\par
+Slant stacking will take the survey line data  $P(s,g,t)$, which is a function
+of shot location  $s$, geophone location  $g$, and travel time  $t$,
+and sum over the shot dimension, thereby
+synthesizing the upcoming wave  $U(g,t)$,  which should have been
+recorded from a downgoing Snell wave.
+This should be the case even though
+there may be lateral velocity variation and multiple reflections.
+\par
+The summation process is confusing
+because three different kinds of time are involved:
+\begin{center}
+\begin{tabular}{llp{3.15in}}
+$t$ & =\quad & travel time in the point-source field
+           experiments.  \\
+$t'$ & = & $t\ -\ p(g - s)\ =\ $ interpretation time.
+            The shallowest reflectors are seen just after
+            $\ t'\ =\ 0$. \\
+$t_{\rm pseudo}$\quad & = & time in the Snell pseudoexperiment
+                        with a moving source. \\
+\end{tabular}
+\end{center}
+\par
+Time in the pseudoexperiment in a horizontally layered earth
+has the peculiar characteristic that the further you move out the geophone axis,
+the later the echoes will arrive.
+Transform directly from the field experiment time  $t$  to
+interpretation time  $t' $  by
+\begin{equation}
+t'  \eq t_{\rm pseudo}\ -\ \,p\, x \eq t\ -\  p ( g \ -\  s )
+\label{eqn:3p1}
+\end{equation}
+\par
+Figure~\ref{fig:snellwave} depicts a downgoing Snell wave.
+\activeplot{snellwave}{height=2.0in}{NR}{
+	Wavefront of a Snell wave that reflects from two layers, carrying
+	information back up to  $g_1$.
+	}
+\par
+Figure~\ref{fig:cspss} shows a hypothetical common-geophone gather,
+which could be summed to simulate the Snell wave seen at
+location $g_1$ in Figure~\ref{fig:snellwave}.
+The lateral offset of  $B$  from  $C$  is identical in 
+Figure~\ref{fig:snellwave}
+with that in Figure~\ref{fig:cspss}
+(at two places in Figure~\ref{fig:cspss}.
+\activeplot{cspss}{height=4.3in}{NR}{
+	On the left is a common-geophone gather at  $g_1$  over
+	two flat reflectors.
+	In the center the data is shifted by linear moveout in preparation
+	for the generation of the synthetic Snell wave by summation over shots.
+	On the right is shown the Snell wave trace recorded at geophone  $g_1$.
+	A Snell wave seismic section consists of many
+	side-by-side traces like  $g_1$.
+	}
+Repeating the summation for all geophones synthesizes an upcoming wave
+from a downgoing Snell wave.
+\par
+The variable  $t' $  may be called an interpretation coordinate,
+because shallow reflectors are seen just after  $t'    =  0$,
+and horizontal beds give echoes that arrive with no horizontal stepout,
+unlike the pseudo-Snell wave.
+For horizontal beds, the detection of lateral location
+depends upon lateral change in the reflection coefficient.
+In Figure~\ref{fig:snellwave},
+the information about the reflection strength at $B$ is
+recorded rightward at  $g_1$  instead of being
+seen above  $B$,  where it would be on conventional stack.
+The moving of received data to an appropriate lateral location is
+thus an additional requirement for full interpretation.
+
+\par
+Figure~\ref{fig:interpcoord}
+shows the same two flat layers as figures 1 and 2,
+but there are also anomalous reflection coefficients
+at points  $A$,  $B$, and  $C$.
+\activeplot{interpcoord}{width=6in}{NR}{
+	Top left is three point scatterers on two reflectors.
+	Top right is the expected Snell wave.
+	Bottom left is the Snell wave after linear moveout.
+	Bottom right is after transform to full interpretation coordinates.
+	At last $a$, $b$, and $c$ are located where $A$, $B$, and $C$ began.
+	}
+Point  $A$  is directly above point  $B$.
+The path of the wave reflected at  $B$  leads directly to  $C$ and
+thence to  $g_1 $.
+Subsequent frames show the diffraction hyperbolas
+associated with these three points.
+Notice that the pseudo-Snell waves reflecting from the flat layers
+step out at a rate  $p$.
+Hyperbolas from the scatterers  $A$,  $B$, and  $C$  come tangent
+to the Snell waves at points  $a$,  $b$, and  $c$.
+Notice that  $b$  and  $c$  lie directly under  $g_1$  because
+all are aligned along a raypath with Snell parameter  $p$.
+The points  $A$,  $B$, and  $C$  locate the tops of the hyperbolas
+since the earliest arrival must be directly above the point scatterer,
+no matter what the incident wavefield.
+Converting to the interpretation coordinate  $t' $  in the next frame
+offers the major advantage that arrivals from
+horizontal layers become horizontal.
+But notice that the hyperboloids have become skewed.
+Limiting our attention to the arrivals with little stepout, we find
+information about the anomalous reflection coefficients
+entirely in the vicinities of  $a$,  $b$, and  $c$,
+points which originally lay on hyperbola flanks.
+These points will not have the correct geometrical location,
+namely that of  $A$,  $B$  and  $C$, until
+the data is laterally shifted to the left, to,
+say,  $g' =g-f ( t'  ) $.
+Then  $a$ will lie above  $b$.
+The correct amount of shift  $f(t'  )$  is a subject that relates 
+to velocity analysis.
+The velocity analysis that pertains to this
+problem will be worked out in the next section.
+\subsection{What's wrong with Snell waves?}
+\par
+Before the DSR was developed,
+I thought that the only proper way to analyze seismic data
+was to decompose it into Snell waves.
+Since a Fresnel zone seems to be about 10$^\circ$ wide,
+not many Snell waves should be required.
+The small number of required sections was important
+because of the limited power of computers in the 1970's.
+I knew that each Snell wave is analyzable by a single square-root equation,
+and that even multiple reflections can be handled
+by methods described in FGDP and in this book.
+Theoretically this approach was a big improvement over CDP stack,
+which is hardly analyzable at all.
+A practical problem for downgoing Snell waves,
+however, is that they may become complicated early
+if they encounter lateral velocity inhomogeneity
+shortly after they depart the earth's surface.
+I no longer believe that Snell waves are a panacea,
+although I am unsure what their ultimate role will be.
+But many waves behave a little like they are Snell waves.
+This motivates the development of a coordinate system
+that is ideal for Snell waves,
+and good for waves that are not far from being Snell waves.
+\subsection{Lateral invariance}
+\par
+The nice thing about a vertically incident source of
+plane waves  $p=0$  in a horizontally stratified medium
+is that the ensuing wavefield is laterally invariant.
+In other words, an observation or a theory for a wavefield would 
+in this case be of
+the form  $P(t) \, \times \, \hbox{const} (x)$.
+Snell waves for any particular nonzero $p$-value are also laterally invariant.
+That is, with
+\begin{eqnarray}
+t'  \ \  \ &=&\ \ \ t\ -\ p\,x
+\label{eqn:3p2a}
+\\
+x'  \ \  \ &=&\ \ \ x
+\label{eqn:3p2b}
+\end{eqnarray}
+lateral invariance is given by the statement
+\begin{equation}
+P(x,t) \eq P'  (  t'  ) \  \times \ \hbox{const} ( x'  )
+\label{eqn:3p3}
+\end{equation}
+Obviously, when an apparently two-dimensional
+problem can be reduced to one dimension,
+great conceptual advantages result,
+to say nothing of sampling and computational advantages.
+Before proceeding, study equation (\ref{eqn:3p3}) until
+you realize why the wavefield can vary with  $x$  but be 
+a constant function of $ x' $ when (\ref{eqn:3p2b}) says $x = x' $.
+\par
+The coordinate system (\ref{eqn:3p2a}) and (\ref{eqn:3p2b}) is
+a retarded coordinate system,
+not a moving coordinate system.
+Moving coordinate systems work out badly in solid-earth geophysics.
+The velocity function is never time-variable in the earth,
+but it becomes time-variable in a moving coordinate system.
+This adds a whole dimension to computational complexity.
+\par
+The goal is to create images from data using a
+{\em  model}
+velocity that is a function of all space dimensions.
+But the coordinate system used will have a
+{\em  reference}
+velocity that is a function of depth only.
+\subsection{Snell wave coordinates}
+\par
+A Snell wave has three intrinsic planes,
+which suggests a coordinate system.
+First are the layer planes of constant  $z$,
+which include the earth's surface.
+Second is the plane of rays.
+Third is the moving plane of the wavefront.
+The planes become curved when velocity varies with depth.
+\par
+The following equations define
+{\em 
+Snell wave coordinates:
+}
+\begin{eqnarray}
+z'  (z,x,t)   \ \ \ &=&\ \ \ 
+z \  { \cos \, \theta   \over v }
+\label{eqn:3p4a}
+\\
+x'(z,x,t)   \ \ \ &=&\ \ \  z \  \tan \, \theta \ \ \ +\ \  x
+\label{eqn:3p4b}
+\\
+t'(z,x,t)   \ \ \ &=&\ \ \ 
+z\ {\cos \, \theta \over v }\ \ -\ \  x \  {\sin\,\theta \over v }\ \ +\ \ t
+\label{eqn:3p4c}
+\end{eqnarray}
+\par
+Equation (\ref{eqn:3p4a}) simply defines a travel-time depth using
+the vertical phase velocity seen in a borehole.
+Interfaces within the earth are just planes of constant  $z' $.
+\par
+Setting $x' $ as defined by equation (\ref{eqn:3p4b}) equal to a constant,
+say, $x_0$,  gives the equation of a ray,
+namely,  $(x - x_0 )/z = - \tan  \theta$.
+Different values of  $x_0$  are different rays.
+\par
+Setting $t' $ as defined by equation (\ref{eqn:3p4c}) equal to a constant
+gives the equation for a moving wavefront.
+To see this, set  $t'  = t_0$  and note that
+at constant  $x$  you see the borehole speed,
+and at constant  $z$  you see the airplane speed.
+\par
+Mathematically, one equation in three unknowns defines a plane.
+So, setting the left side of any of the equations (4a,b,c)
+to a constant gives an equation defining a plane in $(z,x,t)$-space.
+To get some practice, we will look at the intersection of two planes.
+Staying on a wavefront requires  $dt' = 0$.
+Using equation (\ref{eqn:3p4c}) gives
+\begin{equation}
+dt'  \ \ =\ \  0 \ \ =\ \ 
+{\cos\, \theta   \over v }\  dz \ -\  {\sin\,\theta  \over v }\  dx \ +\ dt
+\label{eqn:3p5}
+\end{equation}
+Combining the constant wavefront equation  $dt' = 0$  
+with the constant depth equation  $dz'   =  dz  =  0$  gives
+the familiar relationship
+\begin{equation}
+{dt \over dx }\  \eq \ p
+\label{eqn:3p6}
+\end{equation}
+\par
+When coordinate planes are nonorthogonal,
+the coordinate system is 
+said to be 
+{\em  affine.}
+With affine coordinates, such as
+(\ref{eqn:3p4a}), (\ref{eqn:3p4b}) and (\ref{eqn:3p4c}), we have
+no problem with computational tractability,
+but we often do have a problem with our own confusion. 
+For example, when we display movies of marine field
+data, we see a sequence of $(h,t)$-planes.
+Successive planes are successive shot points.
+So the data is displayed in  $(s,h)$  when we
+tend to think in
+the orthogonal coordinates  $(y,h)$  or  $(s,g)$.
+With affine coordinates I find it easiest to forget about the
+coordinate axis, and think instead about the 
+perpendicular plane. 
+The shot axis  ${\bf s}$  can be thought of as a plane of constant
+geophone, say,  $cg$.
+So I think of the marine-data movie as being in $(cs,ch,ct)$-space.
+In this movie, another plane,
+really a family of planes,
+the planes of constant midpoints  $cy$,
+sweep across the screen,
+along with the ``texture'' of the data.
+\par
+To define Snell coordinates when the velocity is depth-variable,
+it is only necessary to interpret
+(\ref{eqn:3p4a}), (\ref{eqn:3p4b}) and (\ref{eqn:3p4c}) carefully.
+First, all angles must be expressed in terms of  $p$  by
+the Snell substitution  $\sin\theta = pv(z)$.
+Then  $z$  must everywhere be replaced by the integral with
+respect to  $z$.
+\subsection{Snell Waves in Fourier space}
+\par
+The chain rule for partial differentiation says that
+\begin{equation}
+\left[ \ 
+\matrix { \partial_t \cr \partial_x \cr \partial_z}
+\right]
+ \eq 
+\left[ \ 
+   \matrix { {t' }_t \cr {t' }_x \cr {t' }_z }
+\ \  \matrix { {x' }_t \cr {x' }_x \cr {x' }_z }
+\ \  \matrix { {z' }_t \cr {z' }_x \cr {z' }_z }
+\  \right]
+\ \  \left[ \ 
+\matrix { \partial_{ t'  } \cr \partial_{{x}' }
+\cr \partial_{{z}' } }
+\right]
+\label{eqn:3p7}
+\end{equation}
+In Fourier space, the top two rows of the above matrix may be interpreted as
+\begin{eqnarray}
+-\,i\,\omega \ \ \ &=&\ \ \ -\,i\,\omega' 
+\label{eqn:3p8a}
+\\
+i\, k_x \ \ \ &=&\ \ \  +\,p\,\omega'  \ \ +\ \  i\,
+{{ k'  }_{ \kern-0.25em x }}
+\label{eqn:3p8b}
+\end{eqnarray}
+Of particular interest is the energy that is flat
+after linear moveout (constant with  $x' $).
+For such energy $\partial / \partial x'  = i{{ k'  }_{ \kern-0.25em x }} = 0$.
+Combining (\ref{eqn:3p8a}) and (\ref{eqn:3p8b}) gives the familiar equation
+\begin{equation}
+p\  \eq \  {k \over \omega }
+\label{eqn:3p9}
+\end{equation}
+
+\begin{exer}
+\item
+Explain the choice of sign of the $s$-axis in Figure~\ref{fig:snellwave}.
+\item
+Equations (\ref{eqn:3p4a}), (\ref{eqn:3p4b}) and (\ref{eqn:3p4c}) are for
+{\em  upgoing}
+Snell waves.
+What coordinate system would be appropriate for
+{\em  downgoing}
+Snell waves?
+\item
+Express the scalar wave equation in the coordinate system
+(\ref{eqn:3p4a}), (\ref{eqn:3p4b}) and (\ref{eqn:3p4c}).
+Neglect first derivatives.
+\item
+Express the dispersion relation of the scalar wave equation in terms of the
+Fourier variables  $( \omega'  ,
+{{ k'  }_{ \kern-0.25em x }}
+,
+{{ k'  }_{ \kern-0.25em z }}
+)$.
+\end{exer}
+
+\section{INTERVAL VELOCITY BY LINEAR MOVEOUT}
+\par
+Linear moveout forms the basis for a simple, graphical method for
+finding seismic velocity.
+The method is particularly useful for the analysis
+of data that is no longer in a computer, but just exists on a piece of paper.
+Additionally, the method offers insights beyond those offered by
+the usual computerized hyperbola scan.
+Using it will help us rid ourselves of the notion that
+angles should be measured from the vertical ray.
+Non-zero Snell parameter can be the ``default.''
+\par
+Ultimately this method leads to a definition of
+{\em 
+velocity spectrum,
+}
+a plane in which the layout of data,
+after a linear invertible transformation,
+shows the seismic velocity.
+\subsection{Graphical method for interval velocity measurement}
+\par
+A wave of velocity  $v$  from a point source
+at location $(x,z)\,=\,(0,z_s )$ 
+passes any point  $(x,z)$  at time  $t$  where
+\begin{equation}
+v^2 \  t^2  \eq  x^2\ +\ ( z \ -\ z_s )^2
+\label{eqn:4p1}
+\end{equation}
+In equation (\ref{eqn:4p1}) $x$ should be replaced by either
+half-offset  $h$  or midpoint  $y$.
+Then  $t$  is two-way travel time;
+the velocity  $v$  is half the rock velocity;
+and  $(z \,-\, z_s )$  is the distance to an image source. 
+\par
+Differentiating (\ref{eqn:4p1}) with respect to $t$ (at constant $z$) gives
+\begin{eqnarray}
+v^2 \  2 \  t\ \ \ &=&\ \ \ 2 \  x\  {dx \over dt }
+\label{eqn:4p2}
+\\
+v^2 \ \ \ &=&\ \ \  {x \over t }\  {dx \over dt }
+\label{eqn:4p3}
+\end{eqnarray}
+Figure~\ref{fig:tangent}
+shows that the three parameters required by (\ref{eqn:4p3}) to compute the
+material velocity are readily measured on a common-midpoint gather.
+\activesideplot{tangent}{width=3.4in}{NR}{
+	A straight line, drawn tangent to hyperbolic observations.
+	The slope  $p$  of the line is arbitrary and may be chosen so that
+	the tangency occurs at a place where signal-to-noise ratio
+	is good. (Gonzalez)
+	}
+\par
+Equation (\ref{eqn:4p3}) can be used to estimate a velocity
+whether or not the earth really has a constant velocity.
+When the earth velocity is stratified, say,  $v(z)$,
+it is easy to establish that the estimate (\ref{eqn:4p3})
+is exactly the root-mean-square (RMS) velocity.
+First recall that the bit of energy arriving at the point of tangency
+propagates throughout its entire trip
+with a constant Snell parameter  $p\,=\,dt/dx$.
+\par
+The best way to specify velocity in a stratified earth
+is to give it as some function  $v'  (z)$.
+Another way is to pick a Snell parameter  $p$  and start descending
+into the earth on a ray with this  $p$.
+As the ray goes into the earth
+from the surface  $z \,=\, 0$  at $t \,=\, 0$,
+the ray will be moving with a speed of, say,  $v (p,t)$.
+It is an elementary exercise to
+compute  $v (p,t)$  from  $v'  (z)$  and vice versa.
+The horizontal distance  $x$  which a ray
+will travel in time  $t$  is given by
+the time integral of the horizontal component of velocity, namely,
+\begin{equation}
+x  \eq  \int_0^t \  v (p,t) \  \sin \, \theta \  dt
+\label{eqn:4p4}
+\end{equation}
+Replacing  $\sin \, \theta$  by  $pv$  and taking
+the constant  $p$  out of the integral yields
+\begin{equation}
+x  \eq  p \  \int_0^t \  v(p,t)^2 \  dt
+\label{eqn:4p5}
+\end{equation}
+Recalling that  $p\,=\,dt/dx$,
+recopy (\ref{eqn:4p3}) and insert (\ref{eqn:4p5}):
+\begin{eqnarray}
+v_{\rm measured}^2\ \ \ &=&\ \ \ {x \over t }\  {dx \over dt }
+\label{eqn:4p6}
+\\
+v_{\rm measured}^2\ \ \ &=&\ \ \ {1 \over t }\  \int_0^t \  v(p,t)^2 \  dt
+\label{eqn:4p7}
+\end{eqnarray}
+which justifies the assertion that
+\begin{equation}
+v_{\hbox{measured}} \eq v_{\hbox{root-mean-square}} \eq  v_{\rm RMS}
+\label{eqn:4p8}
+\end{equation}
+Equation (\ref{eqn:4p7}) is exact.
+It does not involve a ``small offset'' assumption
+or a ``straight ray'' assumption.
+\par
+Next compute the
+{\em  interval}
+velocity.
+Figure~\ref{fig:tan2} shows hyperboloidal arrivals from two flat layers.
+\activeplot{tan2}{height=3.0in}{NR}{
+	Construction of two parallel lines on
+	a common-midpoint gather which are tangent
+	to reflections from two plane layers.  (Gonzalez)
+	}
+Two straight lines are constructed to have the same slope  $p$.
+Then the tangencies are measured to have locations  $( x_1 , t_1 )$
+and  $( x_2 , t_2 )$.
+Combining (\ref{eqn:4p6}) with (\ref{eqn:4p4}),
+and using the subscript $j$ to denote
+the  $j^{{\rm th}}$ tangency  $( x_j , t_j )$, gives
+\begin{equation}
+x_j \  {dx \over dt } \eq 
+\int_0^{{t}_j} \  v(p,t)^2 \  dt
+\label{eqn:4p9}
+\end{equation}
+Assume that the velocity between successive events
+is a constant $v_{\rm interval}$, and subtract (\ref{eqn:4p9}) with $j+1$ from
+(\ref{eqn:4p9}) with $j$ to get
+\begin{equation}
+( x_{j+1} \ -\  x_j )\ 
+{dx \over dt } \eq 
+( t_{j+1} \ -\  t_j ) \  v_{\rm interval}^2
+\label{eqn:4p10}
+\end{equation}
+Solving for the interval velocity gives
+\begin{equation}
+v_{\rm interval}^2 \eq 
+{ x_{j+1} \ -\  x_j   \over  t_{j+1} \ -\  t_j } \  {dx \over dt }
+\label{eqn:4p11}
+\end{equation}
+\par
+So the velocity of the material between
+the  $j^{{\rm th}}$  and the  $j+1^{{\rm st}}$  reflectors can
+be measured directly using the square root
+of the product of the two slopes in (\ref{eqn:4p11}), which are the
+dashed and solid straight lines in Figure~\ref{fig:tan2}.
+The advantage of manually placing straight lines on the data,
+over automated analysis, is that you can graphically visualize
+the noise sensitivity of the measurement,
+and you can select 
+on the data the best offsets at which to make the measurement.
+\par
+If you do this routinely you
+quickly discover that the major part of the effort
+is in accurately constructing two lines that are tangent to the events.
+When you run into difficulty,
+you will find it convenient to replot 
+the data with linear moveout  $t'   \ =\  t\,-\,px$.
+After replotting, the lines are no longer sloped but
+horizontal, so that any of the many timing lines can be used.
+Locating tangencies is now a question of finding the tops of convex events.
+This is shown in Figure~\ref{fig:tan3}.
+\activeplot{tan3}{height=3.8in}{NR}{
+	Measurement of interval velocity by linear moveout.  (Gonzalez)
+	}
+\par
+In terms of the time $t' $, equation (\ref{eqn:4p11}) is
+\begin{equation}
+v_{\rm interval}^2  \eq 
+{1 \over  {\Delta t  \over \Delta x} }\ {1 \over p } \eq 
+{1 \over  {\Delta t'    \over \Delta x \ } \ +\ p}\ {1 \over p }
+\label{eqn:4p12}
+\end{equation}
+Earth velocity is measured on the right side of Figure~\ref{fig:tan3}
+by measuring the slope of the dashed line,
+namely  $\Delta t'  / \Delta x$,  and 
+inserting it into equation (\ref{eqn:4p12}).
+(The value of  $p$  is already known by the amount of linear
+moveout that was used to make the plot).
+\subsection{Common-midpoint Snell coordinates}
+\par
+Common%
+{\em  -midpoint %
+} slanted wave analysis is a more conservative approach to
+seismic data analysis than the Snell wave approach.
+The advantage of common-midpoint analysis is that the
+effects of earth dip tend to show up mainly on the midpoint axis,
+and the effect of seismic velocity shows up mainly on the offset axis.
+Our immediate goal is to define an invertible, wave-equation approach
+to determination of interval velocity.
+\par
+The disadvantage of common-midpoint analysis is that it is nonphysical.
+A slant stack at common geophone simulates a downgoing Snell wave,
+and you expect to be able to write a differential equation to describe it,
+no matter what ensues, be it multiple reflection or lateral velocity variation.
+A common%
+{\em  -midpoint %
+} slant stack does not model anything that is physically realizable.
+Nothing says that a partial differential equation exists
+to extrapolate such a stack.
+This doesn't mean that there is necessarily anything wrong
+with a common-midpoint
+{\em  coordinate}
+system.
+But it does make us respect the Snell wave approach even though 
+its use in the industrial world is not exactly growing by leaps and bounds.
+\par
+(Someone implementing common-midpoint slant stack would immediately notice
+that it is easier than slant stack on common-geophone data.
+This is because at a common midpoint,
+the tops of hyperboloids must be at zero offset,
+the location of the Fresnel zone is more predictable,
+and interpolation and missing data problems are much alleviated).
+\par
+Seismic data is collected in time,
+geophone, shot, and depth coordinates  $(t,g,s,z)$.
+A new four-component system will now be defined.
+Midpoint is defined in the usual way:
+\begin{equation}
+y(t,g,s,z) \eq {g\ +\ s  \over 2 }
+\label{eqn:4p13}
+\end{equation}
+Travel-time depth is defined using the vertical phase velocity in a borehole.
+Two-way travel times are used,
+in order to be as conventional as possible:
+\begin{equation}
+\tau (t,g,s,z)  \eq  2 \  z \  {\cos \, \theta  \over v }
+\label{eqn:4p14}
+\end{equation}
+Next the surface offset  $h' $  is defined.
+We will not use the old definition of offset.
+For this method, shots and geophones should not go straight down,
+but along a ray.
+This can be so if  $h' $  is defined as follows:
+\begin{equation}
+h'  (t,g,s,z) \eq {g\ -\ s  \over 2 }\ +\ z \, \tan\,\theta
+\label{eqn:4p15}
+\end{equation}
+With this new definition of  $h'  $  the
+separation of the shot and geophone decreases with depth
+for constant  $h'  $.
+\par
+Define the
+{\em 
+LMO time
+}
+as the travel time in the point-source experiment less the linear moveout.
+So, at any depth, the LMO time is  $t\,-\,p(g-s)$.
+As  $h'  $  was defined to be the
+{\em  surface}
+half-offset, $t' $  is defined to be the
+{\em  surface}
+LMO time.
+From the LMO time of a buried experiment, the LMO time at the surface
+is defined by adding in the travel-time depth of the experiment:
+\begin{equation}
+t'     \eq  t \ -\  p ( g \  - \  s ) \ +\  \tau
+\label{eqn:4p16}
+\end{equation}
+You may like to think of (\ref{eqn:4p16}) as a ``slant'' on time retardation
+for upcoming waves, say,  $t'  \ =$
+$ t_{\rm LMO} \,+$
+$ z_{\rm slant} /v$.
+Formally,
+\begin{equation}
+t'(t,g,s,z) \eq t\ -\  p(g\,-\,s)\ +\ 2\ z\ {\cos \, \theta  \over v }
+\label{eqn:4p17}
+\end{equation}
+Figure~\ref{fig:cmplmo} is a geometrical representation of these concepts.
+\activeplot{cmplmo}{width=6in}{NR}{
+	The CMP-LMO coordinate frame geometry.
+	This is a natural coordinate system for describing waves
+	that resemble a reference Snell wave.
+	}
+\par
+From the geometry of Figure~\ref{fig:cmplmo}
+it will be deduced that a measurement
+of a reflection at some particular value of $(h'  ,t'  )$ directly
+determines the velocity.
+Write an equation for the reflector depth:
+\begin{equation}
+\ \ \ \ \ 
+v\ \left( {t'   \over 2 }\ +\  p\,h'   \right) \  \cos \, \theta  \eq 
+{\rm reflector\ depth}   \eq 
+{h'    \over  \tan \, \theta }
+\label{eqn:4p18}
+\end{equation}
+Using Snell's law to eliminate angles and solving for velocity gives
+\begin{equation}
+v^2  \eq  {1 \over p }\ \  {1 \over p \ +\  { {t'   \over 2h' }  } }
+\label{eqn:4p19}
+\end{equation}
+This is consistent with equation (\ref{eqn:4p12}).
+\par
+Gathering the above definitions into a group,
+and allowing for depth-variable
+velocity by replacing  $z$  by the integral over  $z$, 
+we get
+\begin{eqnarray}
+t'  (t,g,s,z) \ \ \ &=&\ \ \ 
+t \  - \  p ( g \  - \  s ) \  + \  2 \  \int_0^z \ 
+{ \cos \  \theta    \over v }\ \  d z
+\label{eqn:4p20a}
+\\
+y(t,g,s,z) \ \ \ &=&\ \ \  { g \  + \  s   \over 2 }
+\label{eqn:4p20b}
+\\
+h'  (t,g,s,z) \ \ \ &=&\ \ \  { g \  - \  s   \over 2 }\  + \  \int_0^z \ 
+\tan \  \theta  \  d z
+\label{eqn:4p20c}
+\\
+\tau (t,g,s,z)\ \ \ &=&\ \ \ 2\ \int_0^z \ {\cos \ \theta \over v }\ \  dz 
+\label{eqn:4p20d}
+\end{eqnarray}
+\par
+Before these equations are used, all the
+trigonometric functions must be eliminated by Snell's law for
+stratified media, $\sin  \theta (z) = pv(z)$.
+Snell's parameter  $p$  is a numerical constant throughout the analysis.
+\par
+The equation for interval velocity determination (\ref{eqn:4p12}) again
+arises when $dt' /dz$ from (\ref{eqn:4p20a}) and $d h' /dz$ from (\ref{eqn:4p20c})
+are combined:
+\begin{equation}
+{dt'   \over dh' }  \eq  { 2 \  \cos \, \theta   \over  v \  \tan \, \theta }
+\label{eqn:4p21}
+\end{equation}
+Eliminating the trig functions with  $p\,v=\sin\theta$  allows us
+to solve for the interval velocity:
+\begin{equation}
+v^2  \eq  {1 \over p }\  {1 \over  p \ +\  {1 \over 2 }\  {dt'   \over dh' } }
+\label{eqn:4p22}
+\end{equation}
+\par
+At the earth's surface  $z= 0$,
+seismic survey data can be put into the coordinate frame
+(\ref{eqn:4p20a}), (\ref{eqn:4p20b}), (\ref{eqn:4p20c}), and (\ref{eqn:4p20d})
+merely by making a numerical choice of  $p$  and doing the linear moveout.
+No knowledge of velocity  $v(z)$  is required so far.
+Then we look at the data for some tops of the skewed hyperbolas.
+Finding some,
+we use equation (\ref{eqn:4p12}),
+(\ref{eqn:4p19}) or (\ref{eqn:4p22}) to get a velocity
+with which to begin downward continuation.
+\par
+Waves can be described in either the  $(t,g,s,z)$  physical
+coordinates or the newly defined coordinates  $(t'  ,y,h'  , \tau )$.
+In physical coordinates the image is found at
+\begin{equation}
+t  \eq  0 \ \ \ \ \ \ \ \  {\rm and} \ \ \ \ \ \ \ \  g  \eq  s
+\label{eqn:4p23}
+\end{equation}
+To express these conditions in the Snell coordinates,
+insert (\ref{eqn:4p23}) into (\ref{eqn:4p20a}) and (\ref{eqn:4p20d}).
+The result is what programmers call the
+stopping condition:
+\begin{equation}
+t'   \eq  \tau
+\label{eqn:4p24}
+\end{equation}
+This is the depth at which the velocity information should
+be best focused in the $( h'  ,t'  )$-plane.
+Next some downward-continuation equations.
+\subsection{Differential equations and Fourier transforms}
+\par
+The chain rule for partial differentiation gives
+\begin{equation}
+\left[ \ 
+\matrix { \partial_t \cr \partial_g \cr \partial_s \cr \partial_z}
+\right]
+ \eq 
+\left[ \ 
+\matrix { t' _t \cr t' _g \cr t' _s \cr t' _z }
+\ \  \matrix { y_t \cr y_g \cr y_s \cr y_z }
+\ \ \matrix { h' _t \cr h' _g \cr h' _s \cr h' _z}
+\ \  \matrix { \tau_t \cr \tau_g \cr \tau_s \cr \tau_z }
+\  \right]
+\ \  \left[ \ 
+\matrix { \partial_{ t'  } \cr \partial_y
+                          \cr \partial_{{h}' } \cr \partial_{\tau} }
+\right]
+\label{eqn:4p25}
+\end{equation}
+In our usual notation
+the Fourier representation of the
+time derivative  $\partial_t$  
+is  $ - i \omega $.
+Likewise,  $ \partial_{ t'  }$ and the spatial
+derivatives  $( \partial_y , \partial_{{h}' } , \partial_{\tau} , $
+$ \partial_g , \partial_s , \partial_z )$  are associated
+with  $i( k_y , k_{{h}' } , k_{\tau} , $
+$ k_g , k_s , k_z )$.
+Using these Fourier variables in the vectors of (\ref{eqn:4p25}) and
+differentiating
+(\ref{eqn:4p20a}), (\ref{eqn:4p20b}), (\ref{eqn:4p20c}), and (\ref{eqn:4p20d})
+to find the indicated elements in the
+matrix of (\ref{eqn:4p25}), we get
+\begin{equation}
+\left[ 
+\matrix {
+\matrix { 1 \cr { - p } \cr p \cr { {2 \, \cos \, \theta   \over v }} }
+\matrix { 0 \cr {1\over 2} \cr {1\over 2} \cr 0 }
+\matrix { 0 \cr {1\over 2} \cr { - \  {1\over 2} } \cr { \tan \, \theta } }
+\matrix { 0 \cr 0 \cr 0 \cr { {2 \, \cos \, \theta   \over v }} \,}
+}
+%\begin{array}{r}
+%- \omega \\
+%k_g \\
+%k_s \\
+%k_z \\ 
+%\end{array}
+\right]
+ \eq 
+\left[ 
+\matrix {
+\matrix { 1 \cr { - p } \cr p \cr { {2 \, \cos \, \theta   \over v }} }
+\matrix { 0 \cr {1\over 2} \cr {1\over 2} \cr 0 }
+\matrix { 0 \cr {1\over 2} \cr { - \  {1\over 2} } \cr { \tan \, \theta } }
+\matrix { 0 \cr 0 \cr 0 \cr { {2 \, \cos \, \theta   \over v }} \,}
+}
+\right] \ \ 
+\left[ \ 
+\matrix {
+\matrix { { - \omega'  } \cr k_y \cr k_{{h}' } \cr k_{\tau} }
+}
+\right] 
+\label{eqn:4p26}
+\end{equation}
+\par
+Let  $S$  be the sine of the takeoff angle at the source and let  $G$  be
+the sine of the emergent angle at the geophone.
+If the velocity  $v$  is known, then these angles will be directly
+measurable as stepouts on common-geophone gathers and common-shot gathers.
+Likewise, on a constant-offset section or a slant stack, observed
+stepouts relate to an apparent dip  $Y$,
+and on a linearly moved-out common-midpoint gather, stepouts
+measure the apparent stepout  $H'  $.
+The precise definitions are
+\begin{eqnarray}
+S \ \ \ &=&\ \ \  { v \, k_s   \over \omega }\ \ \ 
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \  G  \eq 
+{ v \, k_g   \over \omega }
+\label{eqn:4p27a}
+\\
+Y \ \ \ &=&\ \ \  { v \, k_y   \over  2 \, \omega } \ \ \ \ \ 
+\ \ \ \ \ \ \ \ \ \ \ \ \ \  H'    \eq 
+{ v \, k_{{h}' }   \over  2 \, \omega }
+\label{eqn:4p27c}
+\end{eqnarray}
+With these definitions the second and third rows of (\ref{eqn:4p26}) become 
+\begin{eqnarray}
+G \ \ \ &=&\ \ \ \  p \, v \  + \  Y \  + \  H'   \eq
+Y \  + \  ( H'  \  + \  p \, v )
+\label{eqn:4p28a}
+\\
+S \ \ \ &=&\ \ \  - p \, v \  + \  Y \  - \  H'  \ \ =\ \ 
+Y \  - \  ( H'  \  + \  p \, v )
+\label{eqn:4p28b}
+\end{eqnarray}
+The familiar offset stepout angle  $H$  is related to the
+LMO residual stepout angle  $H' $  by  $H'   =  H -pv$.
+Setting  $H' $  equal to
+zero means setting  $k_{{h}' }$ equal to zero,
+thereby indicating integration over  ${h' }$, which in turn
+indicates slant stacking data with slant angle  $p$.
+Small values of  $H'  /v$  or  $k_{{h}' } / \omega $  refer
+to stepouts near to  $p$.
+\subsection{Processing possibilities}
+\par
+The double-square-root equation is
+\begin{equation}
+{ k_z   \over \omega } \eq
+- \  {1 \over v }\  \left( \  \sqrt { 1 \  - \  S^2 }
+\  + \  \sqrt { 1 \  - \  G^2 } \  \right)
+\label{eqn:4p29}
+\end{equation}
+With substitutions of the first and fourth rows of (\ref{eqn:4p26}),
+and (\ref{eqn:4p27a}) the DSR equation becomes
+$$
+{ k_{\tau}\over \omega }\eq 1\ - \ {pv   \over  1 \  - \  p^2 v^2 } \  H' 
+\  - \  
+{1 \over 2 }\ \left( \ 
+\sqrt{  \  1 \  - \ 
+{ 2 p v ( H'  \  - \  Y ) \  + \  ( H'  \  - \  Y )^2  
+\over  1 \  - \  p^2 v^2 } \  } \right. \quad
+$$
+\begin{equation}
+\quad \quad
+ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \left. + \ 
+\sqrt{ \  1 \  - \  { 2 p v ( H'  \  + \  Y ) \  + \  ( H'  \  + \  Y )^2  
+\over  1 \  - \  p^2 v^2 } \  } \ \  \right)
+\label{eqn:4p30}
+\end{equation}
+\par
+Equation (\ref{eqn:4p30}) is an exact representation of the
+double-square-root equation in what is called
+{\em 
+retarded Snell midpoint coordinates.
+}
+\par
+The coordinate system 
+(\ref{eqn:4p20a}), (\ref{eqn:4p20b}), (\ref{eqn:4p20c}), and (\ref{eqn:4p20d})
+can describe any wavefield in any medium.
+It is is particularly advantageous,
+however, only in stratified media
+of velocity near  $v(z)$  for rays that are roughly
+parallel to any ray with the chosen Snell parameter  $p$.
+There is little reason to use these coordinates unless they ``fit''
+the wave being studied.
+Waves that fit are those that are near the chosen  $p$  value.
+This means that  $H' $  doesn't get too big.
+A variety of simplifying expansions of (\ref{eqn:4p30}) are possible.
+There are many permutations of magnitude inequalities
+among the three ingredients  $pv$, $H' $, and $Y$.
+You will choose the expansion
+according to the circumstances.
+The appropriate expansions and production considerations, however,
+have not yet been fully delineated.
+But let us take a look at two possibilities.
+\par
+First, any dataset can be decomposed by stepout into many
+datasets, each with a narrow bandwidth in stepout space---CMP slant stacks,
+for example.
+For any of these datasets,  $H' $  could be ignored altogether.
+Then (\ref{eqn:4p30}) would reduce to
+\begin{equation}
+{ k_{\tau}   \over \omega }\ =\  1 \, - \, {1 \over 2 }\   \left(
+\   \sqrt{ \  1 \, - \, { -2 p v Y  \, + \,  Y^2  
+                   \over  1 \  - \  p^2 v^2 } \  }
++\  
+\sqrt{ \  1 \, - \, { +2 p v Y  \, + \,  Y^2   
+                   \over  1 \  - \  p^2 v^2 } \  }
+\  \right) 
+\label{eqn:4p31a}
+\end{equation}
+or
+\begin{equation}
+{ k_{\tau}   \over \omega }\ =\  1 \,-\,
+{1 \over  2 \, \sqrt{ 1 \,-\, p^2 v^2} } \ 
+\left[ \,
+\sqrt { 1 \,-\, (Y\,-\,pv)^2 }
+\ +\ 
+\sqrt { 1 \,-\, (Y\,+\,pv)^2 }
+\  \right] \ \ \ \ \ \ \ \ \ \
+\label{eqn:4p31b}
+\end{equation}
+The above approach is similar to the one employed
+by Richard Ottolini in his dissertation.
+\par
+Next, let us make up an approximation to (\ref{eqn:4p30}) which is separable
+in  $Y$  and  $H' $.
+Equation (\ref{eqn:4p31b}) provides the first part.
+Then take  $Y=0$  and keep
+{\em  all}
+terms up to quadratics in  $H' $:
+\begin{equation}
+{ k_{\tau}   \over \omega } \eq 
+{ {H'} ^2   \over  2 ( 1 \  - \  p^2 v^2 )^2 }
+\label{eqn:4p32}
+\end{equation}
+\par
+A separable approximation of (\ref{eqn:4p30}) is (\ref{eqn:4p31b})
+plus (\ref{eqn:4p32}).
+It is no accident that there are no linear powers of $H' $ in (\ref{eqn:4p32}).
+The coordinate system was designed so that energy
+near the chosen model  $Y=0$  and  $H=pv$  should not
+drift in the $(h'  , t'  )$-plane as the downward continuation proceeds.
+\par
+The velocity spectrum idea represented by equation (\ref{eqn:4p32}) is to use
+the  $H' $  term to focus the data on the $(h'  ,t'  )$-plane.
+After focusing, it should be possible to read interval velocities
+directly as slopes connecting events on the gathers.
+This approach was used in the dissertation of Alfonso Gonzalez [1982].
+
+\begin{exer}
+
+\item
+A hyperbola is identified on a zero-offset section.
+The top is obscured but you can measure  $(p,x,t)$  at two places.
+What is the earth velocity?
+Given the same measurements on a field profile (constant $s$) what is
+the earth velocity?
+\end{exer}
+
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                        

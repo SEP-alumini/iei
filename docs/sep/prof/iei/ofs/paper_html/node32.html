@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Snell-wave stacks and CMP slant stacks</TITLE>
+<META NAME="description" CONTENT="Snell-wave stacks and CMP slant stacks">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node33.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node31.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node33.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html397"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html399"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html400"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node33.html">Why not downward continue</A>
+<B> Up:</B> <A NAME="tex2html398"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">THE MEANING OF THE</A>
+<B> Previous:</B> <A NAME="tex2html392"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node31.html">Clayton's cosine corrections</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00146000000000000000">
+Snell-wave stacks and CMP slant stacks</A>
+</H2>
+<P><P>
+Setting the takeoff angle  <I>S</I> to zero
+also reduces the double-square-root equation to a
+single-square-root equation.
+The meaning of  <I>S</I>  =  0 is that  <I>k</I><SUB><I>s</I></SUB>  =  0 or
+equivalently that the data should
+undergo a summation (without time shifting) over shot  <I>s</I>.
+Such a summation simulates a downgoing plane wave.
+The imaging principle behind the summation
+would be to look at the upcoming wave at the arrival
+time of the downgoing wave.
+<I>S</I> could also be set equal a constant,
+to simulate a downgoing Snell wave.
+<P><P>
+A Snell wave is a generalization of a downgoing plane wave
+at nonvertical incidence.
+The shots are not fired simultaneously, but sequentially
+at an inverse rate of  <IMG WIDTH="89" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img109.gif"
+ ALT="$dt/ds\,=\,S/v$">.This could be simulated with field data by summing across the (<I>t</I>,<I>s</I>)-plane
+along a line of slope  <I>dt</I>/<I>ds</I>.
+Setting  <I>S</I> to be some constant, say  <IMG WIDTH="81" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img110.gif"
+ ALT="$S = v\ dt/ds$">,  also reduces
+the double-square-root equation to a paraxial wave equation,
+just the equation needed to downward continue
+the downgoing Snell wave experiment.
+Snell waves could be constructed for various  <IMG WIDTH="72" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img111.gif"
+ ALT="$p\,=\,dt/ds$"> values.
+Each could be migrated and imaged, and the images stacked over  <I>p</I>.
+These ideas have been around longer than the DSR equation,
+yet they have gained no popularity.
+What could be the reason?
+<P><P>
+A problem with Snell wave simulation is that the wavefield is usually sampled
+at coarse intervals along a geophone cable, which itself never seems
+to extend as far as the waves propagate.
+Crafty techniques to interpolate and extrapolate the data are
+frustrated by the fact that on a common-geophone gather,
+the top of the hyperbola need not be at zero offset.
+For dipping beds the earliest arrival is often off the end of the cable.
+So the data processing depends strongly on the missing data.
+<P><P>
+These difficulties provide an ecological niche
+for the common-midpoint slant stack,
+namely,  <I>H</I>  =  <I>p v</I>.
+(A fuller explanation of slant stack comes later.)  At common
+<EM>midpoint</EM>
+the hyperbolas go through zero offset with zero slope.
+The data are thus more amenable to the interpolation and extrapolation
+required for integration over a slanted line.
+Setting  <I>H</I> = <I>p v</I> yields
+<A NAME="eqn:4p10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p10">&#160;</A><IMG WIDTH="451" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img112.gif"
+ ALT="\begin{displaymath}
+k_z \eq 
+-\ { \omega \over v }\ \left[
+\ \sqrt{ 1 \ -\ (Y\,+\,pv)^2 }
+\ +\ 
+\sqrt{ 1 \ -\ (Y\,-\,pv)^2 }
+\ \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(73)</TD></TR>
+</TABLE>
+This has not reduced the DSR equation to a paraxial wave equation,
+but it has reduced the problem to a form
+manageable with the available techniques,
+such as the Stolt or phase-shift methods.
+Details of this approach can be found
+in the dissertation of Richard Ottolini [1982].
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html391"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html397"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html399"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html400"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node33.html">Why not downward continue</A>
+<B> Up:</B> <A NAME="tex2html398"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">THE MEANING OF THE</A>
+<B> Previous:</B> <A NAME="tex2html392"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node31.html">Clayton's cosine corrections</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

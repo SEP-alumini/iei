@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Slicing pies</TITLE>
+<META NAME="description" CONTENT="Slicing pies">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html">Higher dimensionality</A>
+<B> Up:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">Side boundaries</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Slicing pies</A>
+</H2>
+<P><P>
+Naturally we may prefer true dip filters,
+that is, functions of  <IMG WIDTH="26" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img47.gif"
+ ALT="$k / \omega$"> instead of
+the functions of  <IMG WIDTH="33" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img66.gif"
+ ALT="$k^2 / \omega$"> described above.
+But it can be shown that replacing  <IMG WIDTH="33" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img66.gif"
+ ALT="$k^2 / \omega$"> in the above expressions
+by  <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img67.gif"
+ ALT="$k^2 / \omega^2$"> gives recursions that are unstable.
+<P><P>
+Sharper pie slices
+(filters which are more strictly a rectangle function of  <IMG WIDTH="26" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img47.gif"
+ ALT="$k / \omega$">),
+may be defined through a variety of approximation methods
+described by Hale and Claerbout [1983].
+Generally,  |<I>k</I>| can be expanded in a power series in  <IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img68.gif"
+ ALT="$\partial^2 /
+\partial x^2$">.If the approximation to  |<I>k</I>| is ensured positive,
+you can expect stability of the recursion
+that represents  <IMG WIDTH="39" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img69.gif"
+ ALT="$\vert k\vert/ i \omega$">.<P><P>
+More simply, you might be willing to Fourier transform time or space,
+but not both.
+In the remaining dimension (the one not transformed) the required
+operation is a highpass or lowpass filter.
+This is readily implemented by a variety of techniques,
+such as the Butterworth filter.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html">Higher dimensionality</A>
+<B> Up:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">Side boundaries</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

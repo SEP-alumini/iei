@@ -1,0 +1,1968 @@
+\inputdir{/home/kana/guest/hector/indexing/iei/txz}
+\batchmode
+\def\figdir{time15/./../Fig}
+\chapter{Splitting and working in the time domain}
+\label{paper:txz}
+\def\cn{txz}
+\def\IEIPROG{..}
+
+Here we will first look at some general principles
+having to do with splitting a process into separate,
+but simpler processes,
+and how this can be understood by inspecting
+differential equations.
+Then we'll look at finite-difference migration in the time domain.
+\par
+Figure~\ref{fig:freqhyp} illustrates
+the differences between Fourier domain calculations
+and time domain calculations.
+\activeplot{freqhyp}{height=3.5in}{ER}{
+        Frequency domain hyperbola (top) and time domain hyperbola (bottom).
+        }
+The figure was calculated on a 256$\times$64 mesh to exacerbate for display
+the difficulties in either domain.
+Generally, you notice wraparound noise in the Fourier calculation,
+and frequency dispersion
+in the time domain calculation.
+(The ``time domain'' hyperbola in Figure~\ref{fig:freqhyp}
+is actually a frequency domain
+simulation---to wrap the entire hyperbola into view).
+In this chapter we will see how to do the time domain calculations.
+A more detailed comparison of the domains is in chapter \ref{dspr/paper:dspr}.
+\par
+Even if you always migrate in the frequency domain,
+it is worth studying time domain methods
+to help you choose parameters to get a good time domain response.
+For example both parts of Figure~\ref{fig:freqhyp}
+were done in the frequency domain,
+but one simulated the time domain calculation to get a more causal response.
+\par
+Much of seismology amounts to measuring time shifts.
+The word
+{\em  stepout}
+denotes a change of travel time with a change in location.
+Frequency-domain calculations usually conclude with
+a transform to the time domain to let us see the shifts.
+An advantage of time-domain computations is that
+time shifts of wave packets can be measured as the computation proceeds.
+In the frequency domain it is not difficult to reference one single time point,
+or to prescribe a shift of the whole time function.
+But it is not easy to access separate wavelets or wave packets
+without returning to the time domain.
+\par
+The upward and downward wavefield extrapolation
+filter  $\exp [ i\,k_z ( \omega , k_x ) z ]$  is basically
+a causal all-pass filter.
+(Under some circumstances it is anticausal).
+It moves energy around without amplification or attenuation.
+I suppose this is why migration filtering
+is more fun than minimum-phase filtering.
+Migration filters gather energy from all
+over and drop it in a good place, whereas
+minimum-phase filters hardly move things
+at all---they just scale some frequencies up and others down.
+
+\def\I{ {\bf I} }
+\def\A{ {\bf A} }
+\def\B{ {\bf B} }
+
+\section{SPLITTING AND FULL SEPARATION}
+
+\par
+Two processes,  $\A$  and  $\B$, which ordinarily
+act simultaneously, may or may not be interconnected.
+The case where they are independent is called
+{\em 
+full separation.
+}
+In this case it is often useful,
+for thought and for computation,
+to imagine process  $\A$  going to completion
+before process  $\B$  is begun.
+Where the processes are interconnected
+it is possible to allow  $\A$  to run for a short while,
+then switch to  $\B$, and continue in alternation.
+This
+alternation approach is called 
+{\em  splitting.}
+
+\subsection{The heat-flow equation}
+\par
+The diffraction or migration equation
+could be called the ``wavefront healing'' equation.
+It smooths
+back together any lateral breaks in the
+wavefront that may have been caused
+by initial conditions or by the lens term. 
+The 15$^\circ$ migration equation has the same
+mathematical form as the heat-flow equation.  
+But the heat-flow equation has all real numbers,
+and its physical behavior is more comprehensible.
+This makes it a worthwhile detour.
+A two-sentence derivation of it follows.
+\label{'HeatDerivation'}
+(1) The heat
+flow  $H_x$  in the  $x$-direction equals the
+negative of the gradient  $- \partial / \partial x$  of
+temperature  $T$  times the heat conductivity  $\sigma$.
+(2)  The decrease of temperature  $- \partial T / \partial t$  is
+proportional to the divergence
+of the  heat flow  $\partial H_x / \partial x$  divided by
+the heat storage capacity  $C$  of the
+material.
+Combining these, extending from one
+dimension to two, taking  $\sigma$  constant and  $C \,=\, 1$,
+gives the equation
+\begin{equation}
+{ \partial T  \over \partial t} \eq \sigma\ 
+\left( {\partial^2  \over \partial x^2}
+  \ +\ {\partial^2  \over \partial y^2}
+\right)\ T
+\label{eqn:4p1}
+\end{equation}
+
+\subsection{Splitting}
+\par
+The splitting method
+for numerically solving
+the heat-flow equation
+is to replace the two-dimensional heat-flow equation
+by two one-dimensional equations,
+each of which is used on alternate time steps:
+\begin{eqnarray}
+{\partial T  \over \partial t}\ \  \ & = & \ \ \ 2\, \sigma\ {\partial^2 T 
+\over \partial x^2}\ \ \ \ \ \ 
+{\rm(all\ {\it  y })}
+\label{eqn:4p2a}
+\\
+{\partial T   \over \partial t} \ \  \ &=& \ \ \ 
+2\, \sigma\  {\partial^2 T  \over \partial y^2}\ \ \ \ \ \ 
+{\rm(all\ {\it  x })}
+\label{eqn:4p2b}
+\end{eqnarray}
+In equation (\ref{eqn:4p2a}) the heat conductivity $\sigma$ has been
+doubled for flow in the $x$-direction and zeroed for
+flow in the $y$-direction.
+The reverse applies in equation (\ref{eqn:4p2b}).
+At odd moments in time heat flows according to (\ref{eqn:4p2a}) and
+at even moments in time it flows according to (\ref{eqn:4p2b}).
+This solution by alternation between (\ref{eqn:4p2a}) and (\ref{eqn:4p2b})
+can be proved mathematically to converge to the solution to 
+(\ref{eqn:4p1}) with errors of the order of $ \Delta t $.
+Hence the error goes to zero as  $ \Delta t $  goes to zero.  
+The motivation for splitting is the infeasibility of higher-dimensional
+implicit methods.
+
+\subsection{Full separation}
+\par
+Splitting can turn out to be much more accurate than might be imagined.
+In many cases there is 
+{\em 
+no
+}
+loss of accuracy.
+Then the method can be taken to an extreme limit.
+Think about a radical approach to
+equations (\ref{eqn:4p2a}) and (\ref{eqn:4p2b}) in which,
+instead of alternating back and forth between them at alternate
+time steps, what is done is to march
+(\ref{eqn:4p2a}) through all time steps.
+Then this
+intermediate result is used as an
+initial condition for (\ref{eqn:4p2b}), which is marched
+through all time steps to produce a final
+result.
+It might seem surprising that this
+radical method can produce the correct solution to equation (\ref{eqn:4p1}).
+But if  $\sigma$  is a constant
+function of  $x$  and  $y$, it does.
+The process is depicted in Figure~\ref{fig:temperature}
+for an impulsive initial disturbance.
+\activeplot{temperature}{width=6.0in}{NR}{
+        Temperature distribution in the $(x,y)$-plane
+        beginning from a delta function (left).
+        After heat is allowed to flow in the $x$-direction
+        but not in the $y$-direction the heat is located in a ``wall'' (center).
+        Finally allowing heat to flow for the same amount of time
+        in the $y$-direction but not the $x$-direction  
+        gives the same symmetrical Gaussian result
+        that would have been found if the heat had moved in
+        $x$- and $y$-directions simultaneously (right).
+        }
+A differential equation like (\ref{eqn:4p1}) is said to be
+{\em 
+fully separable
+}
+when the correct solution is obtainable
+by the radical method.
+It should not be
+too surprising that full separation works
+when  $\sigma$  is a constant, because then
+Fourier transformation may be used,
+and the two-dimensional
+solution  $ \exp [ - \sigma\, ( k_x^2\ +\  k_y^2 ) t ]$  equals the
+succession of one-dimensional solutions  $ \exp ( - \sigma\, {k_x^2} t )$
+$\exp ( - \sigma\, {k_y^2} t )$.
+It turns out, and will later be shown,
+that the condition required for
+applicability of full separation is
+that  $ \sigma\, {\partial^2 / \partial x^2 }$  should commute
+with  $ \sigma\, {\partial^2 / \partial y^2 }$,
+that is, the order of differentiation should be irrelevant.
+Technically there is also a boundary-condition requirement,
+but it creates no difficulty when the
+disturbance dies out before reaching
+a boundary.
+
+\par
+Surprisingly, no notice is made of
+full separability in many textbooks on numerical 
+solutions.
+Perhaps this is because the
+total number of additions and
+multiplications is the same whether a
+solution is found by splitting or by
+full separation.
+But as a practical matter,
+the cost of solving large problems does not mount up
+simply according to the number of multiplications.
+When
+the data base does not fit entirely into
+the random-access memory, as is almost the
+definition of a 
+{\em 
+large problem,
+}
+then each step of the splitting method demands
+that the data base be transposed, say, from  $(x,y)$  storage order
+to  $(y,x)$  storage order.
+Transposing requires no multiplications, but 
+in many environments transposing would be by far
+the most costly part of the whole computation.
+So if transposing cannot be avoided, at least
+it should be reduced to a practical minimum.
+\par
+There are circumstances which
+dictate a middle road between splitting and separation---for
+example, if  $\sigma$  were a 
+slowly variable function of  $x$  or  $y$.
+Then you might find that although
+$ {\sigma\, \partial}^2 / {\partial x}^2 $  does not
+strictly commute with  $ {\sigma\, \partial}^2 / {\partial y}^2$,
+it comes close enough that a number of time steps
+may be made with (\ref{eqn:4p2a})
+before you transpose the data and switch over to (\ref{eqn:4p2b}).
+Circumstances like this one but with
+more geophysical interest arise with
+the wave-extrapolation equation that is considered next.
+The significance in seismology
+of the splitting and full separation concepts
+was first recognized by Brown [1983].
+
+\subsection{Application to lateral velocity variation}
+\par
+A circumstance in which the degree of
+noncommutativity of two differential operators
+has a simple physical meaning and an obviously
+significant geophysical application
+is the so-called monochromatic 15$^\circ$ wave-extrapolation
+equation in inhomogeneous media.
+Adding and subtracting a constant term
+to the unretarded $15^\circ$ equation gives us
+\begin{eqnarray}
+{\partial U  \over \partial z}\ \  \ &=& \ \ \ \left[
+{i \omega  \over \bar v ( z )}\ +\ i \omega \left(
+{1 \over v ( x , z )}\ -\ {1 \over \bar v ( z )}  \right)\ -\ 
+{v(z) \over 2\, i \omega}\ {\partial^2 \  \over \partial x^2} \  \right]\ U
+\label{eqn:4p3}
+\\
+& = & \ \ \  {\rm(\ retardation\ +\ thin\ lens\ +\ diffraction) \ {\it  U}}
+\nonumber
+\end{eqnarray}
+Inspection of (\ref{eqn:4p3}) shows that the
+retardation term commutes
+with the thin-lens term
+and with the free-space diffraction
+term.
+But the thin-lens
+term and the diffraction
+term do not commute with one
+another.
+In practice it
+seems best to split, doing the
+thin-lens part analytically and the
+diffraction part by the Crank-Nicolson
+method.
+Then stability
+is assured because the stability of
+each separate problem is known.
+Also,
+the accuracy of the analytic solution is
+an attractive feature.
+Now the
+question is, to what degree do these
+two terms commute?
+\par
+The problem is just that of
+focusing a slide projector.
+Adjusting the focus knob amounts to
+repositioning the thin-lens term
+in comparison to the free-space
+diffraction term.
+There is a 
+small range of knob positions over
+which no one can notice any
+difference, and a larger range over which
+the people in the back row are not disturbed by misfocus.
+Much geophysical data processing amounts to downward extrapolation of data.
+The lateral variation of velocity occurring in the lens term
+is known only to a limited accuracy.
+The application could be to determine  $v(x)$  by the extrapolation procedure.
+\par
+For long lateral spatial wavelengths the terms commute.
+Then diffraction may proceed in ignorance
+of the lateral variation in  $v$.
+At shorter wavelengths the diffraction
+and lensing effects must be interspersed.
+So the real issue is not merely
+computational convenience but the interplay
+between data accuracy and the possible range
+for velocity in the underlying model.
+
+\subsection{Application to 3-d downward continuation}
+\par
+The operator for migration of zero-offset
+reflection seismic data in three 
+dimensions is expandable to second
+order by Taylor series expansion
+to the so-called 15$^\circ$ approximation
+\begin{equation}
+\sqrt{  {(-i \omega ) {}^2 \over v^2}\ \,-\,
+{ \  \partial^2 \    \over  \partial x^2 } \ -\, { \partial^2 \   
+\over  \partial y^2 } \  }
+\  \approx  \  { - i \omega   \over v }\ -\,
+{v \over - 2 i \omega} \  {\partial^2 \   \over \partial x^2 } \ -\,
+{v \over - 2 i \omega} \  {\partial^2 \   \over \partial y^2 }
+\label{eqn:4p4}
+\end{equation}
+The most common case is when  $v$  is slowly variable
+or independent of  $x$  and  $y$.
+Then the conditions of full separation do apply.
+This is good news because it means that we
+can use ordinary 2-D wave-extrapolation
+programs for 3-D, doing the in-line
+data and the out-of-line data in either order.
+The bad news comes when we try for more accuracy.
+Keeping more terms in the Taylor series
+expansion soon brings in the cross
+term  $ \partial^4 / {\partial x}^2 {\partial y}^2 $.
+Such a term allows neither full separation nor splitting. 
+Fortunately, present-day marine data-acquisition techniques
+are sufficiently crude in the out-of-line
+direction that there is little
+justification for out-of-line
+processing beyond the 15$^\circ$ equation. 
+Francis Muir had the good idea of representing
+the square root as
+\begin{equation}
+\sqrt{  {(-i \omega {)}^2 \over v^2}\ \ -\ 
+\ {\partial^2 \over  \partial x^2 }\ \ -\ \ { \partial^2   
+\over \partial y^2} \ }
+\ \  \approx \ \ \
+\sqrt{ {(-i \omega {)}^2 \over v^2}\ \ -\ 
+\ {\partial^2 \over  \partial x^2 }
+\  }
+\ -\ 
+{v \over - 2 i \omega} \ \  {\partial^2 \   \over \partial y^2 } \ \ \ \
+\label{eqn:4p5}
+\end{equation}
+\par
+There may be justification for better approximations with land data.
+Fourier transformation of at least one
+of the two space axes will solve the computational problem.
+This should be a good approach
+when the medium velocity does not vary
+laterally so rapidly as to invalidate application
+of Fourier transformation.
+
+\subsection{Separability of 3-d migration (Jakubowicz)}
+\par
+In an operations environment, 3-D is much harder to cope with than 2-D.
+Therefore, it may be expedient to suppose that 3-D migration
+can be achieved merely by application of 2-D migration twice, once
+in the $x$-direction and once in the $y$-direction.
+The previous section would lead you to believe that such an expedient process
+would result in a significant degradation of accuracy.
+In fact, the situation is
+{\em  much}
+better than might be supposed.
+It has been shown by Jakubowicz and Levin [1983]
+that, wonder of wonders, for a constant-velocity medium,
+the expedient process is exact.
+\par
+The explanation is this:
+migration consists of more than downward continuation.
+It also involves imaging, that is, the selection of data at  $t=0$.
+In principle, downward continuation is first completed,
+for both the  $x$  and the  $y$  directions.
+After that, the imaging condition is applied.
+In the expedient process there are four steps:
+downward continuation in  $x$, imaging,
+downward continuation in  $y$, and finally
+a second imaging.
+Why it is that the expedient procedure gives the correct result
+seems something of a puzzle, but the validity of the result
+is easy to demonstrate.
+\par
+First note that substitution of (\ref{eqn:4p6}) into (\ref{eqn:4p7})
+gives (\ref{eqn:4p8}) where
+\begin{eqnarray}
+t_1^2 &=& t_0^2 \ +\  (x - x_0 )^2 / v^2
+\label{eqn:4p6}
+\\
+t^2 &=& t_1^2 \ +\  (y - y_0 )^2 / v^2
+\label{eqn:4p7}
+\\
+t^2 &=& t_0^2
+\ +\  (x - x_0 )^2 / v^2
+\ +\  (y - y_0 )^2 / v^2
+\label{eqn:4p8}
+\end{eqnarray}
+Equation (\ref{eqn:4p8}) represents travel time
+to an arbitrary point scatterer.
+For a 2-D survey recorded along the $y$-axis,
+i.e.,
+at constant $x$, equation (\ref{eqn:4p7}) is the travel-time curve.
+In-line hyperbolas cannot be distinguished from sideswipe hyperbolas.
+2-D migration with equation (\ref{eqn:4p7}) brings the energy up to $t_1$.
+Subsequently migrating the other direction with equation (\ref{eqn:4p6})
+brings the energy up the rest of the way to  $t_0$.
+This is the same result as the one
+given by the more costly 3-D procedure migrating with (\ref{eqn:4p8}).
+\par
+The Jakubowicz justification is somewhat more mathematical,
+but may be paraphrased as follows.
+First note that substitution of (\ref{eqn:4p9}) into (\ref{eqn:4p10})
+gives (\ref{eqn:4p11}) where
+\begin{eqnarray}
+k_{\tau}^2 &=& \omega^2  \ -\  v^2 \, k_x^2
+\label{eqn:4p9}
+\\
+k_z^2 &=& {k_{\tau}^2  \over v^2} \ -\  k_y^2
+\label{eqn:4p10}
+\\
+k_z^2 &=& {\omega^2  \over v^2}
+\ -\  k_x^2
+\ -\  k_y^2
+\label{eqn:4p11}
+\end{eqnarray}
+Two-dimensional Stolt migration over  $x$  may be regarded 
+as a transformation from travel-time depth  $t$  to a pseudodepth  $\tau$  by
+use of equation (\ref{eqn:4p9}).
+The second two-dimensional migration over  $y$  may be regarded
+as a transformation from pseudodepth  $\tau$  to true depth  $z$ by
+use of equation (\ref{eqn:4p10}).
+The composite is the same as equation (\ref{eqn:4p11}),
+which depicts 3-D migration.
+\par
+The validity of the Jakubowicz result
+goes somewhat beyond its proof.
+Our two-dimensional geophysicist may be
+migrating other offsets besides zero offset.
+(In chapter \ref{ofs/paper:ofs} nonzero-offset data is migrated).
+If a good job is done, all the reflected energy moves up
+to the apex of the zero-offset hyperbola.
+Then the cross-plane migration can handle it if it can handle zero offset.
+So offset is not a problem.
+But can a good job be done of bringing all the energy up to the apex
+of the zero-offset hyperbola?
+\par
+Difficulty arises when the velocity of the earth is depth-dependent,
+as it usually is.
+Then the Jakubowicz proof fails, and so does the expedient 3-D method.
+With a 2-D survey you have the problem that the sideswipe planes
+require a different migration velocity than the vertical plane.
+Rays propagating to the side take longer to reach the high-velocity
+media deep in the earth.
+So sideswipes usually require a lower migration velocity.
+If you really want to do three-dimensional migration with  $v(z)$,
+you should forget about separation and do it the hard way.
+Since we know how to transpose
+the hard way really isn't much harder.
+
+\subsection{Separability in shot-geophone space}
+\par
+Reflection seismic data gathering is done on
+the earth's surface.
+One can imagine the appearance of the data
+that would result if the data were generated
+and recorded at depth, that is, with
+deeply buried shots and geophones.
+Such
+buried data could be synthesized from
+surface data by first downward
+extrapolating the geophones, then using the
+reciprocal principle to interchange
+sources and receivers, and finally downward
+extrapolating the surface shots (now the receivers). 
+A second, equivalent approach would
+be to march downward in steps, alternating
+between shots and geophones.
+This latter approach is developed in chapter \ref{ofs/paper:ofs},
+but the result is simply stated by the equation
+\begin{equation}
+{\partial U  \over \partial z} \eq
+\left( \  
+        \sqrt{
+                {{(-\,i \omega ) }^2  \over v ( s )^2}\ -\ 
+                {\partial^2 \    \over \partial s^2} 
+                }
+\ +\ 
+        \sqrt{
+                {{(-\,i \omega )}^2  \over v ( g )^2}\ -\ 
+                {\partial^2 \    \over \partial g^2}
+                } \ 
+\right) \  U
+\label{eqn:4p12}
+\end{equation}
+The equivalence of the two approaches
+has a mathematical consequence.
+The shot coordinate  $s$  and the geophone
+coordinate  $g$  are independent variables,
+so the two square-root operators commute.  
+Thus the same solution is obtained by splitting as by full separation.
+
+\subsection{Validity of the splitting and full-separation concepts}
+\par
+When Fourier transformation is possible,
+extrapolation operators are 
+complex numbers like  $e^{{i} k_z z}$.
+With complex numbers  $a$  and  $b$  there
+is never any question that  $ab\ =\ ba$.
+Then both splitting and full separation are always valid,
+but the proof will be given only for a more general arrangement.
+\par
+Suppose Fourier transformation has not been done,
+or could not be done because of some spatial
+variation of material properties.
+Then extrapolation operators are built up
+by combinations of the finite-differencing operators
+described in previous sections.
+Let  $\A$  and  $\B$  denote two such operators.
+For example,  $\A$  could be a matrix containing
+the second  $x$  differencing operator.
+Seen as matrices, the boundary conditions of a
+differential operator are incorporated in the corners of the matrix.
+The bottom line is whether  $\A  \B = \B \A$,
+so the question clearly involves the boundary
+conditions as well as the differential operators.
+\par
+Extrapolation forward a short distance can be done
+with the operator  $( \I + \A \, \Delta z )$.
+In two-dimensional problems  $\A$  was seen to be a four-dimensional matrix.
+For convenience the terms of the four-dimensional matrix can be arranged into
+a super-large, ordinary two-dimensional matrix.
+Implicit finite-differencing calculations gave extrapolation operators
+like  $( \I + \A \, \Delta z )/( \I - \A \, \Delta z )$.
+Let  $ {\bf p}$  denote a vector where components of
+the vector designate the wavefield at various locations.
+As has been seen, the locations need not be constrained to
+the $x$-axis but could also be distributed throughout the $(x,y)$-plane.
+Numerical analysis gives us a matrix operator, say  $\A $,  which
+enables us to project forward, say,
+\begin{equation}
+{\bf p} (z + \, \Delta z)  \eq  \A_1 \  {\bf p} (z)
+\end{equation}
+The subscript on  $\A$  denotes the fact that
+the operator may change with  $z$.
+To get a step further the operator is applied again, say,
+\begin{equation}
+{\bf p} (z + 2 \, \Delta z)  \eq  \A_2 \  [ \A_1 \  {\bf p} (z)]
+\end{equation}
+From an operational point of view the matrix  $\A$  is never squared,
+but from an analytical point of view,
+it really is squared.
+\begin{equation}
+\A_2  \  [ \A_1 \  {\bf p} (z)]  \eq  ( \A_2  \  \A_1 ) \  {\bf p} (z)
+\end{equation}
+\par
+To march some distance down the $z$-axis we
+apply the operator many times.
+Take an interval  $z_1\ -\ z_0$,  to be
+divided into  $N$  subintervals.
+Since there are  $N$  intervals,
+an error proportional to  $1/N$  in each subinterval would accumulate to an 
+unacceptable level by the time  $z_1$  was reached.
+On the other hand, an error
+proportional to  $ 1 / N^2 $  could
+only accumulate to a total error
+proportional to  $1/N$.
+Such an error would disappear as the
+number of subintervals increased.
+\par
+To prove the validity of splitting, we
+take  $\Delta z\ =\ ( z_1\ -\ z_0 ) / N$.
+Observe that the operator  $\I + ( \A + \B ) \Delta z$  differs from the
+operator  $( \I + \A \, \Delta z)( \I + \B \, \Delta z)$  by
+something in proportion to  $\Delta z^2$  or  $1/N^2$.
+So in the limit of a very large number of
+subintervals, the error disappears.
+\par
+It is much easier to establish the validity of the full-separation concept.
+Commutativity is whether or not  $\A \, \B \, = \, \B \, \A$.
+Commutativity is always true for scalars.
+With finite differencing the question is whether the two matrices commute.
+Taking  $\A$  and  $\B$  to be differential operators,
+commutativity is defined with the help of
+the family of all possible wavefields  $P$.
+Then  $\A$  and  $\B$  are commutative if
+$ \A \, \B \, P \, = \, \B \, \A \, P$.
+\par
+The operator representing  $\partial P / \partial z$  will
+be taken to be  $\A + \B$.
+The simplest numerical
+integration scheme using the splitting method is
+\begin{equation}
+P( z_0\ +\ \Delta z)\eq ( \I\ +\ \A \, \Delta z )\ ( \I\ +\ \B \, \Delta z )
+\ P ( z_0 )
+\label{eqn:4p13}
+\end{equation}
+Applying (\ref{eqn:4p13}) in many stages gives a
+product of many operators.
+The operators  $\A$  and  $\B$  are subscripted with  $j$  to 
+denote the possibility that they change with  $z$.
+\begin{equation}
+P ( z_1 ) \eq  \prod_{j=1}^N\ 
+[ ( \I\ +\ \A_j \, \Delta z )
+( \I\ +\ \B_j \, \Delta z ) ]
+\ P ( z_0 )
+\label{eqn:4p14}
+\end{equation}
+As soon as  $\A$  and  $\B$  are assumed
+to be commutative, the factors in (\ref{eqn:4p14})
+may be rearranged at will.
+For example,
+the  $\A$  operator could be
+applied in its entirety before the  $\B$  operator
+is applied:
+\begin{equation}
+P ( z_1 ) \eq \left[  \prod_{j=1}^N\ ( \I\ +\ \B_j \, \Delta z ) \right]\ 
+\left[  \prod_{j=1}^N\ ( \I\ +\ \A_j \, \Delta z) \right]
+P ( z_0 )
+\label{eqn:4p15}
+\end{equation}
+Thus the full-separation concept is
+seen to depend on the commutativity of
+operators.
+
+\begin{exer}
+
+\item
+With a splitting method, Ma Zaitian (Ma [1981]) showed how very wide-angle
+representations may be implemented with successive applications
+of an equation like a 45$^\circ$ equation.
+This avoids the band matrix solving inherent in the high-order
+Muir expansion.
+Specifically, one chooses coefficients  $a_j$ and  $b_j$, in
+the square-root fitting function
+\begin{equation}
+i \, k_z \  \eq \  \sum_{j=1}^{n-1} \ \ 
+{ k_x^2 \  b_j   \over -i \omega \ +\  a_j \, i k_x }
+\end{equation}
+The general $n^{{\rm th}}$-order case is somewhat complicated,
+so your job is simply to find  $a_1$, $a_2$, $b_1$, and $b_2$,
+to make the fitting function match the 45$^\circ$ equation.
+\item
+Migrate a two dimensional data set with velocity  $v_1$.
+Then migrate the migrated data set with a velocity  $v_2$.
+Rocca pointed out that this double migration
+simulates a migration with a third velocity  $v_3$.
+Using a method of deduction similar to the Jakubowicz deduction
+equations (\ref{eqn:4p9}), (\ref{eqn:4p10}), and (\ref{eqn:4p11})
+find  $v_3$  in terms of  $v_1$  and  $v_2$.
+\item
+Consider migration of zero-offset data  $P(x,y,t)$  recorded
+in an area of the earth's surface plane.
+Assume a computer with a random access memory (RAM)
+large enough to hold several planes (any orientation) from the data volume.
+(The entire volume resides in slow memory devices).
+Define a migration algorithm by means of a program sketch.
+Your method should allow velocity to vary with depth.
+\def\I{ I }
+\def\A{ A }
+\def\B{ B }
+\end{exer}
+
+%2p5.textemp
+\def\I{ {\bf I} }
+\def\T{ {\bf T} }
+\def\p{ {\bf p} }
+\def\q{ {\bf q} }
+\def\uu{ {\bf u} }
+
+\section{RECURSIVE DIP FILTERS}
+
+\par
+Recursive filtering is a form of filtering where the output
+of the filter is fed back as an input.
+This can achieve a long impulse response for a tiny computational effort.
+It is particularly useful in computing a running mean.
+A running mean could be implemented as a low-pass filter in the
+frequency domain, but it is generally much better to avoid
+transform space. Physical space is cheaper, it allows for variable coefficients,
+and it permits a more flexible treatment of boundaries.
+Geophysical datasets are rarely stationary over long distances
+in either time or space, so recursive filtering is particularly
+helpful in statistical estimation.
+\par
+The purpose of most filters is to make possible the observation
+of important weak events that are obscured by strong events.
+%
+{\em  One%
+} -dimensional filters can do this only by the selection or rejection of
+{\em  frequency}
+components.  In
+{\em  two}
+dimensions, a different criterion is possible,
+namely, selection by
+{\em  dip.}
+\par
+Dip filtering is a process of long-standing interest in geophysics
+(Embree, Burg, and Backus [1963]).
+Steep dips are often ground-roll noise.
+Horizontal dips can also be noise.
+For example, weak fault diffractions carry valuable information,
+but they may often be invisible
+because of the dominating presence of flat layers.
+\par
+To do an ordinary dip-filtering operation (``pie slice''),
+you simply transform data into $( \omega , k)$-space,
+multiply by any desired function of  $k / \omega$,  and transform back.
+Pie-slice filters thus offer complete control
+over the filter response in  $k / \omega$  dip space.
+While the recursive dip filters are not controlled so easily,
+they do meet the same general needs as pie-slice filters
+and offer the additional advantages of
+\begin{itemize}
+\item
+time- and space-variability
+\item
+causality
+\item
+ease of implementation
+\item
+orders of magnitude more economic than  $( \omega , k)$-implementation
+\end{itemize}\par
+The causality property offers an interesting opportunity during data recording.
+Water-velocity rejection filters could be built into the recording apparatus
+of a modern high-density marine cable.
+
+\subsection{Definition of a recursive dip filter }
+\par
+Let  $P$  denote raw data and  $Q$  denote filtered data.
+When seismic data is quasimonochromatic,
+dip filtering can be achieved with spatial frequency filters.
+The table below shows filters with an adjustable cutoff parameter  $\alpha$.
+\begin{center}
+\begin{tabular}{|c|c|} \hline
+\multicolumn{2}{|c|}{ } \\
+\multicolumn{2}{|c|}{{\bf Dip Filters for Monochromatic
+ Data} ($\omega\approx$ Const)} \\ 
+\multicolumn{2}{|c|}{ } \\    \hline
+ &  \\ Low Pass & High Pass \\  &  \\   \hline
+ & \\
+$Q \eq \displaystyle {\strut \alpha\over\alpha + k^2} \ P$ &
+$Q \eq \displaystyle {\strut k^2   \over\alpha + k^2} \ P$ \\ 
+  & \\  \hline
+\end{tabular}
+\end{center}
+
+\par
+To apply these filters in the space
+domain it is necessary only to interpret  $k^2$  as
+the tridiagonal matrix  $ \T $  with  $(-1,2,-1)$  on the main diagonal.
+Specifically, for the low-pass filter
+it is necessary to solve a tridiagonal set of simultaneous equations like
+\begin{equation}
+(\,\alpha\,\I \ +\  \T\,) \ \q \eq \alpha\ \p
+\label{eqn:5p1}
+\end{equation}
+in which  $\q$  and  $\p$  are column vectors whose
+elements denote different places on the $x$-axis.
+Previously, this was done while solving the heat-flow equation.
+To make the filter space-variable, the parameter  $\alpha$  can be taken
+to depend on  $x$  so that  $\alpha\,\I$  is replaced
+by an arbitrary diagonal matrix.
+It doesn't matter whether  $\p$  and  $\q$  are represented
+in the  $\omega$-domain or the  $t$-domain.
+\par
+Turn your attention from narrow-band data
+to data with a somewhat broader spectrum and consider
+\begin{center}
+\begin{tabular}{|c|c|} \hline
+\multicolumn{2}{|c|}{ } \\
+\multicolumn{2}{|c|}{{\bf Dip Filters for Moderate 
+Bandwidth Data} ($\triangle\omega$)} \\ \multicolumn{2}{|c|}{ } \\    \hline
+& \\  Low Pass & High Pass \\   & \\  \hline
+ & \\
+$Q \eq {\displaystyle {\strut \alpha}
+      \over\displaystyle \alpha + 
+     {\strut k^2 \over -i\omega}} \ P$ &
+$Q \eq {\displaystyle {\strut k^2\over -i\omega}
+       \over\displaystyle \alpha + 
+     {\strut k^2\over -i\omega}} \ P$ \\ 
+  & \\  \hline
+\end{tabular}
+\end{center}
+
+Naturally these filters can be applied to data of any bandwidth.
+However the filters are appropriately
+termed ``dip filters'' only over a modest bandwidth.
+\par
+To understand these filters look in the $( \omega , k )$-plane 
+at contours
+of constant  $k^2 / \omega ,$   i.e.  $\omega \approx k^2$.
+Such contours, examples of which are shown in Figure~\ref{fig:dipfil},
+are curves of constant attenuation and constant phase shift.
+\activesideplot{dipfil}{width=4.0in}{NR}{
+        Constant-attenuation contours of dip filters.
+        Over the seismic frequency band these parabolas
+        may be satisfactory approximations to the dashed straight line.
+        Pass/reject zones are indicated for the low-pass filter. (Hale)
+        }
+An interesting feature of these dip filters is 
+that the low-pass and the high-pass filters
+constitute a pair of filters which sum to unity.
+So nothing is lost if a dataset is partitioned by them in two. 
+The high-passed part could be added to the low-passed part to
+recover the original dataset.
+Alternately, once the low-pass output is computed,
+it is much easier to compute the high-pass output,
+because it is just the input minus the low-pass.
+The low-pass filter has no phase shift in the pass zone,
+but there is time differentiation in the attenuation zone.
+This is apparent from the defining equation.
+The high-pass filter has no phase shift in the flat pass zone,
+but there is time integration in the attenuating zone.
+
+\subsection{Recursive-dip-filter implementation}
+\par
+Implementation of the moderate bandwidth dip filters
+is, again, a straightforward matter.
+For example, clearing fractions, the low-pass filter becomes
+\begin{equation}
+( -\, i\, \omega \, \alpha\, \I\ +\ \T\,)\, {\bf Q}  \eq
+-\, i\, \omega \, \alpha\, {\bf P}
+\label{eqn:5p2}
+\end{equation}
+The main trick is to realize that the differentiation
+implied by  $- \,i\, \omega$  is performed in a Crank-Nicolson sense.
+That is, terms not differentiated are averaged over adjacent values.
+\begin{equation}
+\I\ {\alpha  \over \Delta t}\ \left( \,\q_{t+1} \,-\, \q_t \right)\ \ \ +\ \ \ 
+\T\,{\q_{t+1} \,+\, \q_t   \over 2 }\  \eq \ 
+{\alpha \over \Delta t} \ ( \p_{t+1} \,-\, \p_t )
+\label{eqn:5p3}
+\end{equation}
+Gathering the unknowns to the left gives
+\begin{equation}
+\left( {\alpha \over \Delta t}\ \I \ +\  {1 \over 2 }\  \T\, \right)\  \q_{t+1}  \eq 
+\left( {\alpha \over \Delta t}\ \I \ -\  {1 \over 2 }\  \T\, \right)\, \q_t \ \ +\ \ 
+{\alpha \over  \Delta t}\  (  \p_{t+1} \ -\  \p_t )
+\label{eqn:5p4}
+\end{equation}
+Equation (\ref{eqn:5p4}) is a tridiagonal system of simultaneous equations
+for the unknowns  $\q_{ t + 1}$.
+The system may be solved recursively for successive values of  $t$.
+\par
+The parameter  $\alpha$  determines the filter cutoff.
+It can be chosen to be any function of time and space.
+However, if the function is to vary extremely rapidly,
+then it may be necessary to incorporate some of the stability analysis
+that is developed in a later chapter for use with wave equations.
+
+\subsection{Side boundaries}
+\par
+Usually geophysicists wish that there were no boundaries on the sides,
+or that they were infinitely far away.
+There are two kinds of side conditions to think about,
+those in  $x$,  and those in  $k$.
+\par
+Often the side conditions on  $x$  are best approximated by
+zero-slope side conditions.
+It is possible to use more general side conditions because we
+have previously learned to solve any tridiagonal system of equations.
+\par
+The side conditions in $k$-space relate to the steepest dips.
+A way to handle these dips
+is to use  $ \T /( \I - \beta \T )$  to represent  $k^2$.
+This introduces another adjustable parameter  $\beta$,  which
+must be kept less than 1/4.
+
+\subsection{Slicing pies}
+\par
+Naturally we may prefer true dip filters,
+that is, functions of  $k/ \omega \  $ instead of
+the functions of  $k^2 / \omega$  described above.
+But it can be shown that replacing  $k^2 / \omega$ in the above expressions
+by  $k^2 / \omega^2$  gives recursions that are unstable.
+\par
+Sharper pie slices
+(filters which are more strictly a rectangle function of  $k/ \omega$),
+may be defined through a variety of approximation methods
+described by Hale and Claerbout [1983].
+Generally,  $|k|$  can be expanded in a power series in  $\partial^2 /
+\partial x^2$.
+If the approximation to  $|k|$  is ensured positive,
+you can expect stability of the recursion
+that represents  $|k|/ i \omega$.
+\par
+More simply, you might be willing to Fourier transform time or space,
+but not both.
+In the remaining dimension (the one not transformed) the required
+operation is a highpass or lowpass filter.
+This is readily implemented by a variety of techniques,
+such as the Butterworth filter.
+
+\subsection{Higher dimensionality}
+\par
+It is natural to think of a recursive three-dimensional low-pass dip
+filter as the functional form
+\begin{equation}
+{\alpha \over  \alpha \ +\  { k_x^2 \ +\  k_y^2   \over -\,i\,\omega} }
+\label{eqn:5p5}
+\end{equation}
+This, however, leads to an infeasible Crank-Nicolson situation.
+Multidimensional low-pass filtering 
+{\em  is}
+possible with
+\begin{equation}
+\left(
+{\alpha_x \over  \alpha_x \ +\  { k_x^2   \over -\,i\,\omega} } \ 
+\right) \ \ 
+\left(
+{\alpha_y \over  \alpha_y \ +\  { k_y^2   \over -\,i\,\omega} } \ 
+\right)
+\label{eqn:5p6}
+\end{equation}
+\def\I{ I }
+\def\T{ T }
+\def\p{ p }
+\def\q{ q }
+\def\uu{ \ \it\hbox{uu} }
+
+%2p6.textemp
+
+\section{RETARDED COORDINATES}
+\par
+To examine running horses it may be best to jump on a horse.
+Likewise, to examine moving waves, it may be better to move along with them.
+So to describe waves moving downward into the earth we might
+abandon $(x,z)$-coordinates in
+favor of moving $(x,z'  )$-coordinates, where  $z'   =  z\,+\,t\,v$.
+\par
+An alternative to the moving coordinate system is to define
+{\em 
+retarded coordinates
+}
+$ \  (x,z,t'  ) \  $  where $ \  t'    =  t\,-\,z/v$.
+The classical example of retarded coordinates is solar time.
+Time seems to stand still
+on an airplane that moves westward at the speed of the sun.
+\par
+The migration process resembles the simulation of wave propagation
+in either a moving coordinate frame or a retarded coordinate frame.
+Retarded coordinates are much more popular than moving coordinates. 
+Here is the reason:
+In solid-earth geophysics, velocity may depend
+on both  $x$  and  $z$,  but the earth doesn't change
+with time  $t$  during our seismic observations.
+In a moving coordinate system the velocity could
+depend on all three variables, thus unnecessarily increasing
+the complexity of the calculations.
+Fourier transformation is a popular
+means of solving the wave equation, but it loses most of
+its utility when the coefficients are nonconstant.  
+
+\subsection{Definition of independent variables}
+\par
+The specific definition of retarded coordinates is a matter of convenience.
+Often the retardation is based on 
+hypothetical rays moving straight down
+with velocity  $\bar v ( z )$.
+The definition of these coordinates has utility
+even in problems in which the earth velocity varies laterally,
+say  $v(x,z)$, even though there 
+may be no rays going exactly straight down.
+In principle, any coordinate system may be used to describe any circumstance,
+but the utility of the retarded coordinate system generally declines
+as the family of rays defining it departs more and more from the actual rays.
+\par
+Despite the simple case at hand
+it is worthwhile to be somewhat formal and precise.
+Define the retarded coordinate
+system  $(t'  ,x'  ,z'  )$  in terms of ordinary
+Cartesian coordinates  $(t,x,z)$  by the set of equations
+\begin{eqnarray}
+t'  \ \ \ &=&\ \ \ t'   ( t , x , z ) \eq
+t\ -\  \int_0^z {dz \over \bar v ( z )}
+\label{eqn:6p1a}
+\\
+ x'  \ \ \ &=& \ \ \ x'   ( t , x , z ) \eq x
+\label{eqn:6p1b}
+\\
+ z'  \ \ \ &=&\ \ \ z'   ( t , x , z ) \eq z
+\label{eqn:6p1c}
+\end{eqnarray}
+The purpose of the integral is to accumulate the travel time
+from the surface to depth  $z$.
+The reasons to define  $(x'  ,z'  )$  when
+it is just set equal to  $(x,z)$  are, first,
+to avoid confusion during partial differentiation and,
+second, to prepare for later work 
+in which the family of rays is more general.
+
+\subsection{Definition of dependent variables}
+\par
+There are two kinds of
+{\em  dependent}
+variables, those that characterize the medium and
+those that characterize the waves.
+The medium is characterized by its velocity  $v$  and its reflectivity  $c$.
+The waves are characterized by using  $U$  for
+an upcoming wave,  $D$  for a downgoing wave,  $P$  for the pressure,
+and  $Q$  for a modulated form of pressure.
+Let us say  $P(t,x,z)$  is the mathematical function to find pressure,
+given  $(t,x,z)$; and  $P'  (t'  ,x'  ,z'  )$ is
+the mathematical function given  $(t'  ,x'  ,z'  )$.
+The statement that the two mathematical
+functions  $P$   and  $P'  $  both refer
+to the same physical variable is this:
+\begin{eqnarray}
+  P ( t , x , z )\ \ \ &=&\ \ \ 
+  P'[t'(t,x , z ) ,\  x'   ( t , x , z ) ,\  z'(t,x,z)]
+\label{eqn:6p2}
+\\
+ P ( t , x , z ) \ \ \ &=&\ \ \ P'   ( t'   , x'   , z'   )
+\nonumber
+\end{eqnarray}
+Obviously there are analogous expressions for
+the other dependent variables and medium parameters like velocity  $v(x,z)$.
+
+\subsection{The chain rule and the high frequency limit}
+\par
+The familiar partial-differential equations of
+physics come to us in $(t,x,z)$-space.
+The chain rule for partial differentiation will
+convert the partial derivatives
+to $(t'  ,x'  ,z'  )$-space.
+For example, differentiating (\ref{eqn:6p2}) with respect to $z$ gives
+\begin{equation}
+{\partial P  \over \partial z} \eq
+{\partial P'    \over \partial t'  }\ {\partial t'    \over \partial z}\ +\ 
+{\partial P'    \over \partial x'  }\ {\partial x'    \over \partial z\,}\ +\ 
+{\partial P'    \over \partial z'  }\ {\partial z'    \over \partial z\,}
+\label{eqn:6p3a}
+\end{equation}
+Using (\ref{eqn:6p1a}), (\ref{eqn:6p1b}) and (\ref{eqn:6p1c}) to evaluate the
+coordinate derivatives gives
+\begin{equation}
+{\partial P  \over \partial z} \eq -\ {1 \over \bar v}\ 
+{\partial P'    \over \partial t'  }\ \ +\ \ 
+{\partial P'    \over \partial z'  }
+\label{eqn:6p3b}
+\end{equation}
+There is nothing special about the variable $P$ in (\ref{eqn:6p3a})
+and (\ref{eqn:6p3b}).
+We could as well write
+\begin{equation}
+{\partial\   \over \partial z} \eq -\ {1 \over \bar v }\ 
+{\partial\ \  \over \partial t'  }\ +\ {\partial\ \   \over \partial z'  }
+\label{eqn:6p4}
+\end{equation}
+where the left side is for operation on
+functions that depend on  $(t,x,z)$  and the right
+side is for functions of $(t'  ,x'  ,z'  )$.
+Differentiating twice gives
+\begin{equation}
+{\partial^2\   \over \partial z^2} \eq 
+\left( {- 1  \over \bar v }\ {\partial\ \   \over \partial t'  }\ 
++\ {\partial\ \   \over \partial z'  } \  \right)\ 
+\left( {- 1  \over \bar v }\ {\partial\ \   \over \partial t'  } \ +\ 
+{\partial\ \   \over \partial z'  } \  \right)
+\label{eqn:6p5}
+\end{equation}
+Using the fact that the velocity is always time-independent results in
+\begin{equation}
+{\partial^2\   \over \partial z^2} \eq 
+{1 \over   \bar v^2 }\ 
+{\partial^2\ \   \over \partial {t' }^2}\ -\ 
+{2 \over \bar v }\ 
+{\partial^2  \over \partial t' \,  \partial z'  }
+\ +\ 
+{\partial^2\ \   \over \partial {z' }^2}
+\ +\ 
+{1 \over  { \bar v}^2} \ 
+{d \bar v \,   \over d z'  }
+\ {\partial\ \  
+\over  \partial t'  }
+\label{eqn:6p6}
+\end{equation}
+Except for the rightmost term with the square brackets it could be said that
+``squaring'' the operator (\ref{eqn:6p4}) gives the second derivative.
+This last term is almost always neglected in data processing.
+The reason is that its effect is similar
+to the effect of other first-derivative
+terms with material gradients for coefficients.
+Such terms,
+cause amplitudes
+to be more carefully computed.
+that all such terms should be included, from the beginning.
+
+\subsection{Fourier transforms in retarded coordinates}
+\par
+Given a pressure field  $P(t,x,z)$,  we may Fourier transform it
+with respect to any or all of its independent variables  $(t,x,z)$.
+Likewise, if the pressure field is specified in retarded coordinates, we
+may Fourier transform with respect to  $(t'  ,x'  ,z'  )$.
+Since the Fourier dual
+of  $(t,x,z)$  is  $( \omega , k_x , k_z )$,  it seems
+appropriate for the dual
+of  $(t'  ,x'  ,z'  )$  to be  $( \omega'   , 
+{{ k_x }'  }
+,
+{{ k_z }' }
+)$.
+Now the question is, how are  $( \omega'  ,
+{{ k_x  }' }
+,
+{{ k_z  }' }
+)$  related to the familiar  $( \omega , k_x , k_z )$?
+The answer is contained in the chain rule for partial differentiation.
+Any expression like (\ref{eqn:6p4})
+$$
+{\partial\   \over \partial z}\ \ =\ \ -\ {1 \over \bar v }\ 
+{\partial\ \   \over \partial t'  }\ +\ {\partial\ \   \over \partial z' }
+$$
+on Fourier transformation says
+\begin{equation}
+i\,k_z\ \ =\ \ -\ {-\,i\,\omega'    \over \bar v }
+\ +\ i\,
+{{ k _z }'}
+\label{eqn:6p7}
+\end{equation}
+Computing all the other derivatives, we
+have the transformation
+\begin{eqnarray}
+\omega\ \ &=&\ \ \omega'  
+\label{eqn:6p8a}
+\\
+ k_x\ \ &=&\ \ 
+{{ k_x }'  }
+\label{eqn:6p8b}
+\\
+k_z\ \ &=&\ \ 
+{{ k_z }'  }
+\ +\ {\omega'    \over \bar v \,}
+\label{eqn:6p8c}
+\end{eqnarray}
+Recall the dispersion relation for the scalar wave equation:
+\begin{equation}
+{\omega^2 \over v^2 }\ \ =\ \ k_x^2\ +\ k_z^2
+\label{eqn:6p9}
+\end{equation}
+Performing the substitutions from
+(\ref{eqn:6p8a}),
+(\ref{eqn:6p8b}) and (\ref{eqn:6p8c}) into (\ref{eqn:6p9}) we
+have the expression of the scalar wave equation
+in retarded time, namely,
+\begin{equation}
+{\left( {\omega'     \over v \,} \, \right)}^2 \eq 
+{{ k_x }'  }^2\ +\ 
+{\left(  
+{{ k_z }'  }
+\ +\  { \omega'     \over \bar v \, } \,
+\right)}^2
+\label{eqn:6p10}
+\end{equation}
+These two dispersion relations are plotted in
+Figure~\ref{fig:rdisper} for the retardation velocity
+chosen equal to the medium velocity.
+\activesideplot{rdisper}{width=3.0in}{NR}{
+        Dispersion relation of the wave equation
+        in usual coordinates (left) and
+        retarded time coordinates (right).
+        }
+Figure~\ref{fig:rdisper} graphically illustrates that
+retardation can reduce the cost of finite-difference calculations.
+Waves going straight down are near the top of the dispersion curve (circle).
+The effect of retardation is to shift the circle's top down to the origin.
+Discretizing the  $x$-  and  $z$-axes will cause
+spatial frequency aliasing on them.
+The larger the frequency  $\omega$, the larger the circle.
+Clearly the top of the shifted circle is further from folding.
+Alternately,  $\Delta z$  may be increased (for the sake of economy)
+before  $
+{{ k'  }_z }
+$  exceeds the Nyquist frequency  $\pi / \Delta z$.
+
+\subsection{Interpretation of the modulated pressure variable Q}
+\par
+Earlier a variable  $Q$  was defined from the pressure  $P$  by the equation
+\begin{equation}
+P( \omega ) \eq Q( \omega )\ 
+\exp \left[ \  i \omega \int_0^z {dz \over \bar v (z)} \  \right]
+\label{eqn:6p11}
+\end{equation}
+The right side is a product of two functions of  $ \omega $.
+At constant velocity (\ref{eqn:6p11}) is expressed as
+\begin{equation}
+P ( \omega )  \eq Q ( \omega ) \  e^{
+i \omega z / v} \eq 
+Q ( \omega )\   e^{{i} \omega t_0}
+\label{eqn:6p12}
+\end{equation}
+In the time domain  $  e^{{i} \omega t_0}  $
+becomes a delta function  $ \delta ( t \ -\ t_0 )$.
+Equation (\ref{eqn:6p12}) is a product in the frequency domain,
+so in the time domain it is the convolution
+\begin{eqnarray}
+p ( t )   &=&  q ( t ) \ 
+{{\rm *}}\  \delta ( t\ -\ z / v )
+\nonumber
+\\
+& =&  q ( t\ -\ z / v )
+\nonumber
+\\
+& =&  q ( t'   )
+\label{eqn:6p13}
+\end{eqnarray}
+
+This confirms that the definition of a
+dependent variable  $Q$  is equivalent
+to introducing retarded time  $t'  $.
+
+\subsection{Einstein's special relativity theory}
+\par
+There is no known application of Einstein's
+theory of special relativity to seismic imaging.
+But some of the mathematical methods are related,
+and now is the appropriate time to take a peek at this famous theory.
+\par
+In 1887 the Michelson-Morley interferometer experiment established
+with high accuracy that light travels in all directions at
+the same speed, day and night, winter and summer.
+We have seen that the dispersion relation of the scalar wave
+equation is a circle centered at the origin, meaning that
+waves go the same speed in all directions.
+But if the coordinate system is moving with respect to the medium,
+then the dispersion relation loses directional symmetry.
+For light propagating in the vacuum of outer space,
+there seems to be no natural reference coordinate system.
+If the earth is presumed to be at rest in the summer,
+then by winter, the earth is moving around the sun in the opposite direction.
+The summer coordinates relate to the winter coordinates by something
+like  $x'   =  x\, - \,2 \,v_{\rm earth} t $.
+While analysis of the Michelson-Morley experiment shows that such motion
+should have a measurable asymmetry, measurements show
+that the predicted asymmetry is absent.
+Why?
+One theory is the ``ether'' theory.
+Ether is a presumed substance that explains the
+paradox of the Michelson-Morley experiment.
+It is presumed to be of minuscule density and viscosity, 
+allowing us to imagine
+that it is somehow dragged around the earth in such
+a way that earthbound experimenters are always moving at the 
+same speed as it is.
+Other measurements, however, also contradict the presumption of ether.
+Just as wind refracts atmospheric sound waves,
+ether should cause a measurable refraction of starlight,
+but this is not observed.
+\par
+Einstein's explanation of the experiments is based on
+a mathematical fact that you can easily verify.
+Let a coordinate frame be defined by
+\begin{eqnarray}
+z'  \ \ \ &=& \ \ \  z\ -\ {v\,t \over  \sqrt { 1\,-\,v^2 / c^2 } }
+\label{eqn:6p14a}
+\\
+ x'  \ \ \ &=&\ \ \  x
+\label{eqn:6p14b}
+\\
+ t'  \ \ \ &=&\ \ \  { t \ -\  {v \over  c^2 } \   z  \over 
+ \sqrt { 1\,-\,v^2 / c^2 } }
+\label{eqn:6p14c}
+\end{eqnarray}
+The amazing thing about this transformation,
+which you can easily prove, is that it
+converts the equation  $P_{xx} + \, P_{zz}  =  c^{-2} P_{tt}$  to
+the equation  $P_{{x}'   x' } + P_{{z}'   z' }  = 
+c^{-2} P_{{t}'   t' }$.
+The transformed wave equation
+is independent of velocity  $v$  which is
+what led Einstein to his surprising conclusions.
+
+%2p7.textemp
+\def\I{ {\bf I} }
+\def\T{ {\bf T} }
+\def\p{ {\bf p} }
+\def\q{ {\bf q} }
+\def\uu{ {\bf u} }
+\section{FINITE DIFFERENCING IN  (t, x, z)-SPACE}
+
+\par
+Much, if not most, production migration work is done in  $(t,\,x,\,z)$-space.
+To avoid being overwhelmed by the complexity of this three-dimensional space,
+we will first look at migration in $(z,\,t)$-space for fixed  $ k_x $.
+
+\subsection{Migration in  (z, t)-space }
+\par
+Migration and data synthesis may be envisioned
+in $ ( z'   , t'   ) $-space
+on the following table, which contains the upcoming wave  $U$:
+\begin{equation}
+%\begin{center}
+\begin{tabular}{c|c|c|c|c|c|}  \cline{2-6}
+& &\multicolumn{4}{|r}{$z'$} \\
+&\ $c_0$\ &\multicolumn{4}{|r}{}  \\ 
+& &\multicolumn{4}{|r}{} \\ \cline{2-3}
+& & &\multicolumn{3}{|c}{} \\
+& $u_1$ &\ $c_1$\ &\multicolumn{3}{|c}{} \\
+& & &\multicolumn{3}{|c}{} \\   \cline{2-4}
+& & & &\multicolumn{2}{|c}{} \\
+& $u_2$ & &\ $c_2$\ &\multicolumn{2}{|c}{} \\
+& & & &\multicolumn{2}{|c}{} \\   \cline{2-5}
+& & & & &\multicolumn{1}{|c}{} \\
+& $u_3$ & & &\ $c_3$\ &\multicolumn{1}{|c}{} \\
+& & & & &\multicolumn{1}{|c}{} \\   \cline{2-6}
+& & & & &  \\ 
+& $u_4$ & & & &\ $c_4$  \\
+& & & & &  \\        \cline{2-6}
+& & & & &  \\  &  0 & 0 & 0 & 0 & 0   \\
+& & & & &  \\  $t'$ &  & & & &   \\
+\end{tabular}
+%\end{center}
+\label{eqn:7p1}
+\end{equation}
+In this table the observed upcoming wave
+at the earth's surface  $ z'    =  0 $  is denoted by  $ u_t $.
+The migrated section, denoted by  $ c_t $,
+is depicted along the diagonal because the imaging
+condition of exploding reflectors at
+time  $t = 0$  is represented in
+retarded space as
+\begin{eqnarray}
+z'   \ \   \ &=&\  \ \  z
+\label{eqn:7p2a}
+\\
+t'   \ \   \ &=&\  \ \ 
+t \ +\  z/v
+\ \ \ \ \ \ \ (+\ \rm{for\ up} )
+\label{eqn:7p2b}
+\\
+0  \eq  t \ \   \ &=&\ \ \  t'   \ -\  z'   /v
+\label{eqn:7p3}
+\end{eqnarray}
+\par
+The best-focused migration need not
+fall on the 45$^\circ$ line as depicted in (\ref{eqn:7p1});
+it might be on any line or curve as determined by
+the earth velocity.
+This curve forms the basis for velocity determination.
+You couldn't determine velocity this way in the frequency-domain.
+\par
+The equation for upcoming waves  $U$  in
+retarded coordinates  $ (t'   , x'   , z'   ) $  is
+\begin{equation}
+{ \partial^2 U  
+\over  \partial z' \,   \partial t'   }
+ \eq  -\  {v \over 2 }\  { \partial^2 U \  \over \partial { x' } ^2 }
+\label{eqn:7p4}
+\end{equation}
+Next, Fourier transform the $x$-axis.
+This assumes that  $v$  is a constant function of  $x$  and
+that the  $x$-dependence of  $U$  is the
+sinusoidal function  $  \exp ( i k_x x ) $.
+Thus,
+\begin{equation}
+0  \eq  \left(
+{v \over 2 }\ { k_x^2 }  \ -\ 
+{ \partial^2  
+\over  \partial z'  \,  \partial t'   }  \right) \ U
+\label{eqn:7p5}
+\end{equation}
+\par
+Now this partial-differential equation will be discretized
+with respect to  $t' $  and  $z' $.
+Matrix notation will be used, but the notation does not refer to matrix algebra.
+Instead the matrices refer to differencing stars that may be placed
+on the $(t' ,\, z' )$-plane of (\ref{eqn:7p1}).
+Let  ${{\rm *}}$  denote convolution in  $(z,\,t)$-space.
+A succession of derivatives is really a convolution, so
+the concept of $(\partial / \partial z) \,( \partial / \partial t) \ =$
+$\partial^2 / \partial z \partial t$  is expressed by
+\begin{equation}
+[ \ -1 \ \ \  +1 \  ]
+\ \ \  { {\rm *} } \ \ \ 
+\left[
+\matrix {
+\matrix { -1 \cr +1 }
+} \right]
+ \eq 
+\left[
+\begin{array}{rr}
+ 1 & -1 \\
+-1 &  1  \\
+\end{array}
+\right]
+%\matrix {
+%\matrix { 1 \cr -1 }
+%\matrix { -1\  \cr 1\  } 
+\label{eqn:7p6}
+\end{equation}
+Thus, the differenced form of (\ref{eqn:7p5}) is
+\begin{equation}
+0  \eq  \left\{
+{v \over 2 }\  { \Delta z'  \,  \Delta t'     \over 4 }\ \ \  { k_x^2 } \ \ 
+\left[
+\matrix {
+\matrix { \ \ 1 \cr \ \ 1 }
+\matrix { \ \ 1\  \cr \ \ 1\  }
+}  \right]
+ \ \ -\ \  
+\left[
+\begin{array}{rr}
+ 1 & -1 \\
+-1 &  1  \\
+\end{array}
+\right]
+\  \right\}
+\ {{\rm *}}\  U
+\label{eqn:7p7}
+\end{equation}
+The  1/4  enters in because the average of  $U$
+is taken over four places on the mesh.
+\par
+The sum of the two operators always has  $ |b| \ \ge \  |s| $  in the form
+\begin{equation}
+0  \eq  \  \  \left[ \matrix {
+\matrix { \ s \cr \ b }
+\matrix { b\  \cr s\  } 
+} \right] 
+\ \ \ {{\rm *}}\  \  U
+\label{eqn:7p8}
+\end{equation}
+Now the differencing star in (\ref{eqn:7p8}) will be used to fill the
+table (\ref{eqn:7p1}) with values for $U$.
+\par
+Given the three values of  $U$  in the boxes, a missing one,  $M$,  may be
+determined by either of the implied two operations
+\begin{equation}
+%\begin{center}
+\begin{tabular}{ccc}
+   \begin{tabular}{|c|c|}  \cline{1-1}
+   \hspace{.15in} &\multicolumn{1}{|c}{} \\
+    &\multicolumn{1}{|c}{\it M} \\
+    &\multicolumn{1}{|c}{ } \\  \hline
+& \\  &\hspace{.15in}    \\  &  \\  \hline
+   \end{tabular}
+&\hspace{.35in} or\hspace{.35in} &
+   \begin{tabular}{|c|c|}  \hline  &  \\
+   \hspace{.15in} &\hspace{.15in}    \\   &  \\ \hline
+   \multicolumn{1}{c|}{ } & \\
+   \multicolumn{1}{c|}{\it M} & \\
+   \multicolumn{1}{c|}{ } & \\  \cline{2-2}
+   \end{tabular}
+\end{tabular}
+%\end{center}
+\label{eqn:7p9}
+\end{equation}
+It turns out that because  $ |b| \  \ge \  |s| $,  the 
+implied filling operations by
+\begin{equation}
+\begin{tabular}{ccc}
+   \begin{tabular}{|c|c|}  \cline{2-2}
+   \multicolumn{1}{c|}{} &\hspace{.15in}  \\
+   \multicolumn{1}{c|}{\it M} &  \\
+   \multicolumn{1}{c|}{ } &  \\ \hline
+& \\   \hspace{.15in} & \\   & \\   \hline
+   \end{tabular}
+&\hspace{.35in} or\hspace{.35in} &
+   \begin{tabular}{|c|c|}  \hline  & \\
+   \hspace{.15in} &\hspace{.15in}  \\  &  \\ \hline
+    &\multicolumn{1}{|c}{} \\ 
+    &\multicolumn{1}{|c}{\it M} \\
+    &\multicolumn{1}{|c}{ } \\ \cline{1-1}
+   \end{tabular}
+\end{tabular}
+\label{eqn:7p10}
+\end{equation}
+\par\noindent
+are unstable.
+It is obvious that there would be a
+zero-divide problem if  $s$  were equal to 0,
+and it is not difficult to do the stability analysis
+that shows that (\ref{eqn:7p10})
+causes exponential growth of small disturbances.
+\par
+It is a worthwhile 
+exercise to make the zero-dip assumption  $( k_x  =  0 ) $  and use
+the numerical values in the operator of (\ref{eqn:7p8}) to fill in the elements
+of the table (\ref{eqn:7p1}).
+It will be found that the values of  $ u_t $   move
+laterally in  $z$  across the table with no change,
+predicting, as the table should, that  $ c_t  =  u_t $.
+Slow change in  $z$  suggests that we
+have oversampled the $z$-axis.
+In practice, effort is saved by sampling the $z$-axis
+with fewer points than are used to sample the $t$-axis.
+
+\subsection{(t,x,z)-Space, 15 degree Diffraction Program}
+\par
+The easiest way to understand 15$^\circ$ migration in $(t,\,x,\,z)$-space
+is to refer to the  $(z,\,t)$-space migration.
+Instead of a scalar function  $U( k_x )$,  we use  $ \uu $, a vector
+whose components  $u_j$  measure pressure
+at  $x\,=\,j\,\Delta x$.
+Think of  $k_x^2$  as a tridiagonal matrix,
+call it  $\T$, with  $(-1, 2, -1)$  on the main diagonal.
+Note that  $k_x^2$  is positive, and that  $\T$  is
+a positive definite matrix with a positive element on its main diagonal.
+Take equation (\ref{eqn:7p7}) and use $\alpha$ to denote the left constant.
+This gives
+\begin{equation}
+0 \ = \  
+\left\{ 
+ \alpha  \T   
+\left[
+\begin{array}{rr}
+ \I & \I \\
+ \I & \I \\
+\end{array}
+\right] \ -\ 
+\left[
+\begin{array}{rr}
+ \I & -\I \\
+-\I &  \I \\
+\end{array}
+\right] \right\}
+\,{{\rm *}}\, \uu \ =
+\  \left[ 
+\begin{array}{ll}
+\alpha \T - \I \ \ & \alpha \T + \I \\
+\alpha \T + \I & \alpha \T - \I \\ 
+\end{array}
+\right] \, {{\rm *}}\, \uu
+\label{eqn:7p11}
+\end{equation}
+%\begin{table}
+\progblock{time15}{\IEIPROG/\cn/time15/time15.rs}
+%\label{ttime15}
+%\caption{Time-domain diffraction movie
+%program.  (Clayton, Gonzalez, JFC, Hale)}
+%\end{table}
+\par
+Consider a modeling program.
+It begins down inside the earth with the differencing star on the right
+side of~(\ref{eqn:7p9}).
+Solving (\ref{eqn:7p11}) for the unknown $ \uu_{{t}' +1, z' }$ and
+dropping all primes yields
+\begin{equation}
+( \alpha \T + \I ) \, \uu_{{t+1,z}} \ =\ 
+- \, \left[ ( \alpha  \T + \I ) \, \uu_{{t,z+1}} \  + \ 
+( \alpha  \T - \I ) ( \uu_{{t,z}} \,+\, \uu_{{t+1,z+1}} ) \right]
+\label{eqn:7p12}
+\end{equation}
+First, evaluate the expression on the right. 
+The left side is a tridiagonal system to be solved
+for the unknown  $\uu_{ t+1 , z }$.
+Allowable sequences in which (\ref{eqn:7p12}) may be applied are dictated
+by the differencing star on the right side of~(\ref{eqn:7p9}).
+\par
+Heeding the earlier remark that with waves of modest
+dip, the  $z'  $-axis need not be sampled so densely as
+the  $t'  $-axis, we do a computation that skips
+alternate levels of $z'  $.
+The specific order chosen in the computer program {\tt time15}
+is indicated by the numbers in the following table:
+\begin{equation}
+\begin{tabular}{c|c|c|c|c|}  \cline{2-5}
+& & &\multicolumn{2}{|r}{ }  \\ 
+&\ $c_0$\ &\ $c_0$\ &\multicolumn{2}{|r}{$z'$}  \\ 
+& & &\multicolumn{2}{|r}{ }  \\   \cline{2-3}
+& & &\multicolumn{2}{|c}{} \\
+& 5 & $c_1$ &\multicolumn{2}{|c}{} \\
+& & &\multicolumn{2}{|c}{} \\ \cline{2-4}
+& & & &\multicolumn{1}{|c}{} \\
+& 6 & $c_2$ &\ $c_2$\ &\multicolumn{1}{|c}{} \\
+& & & &\multicolumn{1}{|c}{} \\     \cline{2-4}
+& & & &\multicolumn{1}{|c}{} \\
+& 7 & 2 & $c_3$ &\multicolumn{1}{|c}{} \\
+& & &  &\multicolumn{1}{|c}{} \\    \cline{2-5}
+& & & & \\  & 8 & 3 & $c_4$ &\ $c_4$  \\
+& & & &  \\     \cline{2-5}
+& & & &  \\ & 9 & 4 & 1 &\ $c_5$  \\  & & & & \\
+$t'$ & & & &    \\
+\end{tabular}
+\label{eqn:7p13}
+\end{equation}
+\par
+An inescapable practical problem shown in the table when
+the number of points in $t'  $-space is not exactly equal
+that in $z' $-space is that the earth image must be
+{\em  interpolated}
+along a diagonal on the mesh.
+The crude interpolation in (\ref{eqn:7p13}) illustrates the assumption
+that the wave field
+changes rapidly in  $t' $  but slowly in  $z' $,
+i.e. the small-angle assumption.
+\par
+Figure~\ref{fig:diffr} shows the last frame in the movie
+produced by the test program.
+\activesideplot{diffr}{width=3in}{ER}{
+        Diffractions in the last frame of the downward-continuation movie.
+        }
+Exercise 1 suggests minor changes to the program {\tt time15} to convert
+it from diffraction to migration.
+As modified, the program is essentially
+the original wave equation migration program
+introduced by Johnson and Claerbout [1971] and Doherty and Claerbout [1972].
+\activesideplot{gas}{height=7in,width=3.0in}{ER}{
+        The program {\tt time15} was used to create synthetic data
+        from a more complicated model.
+        The three frames depict three depths.
+        The leftmost channel of each frame depicts the depth of the frame.
+        }
+
+\subsection{You Can't Time Shift in the Time Domain.}
+\par
+You might wish to do migration in $(x,\,z,\,t)$-space
+with lateral velocity variation.
+Then the thin-lens stage would be implemented by time
+shifting instead of by multiplying
+by  $\exp \{ i \omega\,[v(x,\,z)^{-1} -  \bar v (z)^{-1} ] \Delta z \} $.
+Time shifting is a delightfully easy operation when
+what is needed is to shift data
+by an integral number of sample units.
+Repetitive time shifting by a fractional number of digital units, however,
+is a nightmare.
+Multipoint interpolation operators are required.
+Even then, pulses tend to disperse.
+So the lens term is probably best left in the frequency domain.
+
+\subsection{(t,x,z)-Space, 45 degree equation}
+\par
+The 45$^\circ$ migration is a little harder than
+the 15$^\circ$ migration because
+the operator in the time domain is higher order,
+but the methods are similar to those of the 15$^\circ$ equation
+and the recursive dip filter.
+The straightforward approach is just to write down the differencing stars.
+When I did this kind of work I found it easiest
+to use the  $Z$-transform approach where  $1 /( -\, i \omega \Delta t)$  is
+represented by the bilinear transform  ${1\over 2} (1+Z)/(1-Z)$.
+There are various ways to keep the algebra bearable.
+One way is to bring all powers of  $Z$  to the
+numerator and then collect powers of  $Z$.
+Another way, called the integrated approach,
+is to keep  $1/(1-Z)$  with some of the terms.
+Terms including  $1/(1-Z)$   are represented in the computer by buffers
+that contain the sum from infinite time to time $t$. 
+The $Z$-transform approach systematizes the stability analysis.
+\par\vspace{2.0\baselineskip}
+\begin{exer}
+
+\item
+Alter the program {\tt time15} so that it does migration.
+The delta-function inputs should turn into approximate semicircles.
+\item
+Perform major surgery on the program {\tt time15} so that it
+becomes a low-pass dip filter.
+\item
+Consider a 45$^\circ$ migration
+program in the space of  $(z,\,t, k_x )$.
+Find the coefficients in a 6-point differencing star, three points in time
+and two points in depth.
+For simplicity, take  $v=1$, $\Delta t=1$,  and  $\Delta z=1$.
+Suppose this analysis were transformed into the $x$-domain
+($\Delta x = 1$)
+by replacing  $k_x^2$  with  ${\bf \T}$.
+What set of tridiagonal equations would have to be solved?
+\def\I{ I }
+\def\T{ T }
+\def\p{ p }
+\def\q{ q }
+\def\uu{ \ \it\hbox{uu} }
+
+\end{exer}
+%2p8.textemp
+\section{INTRODUCTION TO STABILITY}
+\label{'intro_stability'}
+
+\par
+Experience shows that as soon as you undertake an application
+that departs significantly from textbook situations,
+stability becomes a greater concern than accuracy.
+Stability, or its absence, determines whether the goal is
+achievable at all, whereas accuracy merely determines the price
+of achieving it.
+Here we will look at the stability of the heat-flow equation with
+real and with imaginary heat conductivity.
+Since the latter case corresponds to seismic migration, these two
+cases provide a useful background for stability analysis.
+\par
+Most stability analysis is based on Fourier transformation.
+More simply, single sinusoidal or complex exponential
+trial solutions are examined.
+If a method becomes unstable for any frequency,
+then it will be unstable for any realistic case,
+because realistic functions
+are just combinations of all frequencies.
+Begin with the sinusoidal function
+\begin{equation}
+P(x)  \eq  P_0 \  e^{{i\,k\,x}} 
+\label{eqn:8p1}
+\end{equation}
+The second derivative is
+\begin{equation}
+{ \partial^2 P   \over  \partial x^2 } \eq  - \, k^2 \, P
+\label{eqn:8p2}
+\end{equation}
+An expression analogous to the second difference operator defines  $\hat k$:
+\begin{eqnarray}
+{ \delta^2 P   \over  \delta x^2 }\ \  \  & =&\  \ \ { P ( x\ +\  \Delta x )
+\ -\  2 \, P(x)\ +\ P(x\ -\  \Delta  x )   \over   \Delta x^2 }
+\label{eqn:8p3a}
+\\
+\ \  \   &=&\  \ \ - \hat k^2 \, P
+\label{eqn:8p3b}
+\end{eqnarray}
+Ideally  $ \hat k $  should equal  $k$. 
+Inserting the complex exponential (\ref{eqn:8p1}) into (\ref{eqn:8p3a}) gives
+an expression for  $ \hat k $:
+\begin{eqnarray}
+-\ \hat k^2 \,P \ \  \ &=&\  \ \  { P_0   \over  \Delta x^2 } \ 
+\left[ \  
+        e^{ ik ( x + \Delta x ) }\  - \ 2\,
+        e^{{ik \,x} }                       \ +\ 
+        e^{ ik ( x - \Delta x ) }
+\right]
+\label{eqn:8p4a}
+\\
+( \hat k \,\Delta x )^2  \ \  \ &=&\  \ \ 2 \  [ 1\ -\ \cos ( k \Delta x ) ]
+\label{eqn:8p4b}
+\end{eqnarray}
+It is a straightforward matter to make plots of (\ref{eqn:8p4b})
+or its square root.
+The square root of (\ref{eqn:8p4b}),
+through the half-angle trig identity, is
+\begin{equation}
+\hat k \, \Delta x \eq 2 \  \sin  { k \, \Delta x   \over 2 }
+\label{eqn:8p4c}
+\end{equation}
+Series expansion shows
+that  $ \hat k $  matches  $k$  well at low spatial frequencies.
+At the Nyquist frequency, defined by  $ k  \Delta x = \pi $,
+the value of  $\hat k  \Delta x = 2$  is a poor approximation to  $\pi$.
+As with any Fourier transform on the discrete domain, $ \hat k $  is a
+periodic function of  $k$  above the Nyquist frequency.
+Although $k$ ranges from minus infinity
+to plus infinity,  $ \hat k^2 $  is compressed into the range zero to four.
+The limits to the range are important since instability often starts
+at one end of the range.
+
+\subsection{Stability of the explicit heat-flow equation}
+\par
+Begin with the heat-flow equation and Fourier transform over space.
+Thus  $\partial^2 / \partial x^2$  becomes simply  $ - k^2$,
+and
+\begin{equation}
+{\partial q \over  \partial t } \eq - \  { \sigma   \over  c } \  k^2 \   q
+\label{eqn:8p5}
+\end{equation}
+Finite differencing explicitly over time gives an equation
+that is identical in form to the inflation-of-money equation:
+\begin{eqnarray}
+{ q_{t+1} \ -\  q_t   \over  \Delta t } \ \ \ &=&\ \ \ 
+-\ { \sigma   \over  c } \  k^2 \  q_t
+\label{eqn:8p6a}
+\\
+q_{t+1} \ \ \ &=&\ \ \ 
+\left( 1 \  - \  { \sigma \, \Delta t   \over  c } \  k^2 \right) \  q_t
+\label{eqn:8p6b}
+\end{eqnarray}
+For stability, the magnitude of  $ q_{t+1} $  should be less than or equal to 
+the magnitude of  $ q_t$.
+This requires the factor in parentheses to have a magnitude less than
+or equal to unity.
+The dangerous case is when the factor is more negative than  $-1$.
+There is instability when  $k^2 >  2c / ( \sigma \, \Delta t )$.
+This means that the high frequencies are diverging with time.
+The explicit finite differencing on the time axis has caused disaster
+for short wavelengths on the space axis.
+Surprisingly, this disaster can be recouped by differencing
+the space axis coarsely enough!
+The second space derivative in the Fourier transform domain
+is  $ - \, k^2 $.
+When the $x$-axis is discretized it becomes  $ - \hat k^2 $.
+So, to discretize (\ref{eqn:8p5}),
+(\ref{eqn:8p6a}) and (\ref{eqn:8p6b}), just replace $k$
+by  $ \hat k $.
+Equation (\ref{eqn:8p4c}) shows that $ \hat k^2 $ has an upper limit
+of  $ \hat k^2 \ =\ 4 / \Delta x^2 $  at
+the Nyquist frequency  $ k   \Delta x = \pi\ $.
+Finally, the factor in (\ref{eqn:8p6b}) will be
+less than unity and there will be stability if
+\begin{equation}
+\hat k^2  \eq  { 4   \over  \Delta x^2 }\ \ \ \le\ \ \ 
+{ 2 \, c   \over  \sigma \,  \Delta t }
+\label{eqn:8p7}
+\end{equation}
+Evidently instability can be averted by a sufficiently dense sampling
+of time compared to space.
+Such a solution becomes unbearably costly, however, when the heat
+conductivity  $ \sigma ( x ) $  takes on a wide range of values.
+For problems in one space dimension, there is an easy escape
+in implicit methods.
+For problems in higher-dimensional spaces, explicit methods
+must be used.
+
+\subsection{Explicit 15 degree migration equation}
+\par
+We saw
+that the retarded 15$^\circ$ wave-extrapolation equation
+is like the heat-flow equation with the exception that
+the heat conductivity  $\sigma$  must be replaced
+by the purely imaginary number  $i$.
+The amplification factor
+(the magnitude of the factor in parentheses in equation (\ref{eqn:8p6b})) %XXX
+is now the square root of the sum squared of real
+and imaginary parts.
+Since the real part is already one, the amplification factor exceeds unity
+for all nonzero values of  $k^2$.
+The resulting instability is manifested by the growth of dipping plane
+waves.
+The more dip, the faster the growth.
+Furthermore, discretizing the $x$-axis does not solve the problem.
+
+\subsection{Implicit equations}
+\par
+Recall that the inflation-of-money equation
+\begin{equation}
+q_{t+1} \ -\  q_t  \eq r \  q_t
+\label{eqn:8p8}
+\end{equation}
+is a simple explicit finite differencing
+of the differential equation  $ dq / dt \  \approx  \  q $.
+And recall that a better approximation to the differential equation
+is given by the Crank-Nicolson form
+\begin{equation}
+q_{t+1} \ -\  q_t  \eq  r\  { q_{t+1}  \ +\  q_t   \over  2 }
+\label{eqn:8p9a}
+\end{equation}
+that may be rearranged to
+\begin{equation}
+\left( 1 \ - \   {r \over 2 }\  \right)  q_{t+1}  \eq 
+\left( 1 \ + \   {r \over 2 }\  \right)  q_t
+\label{eqn:8p9b}
+\end{equation}
+or
+\begin{equation}
+{ q_{t+1}   \over  q_t }  \eq  { 1\ +\  r / 2   \over  1\ -\ r / 2 }
+\label{eqn:8p9c}
+\end{equation}
+The amplification factor (\ref{eqn:8p9c}) has magnitude less than unity for all
+negative  $r$  values, even  $r$  equal to minus infinity.
+Recall that the heat-flow equation corresponds to
+\begin{equation}
+r \eq - \  { \sigma \,  \Delta t   \over  c }\ k^2
+\label{eqn:8p10}
+\end{equation}
+where  $k$  is the spatial frequency.
+Since (\ref{eqn:8p9c}) is good for all negative $r$, the heat-flow equation,
+implicitly time-differenced, is
+good for all spatial frequencies  $k$.
+The heat-flow equation
+is stable whether or not the space axis
+is discretized (then  $ k \  \rightarrow \   \hat k $) and
+regardless of the sizes of  $ \Delta t$  and  $\Delta x$.
+Furthermore, the 15$^\circ$ wave-extrapolation equation is also 
+unconditionally stable.
+This follows from letting  $r$  in
+(\ref{eqn:8p9c}) be purely imaginary: the
+amplification factor (\ref{eqn:8p9c}) then takes the form of
+some complex number  $1 + r/2$  divided by its complex conjugate.
+Expressing the complex number in polar form, it becomes clear that such
+a number has a magnitude exactly equal to unity.
+Again there is unconditional stability.
+\par
+At this point it seems right to add a historical footnote.
+When finite-difference migration was first introduced many objections
+were raised on the basis that the theoretical assumptions
+were unfamiliar.
+Despite these objections finite-difference
+migration quickly became popular.
+I think the reason for its popularity
+was that, compared to other methods of the time, it was
+a gentle operation on the data.
+More specifically,
+since (\ref{eqn:8p9c}) is of exactly unit magnitude,
+the output has the same  $( \omega ,k)$-spectrum as the input.
+There may be a wider lesson to be learned from this experience:
+any process acting on data should do as little to the data as possible.
+
+\subsection{Leapfrog equations}
+\par
+The leapfrog method of finite differencing, it will be recalled,
+requires expressing the time derivative over two time steps.
+This keeps the centers of the differencing operators in the same place.
+For the heat-flow equation Fourier-transformed over space,
+\begin{equation}
+{ q_{t+1} \ -\  q_{t-1}   \over  2 \, \Delta t }  \eq 
+- \  { \sigma   \over  c }\ k^2 \ q_t
+\label{eqn:8p11}
+\end{equation}
+It is a bit of a nuisance to analyze this equation because
+it covers times  $t-1$,  $t$,  and  $t+1$  and requires
+slightly more difficult analytical techniques.
+Therefore, it seems worthwhile to state the results first.
+The result for the heat-flow equation is that the solution always diverges.
+The result for the wave-extrapolation equation is much more useful:
+there is stability provided certain mesh-size restrictions
+are satisfied, namely,  $ \Delta z $  must be less than some factor
+times  $ \Delta x^2 $.
+This result is not exciting in one space dimension (where
+implicit methods seem ideal),
+but in higher-dimensional space,
+such as in the so-called 3-D prospecting surveys,
+we may be thankful to have the leapfrog method.
+\par
+The best way to analyze equations like (\ref{eqn:8p11})
+which range over three or more time levels 
+is to use $Z$-transform filter analysis.
+Converted to a $Z$-transform filter problem,
+the question posed by (\ref{eqn:8p11})
+becomes whether the filter has zeroes inside (or outside)
+the unit circle.
+$Z$-transform stability analysis is described elswhere
+Such analysis is necessary for all possible numerical
+values of  $ k^2 $.
+Its result is that there is always trouble
+if  $ k^2 $  ranges from zero to infinity.
+But with the wave-extrapolation equation,
+instability can be avoided with certain mesh-size restrictions,
+because  $ ( \hat k \, \Delta x )^2 $  lies between zero and four.
+
+\subsection{Tridiagonal equation solver}
+\par
+The tridiagonal algorithm is stable for all positive definite matrices.
+If you have any problems with the
+tridiagonal solver, you should question the
+validity of your problem formulation.
+What is there about your application that seems to demand
+division by zero?
+
+\newpage
+
+                                                                        

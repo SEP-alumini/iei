@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Why the wave equation is rarely used for migration</TITLE>
+<META NAME="description" CONTENT="Why the wave equation is rarely used for migration">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node19.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node19.html">Fourier derivation of the</A>
+<B> Up:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">THE PARAXIAL WAVE EQUATION</A>
+<B> Previous:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">THE PARAXIAL WAVE EQUATION</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00161000000000000000">
+Why the wave equation is rarely used for migration</A>
+</H2>
+<P><P>
+Life would be simpler if migration could be done with the
+scalar wave equation instead of the paraxial equation.
+Indeed, migration can be done with the scalar wave equation,
+and there are some potential advantages (Hemon [1978],
+Kosloff and Baysal [1983]).
+But more than 99% of current industrial migration is done with
+the paraxial equation.
+<P><P>
+The main problem with the scalar wave equation is that it
+will generate unwanted internal multiple reflections.
+The exploding-reflector concept cannot deal with multiple reflections.
+Primary reflections can be modeled with only upcoming waves,
+but multiple reflections involve both up and downgoing paths.
+The multiple reflections observed in real life are completely different
+from those predicted by the exploding-reflector concept.
+For the sea-floor multiple reflection,
+a sea-floor two-way travel-time depth
+of  <I>t<SUB>0</SUB></I> yields sea-floor multiple reflections
+at times  <IMG WIDTH="105" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img98.gif"
+ ALT="$2t_0 , \ 3t_0 , \ 4t_0 , ...$">.In the exploding-reflector conceptual model,
+a sea-floor one-way travel-time depth
+of  <I>t<SUB>0</SUB></I> yields sea-floor multiple reflections
+at times  <IMG WIDTH="105" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img99.gif"
+ ALT="$3t_0 , \ 5t_0 , \ 7t_0 , ...$">.In building a telescope, microscope, or camera, the designer
+takes care to suppress backward reflected light because
+it creates background noise on the image.
+Likewise, in building a migration program we do not
+want to have energy moving around that does not contribute
+to the focused image.
+The scalar wave equation
+with space-variable coefficients will generate such energy.
+This unwanted energy 
+is especially troublesome if it is coherent and migrates
+to a time when primaries are weak.
+It is annoying, as the reflection of a bright window
+seen on a television screen is annoying.
+So if you were trying to migrate with the scalar wave equation,
+you would make the velocity as smooth as possible.
+<P><P>
+Another difficulty of imaging with the scalar wave equation
+arises with evanescent waves.
+These are the waves that are exponentially growing or decaying with depth.
+Nature extrapolates waves forward in time,
+but we are extrapolating them in depth.
+Growing exponentials can have tiny sources, even numerical round-off, and
+because they grow rapidly, some means must be found to suppress them.
+<P><P>
+A third difficulty of imaging with the scalar wave equation
+derives from initial conditions.
+The scalar wave equation has a second depth <I>z</I>-derivative.
+This means that two boundary
+conditions are required on the <I>z</I>-axis.
+Since data is recorded at  <IMG WIDTH="42" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img100.gif"
+ ALT="$z\,=\,0$">, it seems natural that these 
+boundary conditions should
+be knowledge of  <I>P</I> and  <IMG WIDTH="46" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img101.gif"
+ ALT="${\partial P}/{\partial z}$"> at  <IMG WIDTH="39" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img102.gif"
+ ALT="$\,z=\,0$">.But  <IMG WIDTH="46" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img101.gif"
+ ALT="${\partial P}/{\partial z}$"> isn't recorded.
+<P><P>
+Luckily, in building an imaging device that operates wholly
+within a computer, we have ideal materials to work with,
+i.e., reflectionless lenses.
+Instead of the scalar wave equation of the real world we have the
+paraxial wave equation.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node19.html">Fourier derivation of the</A>
+<B> Up:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">THE PARAXIAL WAVE EQUATION</A>
+<B> Previous:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">THE PARAXIAL WAVE EQUATION</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

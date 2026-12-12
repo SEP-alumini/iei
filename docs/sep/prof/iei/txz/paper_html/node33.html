@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Leapfrog equations</TITLE>
+<META NAME="description" CONTENT="Leapfrog equations">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html407"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html413"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html415"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html416"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html">Tridiagonal equation solver</A>
+<B> Up:</B> <A NAME="tex2html414"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<B> Previous:</B> <A NAME="tex2html408"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html">Implicit equations</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00154000000000000000">
+Leapfrog equations</A>
+</H2>
+<P><P>
+The leapfrog method of finite differencing, it will be recalled,
+requires expressing the time derivative over two time steps.
+This keeps the centers of the differencing operators in the same place.
+For the heat-flow equation Fourier-transformed over space,
+<A NAME="eqn:8p11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p11">&#160;</A><IMG WIDTH="230" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img159.gif"
+ ALT="\begin{displaymath}
+{ q_{t+1} \ -\ q_{t-1} \over 2 \, \Delta t } \eq 
+- \ { \sigma \over c }\ k^2 \ q_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(78)</TD></TR>
+</TABLE>
+It is a bit of a nuisance to analyze this equation because
+it covers times  <I>t</I>-1,  <I>t</I>,  and  <I>t</I>+1 and requires
+slightly more difficult analytical techniques.
+Therefore, it seems worthwhile to state the results first.
+The result for the heat-flow equation is that the solution always diverges.
+The result for the wave-extrapolation equation is much more useful:
+there is stability provided certain mesh-size restrictions
+are satisfied, namely,  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img90.gif"
+ ALT="$\Delta z$"> must be less than some factor
+times  <IMG WIDTH="26" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img160.gif"
+ ALT="$ \Delta x^2 $">.This result is not exciting in one space dimension (where
+implicit methods seem ideal),
+but in higher-dimensional space,
+such as in the so-called 3-D prospecting surveys,
+we may be thankful to have the leapfrog method.
+<P><P>
+The best way to analyze equations like (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html#eqn:8p11">78</A>)
+which range over three or more time levels 
+is to use <I>Z</I>-transform filter analysis.
+Converted to a <I>Z</I>-transform filter problem,
+the question posed by (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html#eqn:8p11">78</A>)
+becomes whether the filter has zeroes inside (or outside)
+the unit circle.
+<I>Z</I>-transform stability analysis is described elswhere
+Such analysis is necessary for all possible numerical
+values of  <I>k<SUP>2</SUP></I>.
+Its result is that there is always trouble
+if  <I>k<SUP>2</SUP></I> ranges from zero to infinity.
+But with the wave-extrapolation equation,
+instability can be avoided with certain mesh-size restrictions,
+because  <IMG WIDTH="51" HEIGHT="21" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img161.gif"
+ ALT="$ ( \hat k \, \Delta x )^2 $"> lies between zero and four.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html407"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html413"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html415"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html416"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html">Tridiagonal equation solver</A>
+<B> Up:</B> <A NAME="tex2html414"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<B> Previous:</B> <A NAME="tex2html408"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html">Implicit equations</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

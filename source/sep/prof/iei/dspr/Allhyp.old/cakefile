@@ -1,0 +1,115 @@
+
+#define FIGDIR IEIFIGS
+#include <SEP.defs>
+#define FIGLIST
+#define ARGS gridsize=6.4,1.8 size=a xcenter=0 ycenter=0
+
+#define THPLOTFIGS FIGDIR/2/0/freqhyp FIGDIR/4/3/fdvrso FIGDIR/1/3/huygens FIGDIR/4/0/hypnoise FIGDIR/4/3/sixth5
+
+#define RASTERFIGS FIGDIR/4/1/hyp15 FIGDIR/4/1/hyp45 FIGDIR/4/2/aniso45 FIGDIR/4/6/cxfreq FIGDIR/4/7/bigdz
+
+$#define FIGLIST THPLOTFIGS RASTERFIGS
+$#define FIGLIST FIGDIR/4/1/hyp15
+$#define FIGLIST FIGDIR/2/0/freqhyp
+$  It seems that I was commenting in an FIGLIST for each chapter
+
+tube&: [[ sub X X.tube FIGLIST]]
+
+figures&: [[ sub X X.v FIGLIST]]
+
+$#define TUBE rpen
+%.tube: %.v
+	TUBE %.v 
+
+FIGDIR/2/0/freqhyp.v : freqhyp.vl
+	cp freqhyp.vl FIGDIR/2/0/freqhyp.v
+
+FIGDIR/4/3/fdvrso.v : fdvrso.vl
+	cp fdvrso.vl FIGDIR/4/3/fdvrso.v
+
+FIGDIR/1/3/huygens.v : huygens.vl
+	cp huygens.vl FIGDIR/1/3/huygens.v
+
+FIGDIR/4/0/hypnoise.v : hypnoise.vl
+	cp hypnoise.vl FIGDIR/4/0/hypnoise.v
+
+FIGDIR/4/3/sixth5.v :sixth5.vl 
+	cp sixth5.vl FIGDIR/4/3/sixth5.v
+
+FIGDIR/4/1/hyp15.v : hyp15.vl
+	cp hyp15.vl FIGDIR/4/1/hyp15.v
+	
+FIGDIR/4/1/hyp45.v : hyp45.vl
+	cp hyp45.vl FIGDIR/4/1/hyp45.v
+
+FIGDIR/4/2/aniso45.v : aniso45.vl
+	cp aniso.vl FIGDIR/4/2/aniso45.v
+
+FIGDIR/4/6/cxfreq.v : cxfreq.vl
+	cp csfreq.vl FIGDIR/4/6/cxfreq.v
+
+FIGDIR/4/7/bigdz.v : bigdz.vl
+	cp bigdz.vl FIGDIR/4/7/bigdz.v
+
+freqhyp.vl : 2010.v2 2011.v2
+	vppen 2010.v2 2011.v2 gridnum=1,2  ARGS > freqhyp.vl
+
+fdvrso.vl: 4342.v2 4343.v2 
+	vppen 4342.v2 4343.v2 gridnum=1,2 ARGS > fdvrso.vl
+
+huygens.vl: 1380.v2 1381.v2
+	vppen 1380.v2 1381.v2 gridnum=1,2 ARGS > huygens.vl
+
+hypnoise.vl: 4010.v2 4011.v2
+	vppen 4010.v2 4011.v2 gridnum=1,2 ARGS >  hypnoise.vl
+
+sixth5.vl: 4360.v2 4361.v2 4362.v2 4363.v2 4364.v2
+	vppen 4360.v2 4361.v2 4362.v2 4363.v2 4364.v2 gridnum=1,5 ARGS> sixth5.vl
+
+%.v2:	%.vr
+	vppen %.vr big=n size=a style=r erase=once > junk.v
+	vppen junk.v align=cc xsize=6 > %.v2
+
+bigdz.vl : 4710.vi 4711.vi
+	vp_SideBySideAniso 4710.vi 4711.vi > bigdz.vl
+
+cxfreq.vl : 4620.vi 4621.vi
+	vp_SideBySideAniso 4620.vi 4621.vi > cxfreq.vl
+
+aniso45.vl : 4240.vi 4241.vi
+	vp_SideBySideAniso 4240.vi 4241.vi > aniso45.vl
+
+hyp45.vl : 4150.vi 4151.vi
+	vp_SideBySideAniso 4150.vi 4151.vi > hyp45.vl
+
+hyp15.vl : 4140.vi 4141.vi
+	vp_SideBySideAniso 4140.vi 4141.vi > hyp15.vl
+
+%.vi : %.A
+	<%.A Ta2vplot > junk.H out=%.vi
+
+%.H: allhyp.x Phype %
+	<% allhyp.x par=Phype > fk.H
+	<fk.H Fft2d ap=no  > %.H
+
+%.A:	%.H
+	<%.H Real > junk.H
+	<junk.H Taplot gpow=.5 qclip=100   > %.A
+
+%.V %.vr:  %.H Pthplot
+	<%.H Real | Reverse which=1 > junk.H
+	< junk.H Thplot par=Pthplot fastplot=20 axis=n > %.V
+	Cp %.V junk out=%.vr
+$was par=Pthplot titlsz=5
+
+
+allhyp.x: allhyp.o
+	FC allhyp.o VPLOTLIB SEPLIB -o allhyp.x
+
+clean&:
+	-/bin/rm *.o *.f *.v2 *.v *.vr *.vl *.V *.A *.H junk* core
+	-/bin/rm -f allhyp
+
+#include <SEP.obj.rules>
+$ do not #include <SEP.idoc.rules>
+

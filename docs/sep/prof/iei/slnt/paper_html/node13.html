@@ -1,0 +1,197 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Interface velocity from head waves</TITLE>
+<META NAME="description" CONTENT="Interface velocity from head waves">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html">Slant stack and Fourier</A>
+<B> Up:</B> <A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">SLANT STACK</A>
+<B> Previous:</B> <A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node12.html">Interval velocities from slant</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00125000000000000000">
+Interface velocity from head waves</A>
+</H2>
+<P><P>
+The determination of earth velocity from head waves
+is an old subject in seismology.
+Velocity measurement from head waves,
+where it is possible,
+refers to a specific depth--the depth of the interface--so
+it has even better depth-resolving power
+than an <EM>interval </EM> velocity
+(the velocity of a depth interval between two reflections).
+<P><P>
+Traditionally, head-wave velocity analysis
+involved identification (picking) of travel times.
+Travel times are hard to pick out on noisy data.
+Clayton and McMechan [1981] introduced a new method
+based on the wavefield itself,
+instead of on picked travel times.
+They did for the velocity analysis of head waves
+what wave-equation migration did for reflections.
+<P><CENTER>
+<A NAME="fig:sshead">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/sshead.gif" width=450 ALT = "sshead"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/sshead.gif">sshead</A>
+<BR>
+Figure 9</STRONG> 
+	The upper figure (a) contains a synthetic head-wave profile
+	(plotted with linear moveout).
+	The data is transformed by slant stack
+	to the lower half of the figure (b).
+	The result of downward continuation of this slant-stacked wavefield (b)
+	is shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html#fig:sshead2">10</A>.
+	(Clayton &amp; McMechan)
+<P>
+<BR>
+ <A HREF="../Gif/sshead_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+The same idea for getting velocity from
+back-scattered head waves on sections
+can be used on ordinary head waves on common-midpoint gathers.
+On gathers you have the extra information not on a section that
+downward continuation focuses energy on zero offset.
+The focus is not a featureless point.
+Take original data to consist of a head wave only, with no reflection.
+Downward continuation yields a focus at zero offset.
+The focus is a concentrated patch of energy
+oriented with the same stepout  <I>dt</I>/<I>dh</I> as the original unfocused head wave.
+Summing through the focus at all possible orientations (slant stack)
+transforms the data   <IMG WIDTH="45" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img32.gif"
+ ALT="$u(h, \tau )$"> to dip space, say  <IMG WIDTH="44" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img33.gif"
+ ALT="$\bar u (p, \tau )$">.The velocity of the earth at travel-time depth  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img15.gif"
+ ALT="$\tau$"> is found
+where the seismic energy has concentrated on the  <IMG WIDTH="36" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img30.gif"
+ ALT="$(p, \tau )$">-plane.
+The velocity is given directly by  <IMG WIDTH="95" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img34.gif"
+ ALT="$v( \tau ) = 1/p( \tau )$">.Given  <IMG WIDTH="29" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img35.gif"
+ ALT="$v( \tau )$">,  <I>v</I>(<I>z</I>) is readily found.
+Or the entire calculation could 
+be done in depth  <I>z</I> directly instead of in travel-time depth  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img15.gif"
+ ALT="$\tau$">.<P><P>
+Clayton and McMechan actually do the downward continuation
+and the slant stack in the opposite order.
+They slant stack first and then downward continue.
+In principle these processes
+can be done in either order.
+Remember that we are bootstrapping to the correct earth velocity.
+Slant stacking does not depend on the earth's velocity,
+but downward continuation does.
+Slant stacking need be done only once if it is done first,
+which is why Clayton and McMechan do it that way.
+Figures <A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html#fig:sshead">9</A> and <A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html#fig:sshead2">10</A> show
+one of their examples.
+<P><P>
+<P><CENTER>
+<A NAME="fig:sshead2">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/sshead2.gif">sshead2</A>
+<BR>
+Figure 10</STRONG> 
+	The result of downward continuation of the slant-stacked wavefield
+	at the top of Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html#fig:sshead">9</A> 
+	with the correct velocity-depth function (the solid line).  
+	(Clayton &amp; McMechan)
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/sshead2.gif" width=262 ALT = "sshead2"></TD>
+</TABLE>
+ <A HREF="../Gif/sshead2_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Compare the method of Clayton and McMechan to that of Schultz.
+Schultz flattens the reflections by a method
+that is sensitive to the large <I>p</I> parts of the ellipse.
+Clayton and McMechan look only at the largest <I>p</I> part of the ellipse.
+Schultz has the advantage that a method based on reflection
+is not troubled by high-velocity layers,
+but the disadvantage that decision making is required during the descent.
+Clayton and McMechan present the interpreter with a plane of information
+from which the interpreter selects the velocity.
+Clayton and McMechan's velocity space is a linear, invertible function
+of the data.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html">Slant stack and Fourier</A>
+<B> Up:</B> <A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">SLANT STACK</A>
+<B> Previous:</B> <A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node12.html">Interval velocities from slant</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,159 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Fourier decomposition</TITLE>
+<META NAME="description" CONTENT="Fourier decomposition">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node23.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node23.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html266"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node23.html">Velocity gradients</A>
+<B> Up:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">THE PARAXIAL WAVE EQUATION</A>
+<B> Previous:</B> <A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html">Time-shifting equations</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00165000000000000000">
+Fourier decomposition</A>
+</H2>
+<P><P>
+Fourier analyzing the function  <I>f</I>(<I>x</I>,<I>t</I>,<I>z</I>=0),  seen on the earth's surface,
+requires the Fourier kernel  <IMG WIDTH="130" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img120.gif"
+ ALT="$\exp ( -\, i \omega t\,+\,i\,k_x x )$">.Moving on the earth's surface at an inverse speed
+of  <IMG WIDTH="108" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img121.gif"
+ ALT="$ {\partial t_0}/{\partial x} \,=\, k_x / \omega $">,the phase of the Fourier kernel, hence the kernel itself, remains constant.
+Only those sinusoidal components that move at the same speed
+as the Snell wave can have a nonzero correlation with it.
+So if the disturbance is a single Snell wave,
+then all Fourier components vanish
+except for those that satisfy  <IMG WIDTH="68" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img122.gif"
+ ALT="$p\,=\,k_x / \omega$">.You should memorize these basic relations:
+<P><A NAME="eqn:5p14">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p14">&#160;</A><IMG WIDTH="337" HEIGHT="79"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img123.gif"
+ ALT="\begin{displaymath}
+
+\fbox {\rule[-.4cm]{0cm}{1cm}$\displaystyle
+{\strut \partia...
+ ...{.2in}=\hspace{.2in}
+\displaystyle {\strut k_x \over \omega}$}
+\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(51)</TD></TR>
+</TABLE>
+<P>
+In theoretical seismology a square-root function
+often appears as a result of using
+(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node22.html#eqn:5p14">51</A>) to make a cosine.
+<P><P>
+Utilization of this Fourier domain interpretation
+of Snell's parameter  <I>p</I> enables us to write
+the square-root equations (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p13a">48</A>), 
+(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p13b">49</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p13c">50</A>) in an even more useful form.
+But first the square-root equation must be reexpressed in the Fourier domain.
+This is done by replacing the  <IMG WIDTH="30" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img124.gif"
+ ALT="$\partial / \partial t$"> operator
+in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p13a">48</A>), (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p13b">49</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p13c">50</A>)
+by <IMG WIDTH="26" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img125.gif"
+ ALT="$- i \omega$">.The result is
+<A NAME="eqn:5p15">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p15">&#160;</A><IMG WIDTH="406" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img126.gif"
+ ALT="\begin{displaymath}
+{\partial P( \omega , k_x ,z) \over \partial z} \quad =\quad...
+ ...z)^2} \ \ -\ { k_x^2 \over \omega^2}
+ } \ \ P( \omega , k_x ,z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(52)</TD></TR>
+</TABLE>
+At present it is equivalent to specify either the
+differential equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node22.html#eqn:5p15">52</A>) or its solution (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p12">47</A>)
+with  <I>f</I> as the complex exponential: 
+<A NAME="eqn:5p16">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p16">&#160;</A><IMG WIDTH="399" HEIGHT="50"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img127.gif"
+ ALT="\begin{displaymath}
+P( \omega , k_x ,z)
+ \quad =\quad\exp \left( \, i \omega
+ \i...
+ ...1 \over v(z)^2}\ -\ {k_x^2 \over \omega^2 }\ } \ \ dz \ \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(53)</TD></TR>
+</TABLE>
+Later, when we consider lateral velocity variation  <I>v</I>(<I>x</I>),
+the solution (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node22.html#eqn:5p16">53</A>) becomes wrong, whereas
+the differential equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html#eqn:5p13c">50</A>) is a valid description of any
+<EM>local</EM>
+plane-wave behavior.
+But before going to lateral velocity gradients
+we should look more carefully at vertical velocity gradients.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html266"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node23.html">Velocity gradients</A>
+<B> Up:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node17.html">THE PARAXIAL WAVE EQUATION</A>
+<B> Previous:</B> <A NAME="tex2html267"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node21.html">Time-shifting equations</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

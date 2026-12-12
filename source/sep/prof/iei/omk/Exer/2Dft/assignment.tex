@@ -1,0 +1,129 @@
+\righthead{Computer Assignment 5}
+\lefthead{GP284} 
+
+\title{Computer Assignment 5}
+{\bf Your Name:}
+\ABS{
+This assignment
+is about two dimensional FFT. You can do it either on workstations or 
+on terminals at the SEP terminal room.
+You are looking at a Ratfor (rational Fortran) program which calls
+FFT subroutines.  For some information about Ratfor see section 1.7 p 67 
+of the text, or type {\tt man ratfor} on the computer.
+For more information about SEPLIB input and output of data,
+see your readme file.
+}
+
+In this exercise you will familiarize yourself with two FFT subroutines.
+You need to edit a RatFor program, and compile and run it within the SEPLIB 
+environment.
+	
+\mhead{FFT SUBROUTINES}
+Two FFT subroutines are available: 
+\begin{itemize}
+\item {\tt ft1axis(conj,sig,n1,n2,cp)}
+\item {\tt ft2axis(conj,sig,n1,n2,cp)}
+\end{itemize}
+{\tt cp} is a complex array with dimensions {\tt n1}$\times${\tt n2}. 
+{\tt ft1axis} does Fourier transform (FT) of this array along its first index.
+direction. {\tt ft2axis} transform the array along its second index.
+{\tt sig} depends on the sign convention of FT. For geophysical
+application, we set {\tt sig}$=+1$ for FT along the time axis and 
+{\tt sig}$=-1$ for FT
+along the spatial axis. The reasons for doing this are explained in the text.
+Parameter {\tt conj} is equal to 0 for forward transform and 1 for inverse transform.
+The samples in Fourier domain are arranged in the following way:
+suppose the given input sequence is stored in the array {\tt cp} 
+in the following order: $(s_0,s_1,s_2,s_3)$, 
+then after FFT, the samples of the Fourier spectrum
+is stored in the same array in the order as follow: $(S_N,S_{-1},S_0,S_1)$, 
+where $S_0$ is the sample of zero frequency and $S_N$ is the sample of 
+Nyquist frequency.
+
+
+\mhead{MAIN PROGRAM}
+This exercise is in the subdirectory {\tt Comp5} 
+of your home directory. The main
+program used in this exercise is {\tt ft.r}. The subroutines have already 
+been
+compiled into the library. The initial program computes
+2-D amplitude spectrum of input data.
+\shead{Testing the initial program}
+\begin{itemize}
+
+\item 	After you login, change to subdirectory {\tt Comp5}.
+
+\item	Prepare the input data with the command:
+
+		{\tt cake data.h}
+
+\item	Compile the program with the command:
+
+		{\tt cake ft.x}
+
+\item	Next run it with the commands:
+
+		{\tt ft.x < data.h > ft.h}
+
+\item 	You can plot the input or output on your terminal with the command:
+
+		{\tt Taplot < data.h | Ta2vplot | Tube}
+
+or
+
+		{\tt Taplot < ft.h   | Ta2vplot | Tube}
+
+\item	You can also see the amplitudes in the input or output with
+	the command:
+
+		{\tt Graph < data.h | Tube}
+
+\item	To make a hardcopy plot of the output on the laser writer
+	use the command:
+
+		{\tt Taplot < ft.h | Ta2vplot | Pspen printer=sparc}
+
+\item   You can make a hardcopy of this text with the command:
+	
+		{\t texpr -s printer=sparc assignment.tex}
+		
+	The laserwriter is in the terminal room
+		
+\item	After you finish everything do {\tt cake clean}.
+\end{itemize}
+	
+\mhead{YOUR TASK}
+\begin{enumerate}
+\item   Change the program below to generate four panels in Figure 4.1 
+of the extra handout on Fourier Transform (page 54).
+Plot the results and label them (notice that you can let the computer
+plot the labels).
+\item	Change the program to test the 2-D Fourier transform pair, that is, 
+do 2-D forward FT and then 2-D inverse FT. The real part of the result 
+should be the same as the input data and the imaginary part should be 
+close to zero. Plot the real and imaginary parts with the programs
+{\tt Graph} and {\tt Ta2vplot}, as explained before.
+\end{enumerate}
+
+\boxit{Hand in the plots of your results and a copy of 
+this document that includes program modified in $2$.}
+
+Some programming hints:
+\begin{itemize}
+\item	[-] Make a copy of ft.r in some other file, like
+			{\tt cp  ft.r  ft.r.old}
+	  so that if you really mess up, you can start over with the original.
+\item	[-] Get a printout of ft.r and work out your changes on
+	it instead of just staring at the terminal.  When you think
+	that you are ready, make the changes on the terminal.
+	This will reduce the time that you are on the terminal
+	and reduce the amount of computing time that you need.
+\end{itemize}
+
+\newpage
+%\def\figdir{.}
+%\activeplot{plot}{width=6.in}{.}{My result}
+\newpage
+\mhead{Listing}
+\listing{ft.r}
+

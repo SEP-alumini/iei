@@ -1,0 +1,35 @@
+#define USRLIBS -liei -lpvi
+#include <SEP.defs>
+#define RASTER Byte tpow=1 | Ta2vplot xll=4. yll=1 xur=9 yur=9 title=" " label1=" " label2=" "
+
+default& : tube
+
+fiedata.h: Phasedown /q2/cos/fowler.h
+	Window n1=512 f2=128 n2=256 < /q2/cos/fowler.h > junk1.h
+	Pad n2=512 < junk1.h > junk2.h
+	Phasedown vel=1.2 depth=0.5 < junk2.h > junk3.h
+	Window n1=256 n2=128 j2=2 < junk3.h > fiedata.h
+	Rm junk1.h junk2.h junk3.h
+
+#define STOLT Stoltscan.o stoltmig.o
+
+Stoltscan: STOLT
+	FLINK (STOLT,Stoltscan)
+
+Phasedown: Phasedown.o 
+	FLINK (Phasedown.o,Phasedown)
+
+%.view&: %.h
+	< %.h RASTER | Tube 
+
+%.print&: %.h
+	< %.h RASTER | Pspen rotate=-90 xshift=9.5 yshift=-1 printer=lw
+
+clean&: jclean
+	@-/bin/rm *.o *.f *.x junk* *.H *.v *.V *.ps *.v 
+	@-/bin/rm -f Phasedown Stoltscan
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>
+

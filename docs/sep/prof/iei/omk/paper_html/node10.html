@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE PHASE-SHIFT METHOD</TITLE>
+<META NAME="description" CONTENT="THE PHASE-SHIFT METHOD">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node11.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node11.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node11.html">THE STOLT METHOD</A>
+<B> Up:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node1.html">Wide-angle migration methods</A>
+<B> Previous:</B> <A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node9.html">Hyperbola summation refined into</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+THE PHASE-SHIFT METHOD</A>
+</H1>
+<P><P>
+The phase-shift method proceeds straightforwardly by extrapolating
+downward with  <IMG WIDTH="64" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img33.gif"
+ ALT="$\exp ( i k_z z )$"> and subsequently evaluating the
+wavefield at  <I>t</I> = 0 (the reflectors explode at <I>t</I>=0).
+Of all the wide-angle methods it most easily incorporates depth variation in
+velocity.
+Even the phase angle and obliquity function are correctly included,
+automatically.
+Unlike Kirchhoff methods, with this method
+there is no danger of aliasing the operator.
+<P><P>
+The phase-shift method begins with a two-dimensional Fourier transform (2D-FT)
+of the dataset.
+Then the transformed data values, all in the  <IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img32.gif"
+ ALT="$( \omega , k_x )$">-plane,
+are downward continued to
+a depth  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img54.gif"
+ ALT="$ \Delta z $"> by multiplying by
+<A NAME="eqn:3p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p4">&#160;</A><IMG WIDTH="366" HEIGHT="56"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img55.gif"
+ ALT="\begin{displaymath}
+e^{ i\,k_z \Delta z }
+\quad =\quad
+\exp \left\{ \ - \ i \, {...
+ ... \left( { v\,k_x \over \omega } \right)^2 }
+\ \Delta z \right\}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Ordinarily the time-sample interval  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img56.gif"
+ ALT="$ \Delta \tau $"> for the output-migrated
+section is chosen equal to the time-sample rate
+of the input data (often 4 milliseconds).
+Thus, choosing the depth  <IMG WIDTH="72" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img57.gif"
+ ALT="$ \Delta z = v \Delta \tau $">,the downward-extrapolation operator for a single time unit is
+<A NAME="eqn:3p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:3p5">&#160;</A><IMG WIDTH="334" HEIGHT="56"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img58.gif"
+ ALT="\begin{displaymath}
+C\quad =\quad
+\exp \left\{ \ - \,i \, \omega \ \Delta \tau\,...
+ ...
+1 \ -\ \left( { v\,k_x \over \omega } \right)^2 }
+\ \ \right\}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+Data will be multiplied many times by  <I>C</I>,  thereby downward
+continuing it by many steps of  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img56.gif"
+ ALT="$ \Delta \tau $">.<P><P>
+Next is the task of imaging.
+At each depth an inverse Fourier transform is followed
+by selection of its value at  <I>t</I> = 0.
+(Reflectors explode at  <I>t</I>=0).
+Luckily, only the Fourier transform at one point,  <I>t</I> = 0, is needed, so
+that is all that need be computed.
+The computation is especially easy since the value at  <I>t</I> = 0 is merely a
+summation of each  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$"> frequency component.  (This may be seen
+by substituting  <I>t</I>=0 into the inverse Fourier integral).  Finally,
+inverse Fourier transform  <I>k</I><SUB><I>x</I></SUB> to  <I>x</I>.
+The migration process,
+computing the image from the upcoming wave  <I>u</I>,
+may be summarized in the following pseudo code:
+<P>
+<P ALIGN="CENTER"><IMG WIDTH="453" HEIGHT="236"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img59.gif"
+ ALT="\begin{displaymath}
+\vbox{
+\begin{tabbing}
+ $U(\omega, k_x, \tau = 0) = FT[u(t, ...
+ ... gt image$(x, \tau) = FT[$Image$(k_x, \tau)]$ \\ \end{tabbing}}\end{displaymath}"></P>
+<P>
+This pseudo code Fourier transforms a wavefield
+observed at the earth's surface <IMG WIDTH="37" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img60.gif"
+ ALT="$\tau =0$">,and then it marches that wavefield down into the earth (<IMG WIDTH="37" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img61.gif"
+ ALT="$\tau\gt$">)filling up a three-dimensional function, <IMG WIDTH="73" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img62.gif"
+ ALT="$U(\omega, k_x, \tau)$">.Then it selects <I>t</I>=0, the time of the exploding reflectors
+by summing over all frequencies <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$">.(Mathematically,
+this resembles finding the signal at <IMG WIDTH="39" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img63.gif"
+ ALT="$\omega =0$"> by summing over all <I>t</I>).
+<P><P>
+Turning from pseudocode to real code,
+an important practical reality
+is that computer memories are not big enough
+for the three-dimensional function <IMG WIDTH="73" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img62.gif"
+ ALT="$U(\omega, k_x, \tau)$">.But it is easy to intertwine the downward continuation
+with the summation over <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$">so a three-dimensional function need not be kept in memory.
+This is done in the real code in subroutine <TT>phasemig()</TT>.
+<A NAME="_prog:phasemig">&#160;</A> <PRE>
+subroutine phasemig( u, nt, nx, dt, dx, image, ntau, dtau, v)
+integer nt,nw,nx,ntau, iw,ikx,itau
+real    dt,dx, w,w0,dw, kx,kx0,dkx,dtau, kzkz, v, sig1,sig2,pi, signum
+complex u(nt,nx), image(ntau,nx), c
+                        pi = 3.14159265;        sig1 =+1.;  sig2 =-1.
+call ft1axis( 0, sig1, nt, nx, u)   
+call ft2axis( 0, sig2, nt, nx, u)
+<P>
+w0  = -pi/dt;   dw = 2.*pi/(nt*dt);     nw = nt
+kx0 = -pi/dx;   dkx= 2.*pi/(nx*dx)
+<P>
+call zero( ntau*nx, image)
+do itau = 1, ntau {
+do ikx  = 2, nx   {        kx = kx0 + (ikx-1) * dkx
+do iw = 2, nw     {        w  = w0  + (iw-1)  * dw
+            kzkz = w*w - v*v * kx*kx
+            if (kzkz &gt;0) { c = cexp(cmplx(0., -signum(w)*dtau*sqrt(kzkz))) }
+            else         { c = 0.                                          }
+            u(iw,ikx) = u(iw,ikx) * c
+            image(itau,ikx) = image(itau,ikx) + u(iw,ikx)
+            }}}
+call ft2axis( 1, sig2, ntau, nx, image)
+return; end
+</PRE>
+<P>
+An aspect of the computation that was hidden in the pseudo code
+that you can see in the real code
+is that we must also handle negative frequencies.
+When doing so, we use the signum function
+<IMG WIDTH="103" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img64.gif"
+ ALT="$\sgn(\omega ) =\omega /\vert\omega \vert$"> to choose the sign of <I>k</I><SUB><I>z</I></SUB>
+so that the sign of <I>k</I><SUB><I>z</I></SUB> is always opposite that of <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$">.<P><P>
+Inverse migration (modeling) proceeds in much the same way.
+Beginning from an upcoming wave that is zero at great depth,
+the wave is marched upward in steps
+by multiplication with  <IMG WIDTH="85" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img65.gif"
+ ALT="$\exp ( i \, k_z \, \Delta \, z )$">.As each level in the earth is passed,
+exploding reflectors from that level are added into the upcoming wave.
+Pseudo code for modeling the upcoming wave  <I>u</I> is
+<P>
+<P ALIGN="CENTER"><IMG WIDTH="349" HEIGHT="244"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img66.gif"
+ ALT="\begin{displaymath}
+\vbox{
+\begin{tabbing}
+Image$(k_x, z) = FT[$image$(x, z)]$ \...
+ ...gt \} \} \} \\ $u(t, x) = FT[U(\omega, k_x)]$ \\ \end{tabbing}}\end{displaymath}"></P>
+<P>
+Some real code for this job is in subroutine <TT>phasemod()</TT>.
+<A NAME="_prog:phasemod">&#160;</A> <PRE>
+subroutine phasemod( image, nz, nx, dz, dx, u, nt, dt, v)
+integer nt,nw,nx,nz, iw,ikx,iz
+real    dt,dx,dz, w,w0,dw, kx,kx0,dkx, kzkz, v, sig1,sig2,pi, signum
+complex u(nt,nx), image(nz,nx), c
+                pi = 3.14159265;        sig1=+1.;       sig2=-1.
+call ft2axis( 0, sig2, nz, nx, image)
+<P>
+w0  = -pi/dt;   dw = 2.*pi/(nt*dt);     nw = nt
+kx0 = -pi/dx;   dkx= 2.*pi/(nx*dx)
+call zero( nw*nx, u)
+do iw  = 2, nw     {  w  = w0  + (iw-1)  * dw     
+do ikx = 2, nx     {  kx = kx0 + (ikx-1) * dkx
+do iz  = nz, 1, -1 {
+            kzkz = w*w - (v*v) * kx*kx
+            if (kzkz &gt;0) { c = cexp(cmplx(0., signum(w)*dz*sqrt(kzkz))) }
+            else         { c = 0.                                       }
+            u(iw,ikx) = u(iw,ikx) * c
+            u(iw,ikx) = u(iw,ikx)   +  image(iz,ikx)
+            }}}
+call ft1axis( 1, sig1, nt, nx, u)
+call ft2axis( 1, sig2, nt, nx, u)
+return; end
+<P></PRE>
+<P><P>
+The positive sign in the complex exponential is a combination of two negatives,
+the <EM>up</EM>
+coming wave and the <EM>up</EM>ward extrapolation.
+The three loops on  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>, and  <I>z</I> are interchangeable.
+When the velocity  <I>v</I> is a constant function of depth the program
+can be speeded by moving the computation
+of the complex exponential  <I>C</I> out of the inner loop on  <I>z</I>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html149"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node11.html">THE STOLT METHOD</A>
+<B> Up:</B> <A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node1.html">Wide-angle migration methods</A>
+<B> Previous:</B> <A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node9.html">Hyperbola summation refined into</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

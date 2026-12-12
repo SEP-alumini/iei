@@ -1,0 +1,67 @@
+/*#define DEBUG*/
+#define USRLIBS IEILIB PVILIB
+#define BINDIR .
+#include <SEP.defs>
+
+default&: view
+
+getprogs&:
+	cp ../../progs/Phase.rs Phase.rs
+        cp ../../../Lib/phasemig.rt phasemig.rt
+
+view&:
+	texpr -s -2 -v assignment.tex
+
+print&:
+	texpr -s -2 printer=lw assignment.tex
+
+Hmod&: 
+	phase.x vel=3. conj=1 <Hspikes >Hmod
+
+Hmig&: 
+	phase.x vel=3. conj=0 <Hmod >Hmig
+
+H1mig1.5:
+	phase.x vel=1.5 conj=0 <Hfowler >H1mig1.5
+
+H1mig2:
+	phase.x vel=2. conj=0 <Hfowler >H1mig2
+
+H1mig3:
+	phase.x vel=3. conj=0 <Hfowler >H1mig3
+
+
+#define PHASE Phase.o phasemig.o
+
+phase.x: PHASE 
+        FLINK (PHASE,phase.x)
+
+
+Hspikes:
+       Spike n1=64 n2=64 nsp=4 k1=15,30,45 k2=16,32,48 d1=.010 d2=.025 >Hspikes
+
+
+Hfowler:
+        Window n1=512 n2=256 </q2/cos/fowler.h >junk
+        Triconv rect1=4 rect2=2 <junk >junk2
+	Window j1=4 j2=2 <junk2 >Hfowler
+	echo "title='Original Data' " >>Hfowler
+
+unmig.v: Hfowler
+	Taplot <Hfowler pclip=95. |Ta2vplot out=unmig.v >/dev/null
+
+%.ps: %.v
+	pstexpen %.v %.ps
+
+
+clean&:
+	-RM_CMD *trace *.x *.o  a.out core j* H* *.f *.T *.h  *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+
+
+
+
+
+

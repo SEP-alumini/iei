@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>RECURSIVE DIP FILTERS</TITLE>
+<META NAME="description" CONTENT="RECURSIVE DIP FILTERS">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">Definition of a recursive</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">Splitting and working in</A>
+<B> Previous:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node10.html">Validity of the splitting</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00120000000000000000">
+RECURSIVE DIP FILTERS</A>
+</H1>
+<P><P>
+Recursive filtering is a form of filtering where the output
+of the filter is fed back as an input.
+This can achieve a long impulse response for a tiny computational effort.
+It is particularly useful in computing a running mean.
+A running mean could be implemented as a low-pass filter in the
+frequency domain, but it is generally much better to avoid
+transform space. Physical space is cheaper, it allows for variable coefficients,
+and it permits a more flexible treatment of boundaries.
+Geophysical datasets are rarely stationary over long distances
+in either time or space, so recursive filtering is particularly
+helpful in statistical estimation.
+<P><P>
+The purpose of most filters is to make possible the observation
+of important weak events that are obscured by strong events.
+<EM>One</EM> -dimensional filters can do this only by the selection or rejection of
+<EM>frequency</EM>
+components.  In
+<EM>two</EM>
+dimensions, a different criterion is possible,
+namely, selection by
+<EM>dip.</EM>
+<P><P>
+Dip filtering is a process of long-standing interest in geophysics
+(Embree, Burg, and Backus [1963]).
+Steep dips are often ground-roll noise.
+Horizontal dips can also be noise.
+For example, weak fault diffractions carry valuable information,
+but they may often be invisible
+because of the dominating presence of flat layers.
+<P><P>
+To do an ordinary dip-filtering operation (``pie slice''),
+you simply transform data into <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img46.gif"
+ ALT="$( \omega , k)$">-space,
+multiply by any desired function of  <IMG WIDTH="26" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img47.gif"
+ ALT="$k / \omega$">,  and transform back.
+Pie-slice filters thus offer complete control
+over the filter response in  <IMG WIDTH="26" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img47.gif"
+ ALT="$k / \omega$"> dip space.
+While the recursive dip filters are not controlled so easily,
+they do meet the same general needs as pie-slice filters
+and offer the additional advantages of
+<UL>
+<LI>
+time- and space-variability
+<LI>
+causality
+<LI>
+ease of implementation
+<LI>
+orders of magnitude more economic than  <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img46.gif"
+ ALT="$( \omega , k)$">-implementation
+</UL>
+<P>
+The causality property offers an interesting opportunity during data recording.
+Water-velocity rejection filters could be built into the recording apparatus
+of a modern high-density marine cable.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html185"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html#SECTION00121000000000000000">
+Definition of a recursive dip filter </A>
+<LI><A NAME="tex2html186"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html#SECTION00122000000000000000">
+Recursive-dip-filter implementation</A>
+<LI><A NAME="tex2html187"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html#SECTION00123000000000000000">
+Side boundaries</A>
+<LI><A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node15.html#SECTION00124000000000000000">
+Slicing pies</A>
+<LI><A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node16.html#SECTION00125000000000000000">
+Higher dimensionality</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">Definition of a recursive</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">Splitting and working in</A>
+<B> Previous:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node10.html">Validity of the splitting</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

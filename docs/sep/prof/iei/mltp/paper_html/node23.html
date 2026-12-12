@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Moveout/radial coordinates in geophone space</TITLE>
+<META NAME="description" CONTENT="Moveout/radial coordinates in geophone space">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node24.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node24.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html299"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node24.html">Historical notes on a</A>
+<B> Up:</B> <A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">PROFILE IMAGING</A>
+<B> Previous:</B> <A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node22.html">Migration with moveout correction</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+Moveout/radial coordinates in geophone space</A>
+</H2>
+<P><P>
+Our theoretical analysis will abandon the geophone axis  <I>g</I> in favor of a
+radial-like axis characterized by a Snell parameter  <I>p</I>.
+(This really says nothing about the implied data processing itself,
+since it would be simple enough to transform final equations back to offset).
+The coordinate system being defined will be called
+a retarded, moveout-corrected, Snell trace, coordinate system.
+Ideal data in this coordinate system in a zero-dip earth
+is unchanged as it is downward continued.
+Hence the amount of work the differential equations have to do
+is proportional to the departure of the data from the ideal.
+Likewise the necessity for spatial sampling of the data
+increases in proportion to the departure of data from the ideal.
+Define
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>p</I></TD>
+<TD ALIGN="LEFT">(<IMG WIDTH="50" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img48.gif"
+ ALT="$\sin \theta)/v$">, the Snell ray parameter</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>t</I><SUB><I>p</I></SUB></TD>
+<TD ALIGN="LEFT">any one-way time from the surface along a ray with
+parameter <I>p</I></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>g</I></TD>
+<TD ALIGN="LEFT">the surface separation of the shot from the geophone</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>t</I>'</TD>
+<TD ALIGN="LEFT">one-way time, surface to reflector, along a ray</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img49.gif"
+ ALT="$\tau$"></TD>
+<TD ALIGN="LEFT">travel-time depth of buried geophones, one-way 
+time along a ray</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>t</I></TD>
+<TD ALIGN="LEFT">travel time seen by buried geophones</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="LEFT" NOWRAP><I>v</I>(<I>p</I>, <I>t</I><SUB><I>p</I></SUB>)&nbsp;&nbsp;</TD>
+<TD ALIGN="LEFT">a stratified velocity function <I>v</I>'(<I>z</I>),
+in the new coordinates</TD>
+</TR>
+</TABLE></DIV>
+<P><P>
+The coordinate system is based on the following simple statements:
+(1) travel time from shot to geophone is twice the travel time
+from shot to reflector,
+less the time-depth of the geophone; and
+(2) the horizontal distance traveled by a ray
+is the time integral of  <IMG WIDTH="44" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img50.gif"
+ ALT="$v\,\sin\,\theta$"> = <I>pv<SUP>2</SUP></I>;
+(3) the vertical distance traveled by a ray is computed the
+same way as the horizontal distance, but with a cosine instead of a sine.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:7p1">&#160;</A><A NAME="eqn:7p2">&#160;</A><A NAME="eqn:7p3">&#160;</A><A NAME="eqn:7p1">&#160;</A><A NAME="eqn:7p2">&#160;</A><A NAME="eqn:7p3">&#160;</A><A NAME="eqn:7p3">&#160;</A><A NAME="eqn:7p2">&#160;</A><A NAME="eqn:7p1">&#160;</A><IMG WIDTH="488" HEIGHT="111" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img51.gif"
+ ALT="\begin{eqnarray}
+t(t' ,p, \tau ) \ \ \ &=&\ \ \ 2\ t' \ -\ \tau
+\\ g(t' ,p, \tau...
+ ...int_0^{\tau} \ \ 
+{v(p,t_p )} \ \sqrt { 1 \ -\ p^2 \, v^2}\ {dt_p}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(9)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+Surfaces of constant  <I>t</I>' are reflections.
+Surfaces of constant  <I>p</I> are rays.
+Surfaces of constant  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img49.gif"
+ ALT="$\tau$"> are datum levels.
+Unfortunately, it is impossible to invert the above system explicitly
+to get  <IMG WIDTH="53" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img52.gif"
+ ALT="$(t' , p, \tau )$"> as a function of  (<I>t</I>,<I>g</I>,<I>z</I>).
+It is possible, however, to proceed analytically with the differentials.
+Form the Jacobian matrix
+<A NAME="eqn:7p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p4">&#160;</A><IMG WIDTH="279" HEIGHT="60"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img53.gif"
+ ALT="\begin{displaymath}
+\left[ \matrix {
+\matrix { \partial_{{t}' } \cr \partial_p \...
+ ...\matrix { \partial_t \cr \partial_g \cr \partial_z }
+ } \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+Performing differentiations only where they lead to obvious
+simplifications gives the transformation equation for
+Fourier variables:
+<A NAME="eqn:7p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p5">&#160;</A><IMG WIDTH="302" HEIGHT="60"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img54.gif"
+ ALT="\begin{displaymath}
+\left[ \matrix {
+\matrix { - \omega' \cr k_p \cr k_{\tau}}
+ ...
+ ...\left[ \matrix {
+\matrix { - \omega \cr k_g \cr k_z}
+ } \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+<P><P>
+It should be noted that (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html#eqn:7p5">12</A>) is a linear relation involving the
+Fourier variables, but the coefficients involve the original
+time and space variables.
+So (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html#eqn:7p5">12</A>) is in both domains at once.
+This is useful and valid so long as
+it is assumed that second derivatives
+neglect the derivatives of the coordinate frame itself.
+This assumption is often benign,
+amounting to something like spherical divergence correction.
+<P><P>
+Here we could get bogged down in detail, were we to continue to
+attack the nonzero offset case.
+Specializing to zero offset, namely,  <IMG WIDTH="42" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img55.gif"
+ ALT="$p\,=\,0$">,  we get
+<A NAME="eqn:7p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p6">&#160;</A><IMG WIDTH="322" HEIGHT="60"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img56.gif"
+ ALT="\begin{displaymath}
+\left[ \matrix {
+\matrix { - \omega' \cr k_p \cr k_{\tau}}
+ ...
+ ...\left[ \matrix {
+\matrix { - \omega \cr k_g \cr k_z}
+ } \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html#eqn:7p6">13</A>) may be substituted into the single-square-root equation
+for downward continuing geophones, thereby transforming it to
+a retarded equation in the new coordinate system.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html293"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html299"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html301"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html302"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node24.html">Historical notes on a</A>
+<B> Up:</B> <A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">PROFILE IMAGING</A>
+<B> Previous:</B> <A NAME="tex2html294"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node22.html">Migration with moveout correction</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

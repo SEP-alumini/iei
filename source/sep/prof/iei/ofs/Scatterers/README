@@ -1,0 +1,21 @@
+I tried to replot but several ancient libraries had disappeared.
+They had taken hyperbolas as a slice of pyramid!
+Original file names are *.r3
+
+I worked on cmp.r but couldn't revive it.
+There was a tremendous pile of flab.
+I feel like starting over from hyp.r
+
+This maybe should be several directories with names:
+3.2.tex:\plot{\FREF.simple}
+3.2.tex:\plot{\FREF.vertlay}
+3.2.tex:\plot{\FREF.dipray}
+3.2.tex:\plot{\FREF.lawcos}
+3.2.tex:\plot{\FREF.twopoint}
+3.2.tex:\plot{\FREF.pgeometry}
+3.2.tex:\plot{\FREF.cheop}		# preexisting.
+3.2.tex:\plot{\FREF.randcos}
+3.2.tex:\plot{\FREF.randcmp}
+3.2.tex:\plot{\FREF.shelikof}
+3.2.tex:\plot{\FREF.ellipse}
+3.2.tex:\plot{\FREF.shell}

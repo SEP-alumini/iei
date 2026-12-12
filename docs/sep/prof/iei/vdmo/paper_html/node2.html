@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>STACKING AND VELOCITY ANALYSIS</TITLE>
+<META NAME="description" CONTENT="STACKING AND VELOCITY ANALYSIS">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node3.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node3.html">Normal moveout (NMO)</A>
+<B> Up:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">Velocity and dip moveout</A>
+<B> Previous:</B> <A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">Velocity and dip moveout</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+STACKING AND VELOCITY ANALYSIS</A>
+</H1>
+<P><P>
+Hyperbolic stacking over offset may be
+the most important computer process in the prospecting industry.
+It is more important than migration
+because it reduces the data base from a volume
+in (<I>s</I>,<I>g</I>,<I>t</I>)-space to a plane in (<I>y</I>,<I>t</I>)-space.
+At the present time few people who interpret seismic data
+have computerized seismic data movies,
+so most interpreters must have their data stacked 
+before they can even look at it.
+Migration merely converts one plane to another plane.
+Furthermore, migration has the disadvantage that it
+sometimes compounds the mess made by near-surface lateral
+velocity variation and multiple reflections.  
+Stacking can compound the mess too, but in bad areas
+nothing can be seen until the data is stacked.
+In addition to its other drawing points, stacking
+gives as a byproduct estimates of rock velocity.
+<P><P>
+Historically, stacking has been done using ray methods,
+and it is still being done almost exclusively in this way.
+Migration, on the other hand, is more often done using wave-equation methods,
+that is to say, by Fourier or finite-difference methods.
+Both migration and stacking are hyperbola-recognition processes.
+The advantages of wave-equation methods in migration have been many.
+Shouldn't these advantages apply equally to stacking?
+It would seem so, but current industrial practice does not bear this out.
+The reasons are not yet clear.
+So the latter part of this section really belongs to a research monograph
+with the facetious title ``Theory That Should Work Out Soon.''
+More advanced ideas of velocity estimation are later.
+Wave-equation stacking and velocity-determination methods are ingenious.
+Perhaps they have not yet been satisfactorily tested,
+or perhaps they are just imperfectly assembled.
+The reader can guess, and time will tell.
+<P><P>
+One possible 
+reason why much of this theory is not in routine industrial use 
+is that the issue of stacking to remove redundancy 
+may be more appropriately a statistical problem than a physical one.
+To allow for
+this contingency I have included a bit on ``wave-equation moveout,''
+a way of deferring statistical analysis until after downward continuation.
+Another possibility is that the problems of missing data
+off the ends of the recording cable and spatial aliasing
+within the cable may be more flexibly attacked
+by ray methods than by wave-equation methods.
+For this contingency
+I have included a brief subsection on data restoration.
+Whatever the case,
+the data-manipulation procedures in this chapter should be helpful.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node3.html#SECTION00111000000000000000">
+Normal moveout (NMO)</A>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node4.html#SECTION00112000000000000000">
+Conventional velocity analysis</A>
+<LI><A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node5.html#SECTION00113000000000000000">
+Mutes and weights</A>
+<LI><A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html#SECTION00114000000000000000">
+NMO equations</A>
+<LI><A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html#SECTION00115000000000000000">
+Linearity allows postponing statistical estimation</A>
+<LI><A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html#SECTION00116000000000000000">
+Lateral interpolation and extrapolation of a CMP gather</A>
+<LI><A NAME="tex2html83"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html#SECTION00117000000000000000">
+In and out of velocity space</A>
+<LI><A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html#SECTION00118000000000000000">
+The (z,t)-plane method</A>
+<LI><A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node11.html#SECTION00119000000000000000">
+Decomposing a gather by velocity</A>
+<LI><A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html#SECTION001110000000000000000">
+Reflected head waves on sections</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node3.html">Normal moveout (NMO)</A>
+<B> Up:</B> <A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">Velocity and dip moveout</A>
+<B> Previous:</B> <A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node1.html">Velocity and dip moveout</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,324 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Common-midpoint Snell coordinates</TITLE>
+<META NAME="description" CONTENT="Common-midpoint Snell coordinates">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node30.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node27.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node30.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html356"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html362"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html365"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node30.html">Differential equations and Fourier</A>
+<B> Up:</B> <A NAME="tex2html363"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node27.html">INTERVAL VELOCITY BY LINEAR</A>
+<B> Previous:</B> <A NAME="tex2html357"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html">Graphical method for interval</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00142000000000000000">
+Common-midpoint Snell coordinates</A>
+</H2>
+<P><P>
+Common<EM>-midpoint </EM> slanted wave analysis is a more conservative approach to
+seismic data analysis than the Snell wave approach.
+The advantage of common-midpoint analysis is that the
+effects of earth dip tend to show up mainly on the midpoint axis,
+and the effect of seismic velocity shows up mainly on the offset axis.
+Our immediate goal is to define an invertible, wave-equation approach
+to determination of interval velocity.
+<P><P>
+The disadvantage of common-midpoint analysis is that it is nonphysical.
+A slant stack at common geophone simulates a downgoing Snell wave,
+and you expect to be able to write a differential equation to describe it,
+no matter what ensues, be it multiple reflection or lateral velocity variation.
+A common<EM>-midpoint </EM> slant stack does not model anything that is physically realizable.
+Nothing says that a partial differential equation exists
+to extrapolate such a stack.
+This doesn't mean that there is necessarily anything wrong
+with a common-midpoint
+<EM>coordinate</EM>
+system.
+But it does make us respect the Snell wave approach even though 
+its use in the industrial world is not exactly growing by leaps and bounds.
+<P><P>
+(Someone implementing common-midpoint slant stack would immediately notice
+that it is easier than slant stack on common-geophone data.
+This is because at a common midpoint,
+the tops of hyperboloids must be at zero offset,
+the location of the Fresnel zone is more predictable,
+and interpolation and missing data problems are much alleviated).
+<P><P>
+Seismic data is collected in time,
+geophone, shot, and depth coordinates  (<I>t</I>,<I>g</I>,<I>s</I>,<I>z</I>).
+A new four-component system will now be defined.
+Midpoint is defined in the usual way:
+<A NAME="eqn:4p13">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p13">&#160;</A><IMG WIDTH="188" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img109.gif"
+ ALT="\begin{displaymath}
+y(t,g,s,z) \eq {g\ +\ s \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(51)</TD></TR>
+</TABLE>
+Travel-time depth is defined using the vertical phase velocity in a borehole.
+Two-way travel times are used,
+in order to be as conventional as possible:
+<A NAME="eqn:4p14">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p14">&#160;</A><IMG WIDTH="206" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img110.gif"
+ ALT="\begin{displaymath}
+\tau (t,g,s,z) \eq 2 \ z \ {\cos \, \theta \over v }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(52)</TD></TR>
+</TABLE>
+Next the surface offset  <I>h</I>' is defined.
+We will not use the old definition of offset.
+For this method, shots and geophones should not go straight down,
+but along a ray.
+This can be so if  <I>h</I>' is defined as follows:
+<A NAME="eqn:4p15">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p15">&#160;</A><IMG WIDTH="281" HEIGHT="34"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img111.gif"
+ ALT="\begin{displaymath}
+h' (t,g,s,z) \eq {g\ -\ s \over 2 }\ +\ z \, \tan\,\theta\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(53)</TD></TR>
+</TABLE>
+With this new definition of  <I>h</I>' the
+separation of the shot and geophone decreases with depth
+for constant  <I>h</I>'.
+<P><P>
+Define the
+<EM>
+LMO time
+</EM>
+as the travel time in the point-source experiment less the linear moveout.
+So, at any depth, the LMO time is  <IMG WIDTH="85" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img112.gif"
+ ALT="$t\,-\,p(g-s)$">.As  <I>h</I>' was defined to be the
+<EM>surface</EM>
+half-offset, <I>t</I>' is defined to be the
+<EM>surface</EM>
+LMO time.
+From the LMO time of a buried experiment, the LMO time at the surface
+is defined by adding in the travel-time depth of the experiment:
+<A NAME="eqn:4p16">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p16">&#160;</A><IMG WIDTH="221" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img113.gif"
+ ALT="\begin{displaymath}
+t' \eq t \ -\ p ( g \ - \ s ) \ +\ \tau\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(54)</TD></TR>
+</TABLE>
+You may like to think of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p16">54</A>) as a ``slant'' on time retardation
+for upcoming waves, say,  <IMG WIDTH="31" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img114.gif"
+ ALT="$t' \ =$"><IMG WIDTH="49" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img115.gif"
+ ALT="$ t_{\rm LMO} \,+$"><IMG WIDTH="50" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img116.gif"
+ ALT="$ z_{\rm slant} /v$">.Formally,
+<A NAME="eqn:4p17">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p17">&#160;</A><IMG WIDTH="348" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img117.gif"
+ ALT="\begin{displaymath}
+t'(t,g,s,z) \eq t\ -\ p(g\,-\,s)\ +\ 2\ z\ {\cos \, \theta \over v }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(55)</TD></TR>
+</TABLE>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#fig:cmplmo">17</A> is a geometrical representation of these concepts.
+<P><CENTER>
+<A NAME="fig:cmplmo">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/cmplmo.gif" width=450 ALT = "cmplmo"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/cmplmo.gif">cmplmo</A>
+<BR>
+Figure 17</STRONG> 
+	The CMP-LMO coordinate frame geometry.
+	This is a natural coordinate system for describing waves
+	that resemble a reference Snell wave.
+<P>
+<BR>
+ <A HREF="../Gif/cmplmo_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+From the geometry of Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#fig:cmplmo">17</A>
+it will be deduced that a measurement
+of a reflection at some particular value of (<I>h</I>'  ,<I>t</I>'  ) directly
+determines the velocity.
+Write an equation for the reflector depth:
+<A NAME="eqn:4p18">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p18">&#160;</A><IMG WIDTH="432" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img118.gif"
+ ALT="\begin{displaymath}
+\ \ \ \ \ 
+v\ \left( {t' \over 2 }\ +\ p\,h' \right) \ \cos ...
+ ...eta \eq 
+{\rm reflector\ depth} \eq 
+{h' \over \tan \, \theta }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(56)</TD></TR>
+</TABLE>
+Using Snell's law to eliminate angles and solving for velocity gives
+<A NAME="eqn:4p19">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p19">&#160;</A><IMG WIDTH="164" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img119.gif"
+ ALT="\begin{displaymath}
+v^2 \eq {1 \over p }\ \ {1 \over p \ +\ { {t' \over 2h' } } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(57)</TD></TR>
+</TABLE>
+This is consistent with equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html#eqn:4p12">50</A>).
+<P><P>
+Gathering the above definitions into a group,
+and allowing for depth-variable
+velocity by replacing  <I>z</I> by the integral over  <I>z</I>, 
+we get
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=4 ALIGN="CENTER" NOWRAP><A NAME="eqn:4p20a">&#160;</A><A NAME="eqn:4p20b">&#160;</A><A NAME="eqn:4p20c">&#160;</A><A NAME="eqn:4p20d">&#160;</A><A NAME="eqn:4p20a">&#160;</A><A NAME="eqn:4p20b">&#160;</A><A NAME="eqn:4p20c">&#160;</A><A NAME="eqn:4p20d">&#160;</A><A NAME="eqn:4p20d">&#160;</A><A NAME="eqn:4p20c">&#160;</A><A NAME="eqn:4p20b">&#160;</A><A NAME="eqn:4p20a">&#160;</A><IMG WIDTH="432" HEIGHT="167" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img120.gif"
+ ALT="\begin{eqnarray}
+t' (t,g,s,z) \ \ \ &=&\ \ \ 
+t \ - \ p ( g \ - \ s ) \ + \ 2 \ ...
+ ...,g,s,z)\ \ \ &=&\ \ \ 2\ \int_0^z \ {\cos \ \theta \over v }\ \ dz\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(58)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(59)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(60)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(61)</TD></TR>
+</TABLE>
+<P><P>
+Before these equations are used, all the
+trigonometric functions must be eliminated by Snell's law for
+stratified media, <IMG WIDTH="108" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img121.gif"
+ ALT="$\sin \theta (z) = pv(z)$">.Snell's parameter  <I>p</I> is a numerical constant throughout the analysis.
+<P><P>
+The equation for interval velocity determination (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html#eqn:4p12">50</A>) again
+arises when <I>dt</I>' /<I>dz</I> from (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20a">58</A>) and <I>d h</I>' /<I>dz</I> from (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20c">60</A>)
+are combined:
+<A NAME="eqn:4p21">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p21">&#160;</A><IMG WIDTH="145" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img122.gif"
+ ALT="\begin{displaymath}
+{dt' \over dh' } \eq { 2 \ \cos \, \theta \over v \ \tan \, \theta }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(62)</TD></TR>
+</TABLE>
+Eliminating the trig functions with  <IMG WIDTH="69" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img123.gif"
+ ALT="$p\,v=\sin\theta$"> allows us
+to solve for the interval velocity:
+<A NAME="eqn:4p22">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p22">&#160;</A><IMG WIDTH="176" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img124.gif"
+ ALT="\begin{displaymath}
+v^2 \eq {1 \over p }\ {1 \over p \ +\ {1 \over 2 }\ {dt' \over dh' } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(63)</TD></TR>
+</TABLE>
+<P><P>
+At the earth's surface  <I>z</I>= 0,
+seismic survey data can be put into the coordinate frame
+(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20a">58</A>), (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20b">59</A>), (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20c">60</A>), and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20d">61</A>)
+merely by making a numerical choice of  <I>p</I> and doing the linear moveout.
+No knowledge of velocity  <I>v</I>(<I>z</I>) is required so far.
+Then we look at the data for some tops of the skewed hyperbolas.
+Finding some,
+we use equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html#eqn:4p12">50</A>),
+(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p19">57</A>) or (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p22">63</A>) to get a velocity
+with which to begin downward continuation.
+<P><P>
+Waves can be described in either the  (<I>t</I>,<I>g</I>,<I>s</I>,<I>z</I>) physical
+coordinates or the newly defined coordinates  <IMG WIDTH="74" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img125.gif"
+ ALT="$(t' ,y,h' , \tau )$">.In physical coordinates the image is found at
+<A NAME="eqn:4p23">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p23">&#160;</A><IMG WIDTH="269" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img126.gif"
+ ALT="\begin{displaymath}
+t \eq 0 \ \ \ \ \ \ \ \ {\rm and} \ \ \ \ \ \ \ \ g \eq s\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(64)</TD></TR>
+</TABLE>
+To express these conditions in the Snell coordinates,
+insert (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p23">64</A>) into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20a">58</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node29.html#eqn:4p20d">61</A>).
+The result is what programmers call the
+stopping condition:
+<A NAME="eqn:4p24">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p24">&#160;</A><IMG WIDTH="76" HEIGHT="14"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img127.gif"
+ ALT="\begin{displaymath}
+t' \eq \tau\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(65)</TD></TR>
+</TABLE>
+This is the depth at which the velocity information should
+be best focused in the ( <I>h</I>'  ,<I>t</I>'  )-plane.
+Next some downward-continuation equations.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html356"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html362"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html365"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node30.html">Differential equations and Fourier</A>
+<B> Up:</B> <A NAME="tex2html363"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node27.html">INTERVAL VELOCITY BY LINEAR</A>
+<B> Previous:</B> <A NAME="tex2html357"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node28.html">Graphical method for interval</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

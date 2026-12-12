@@ -1,0 +1,14 @@
+
+The following three msgs contain files used for the task.
+
+1. a fortran program, please save to "muir.f".
+2. a c-shell script for saving the typing of commands (save to any name, 
+	like "plot".  then use "chmod u+x plot" to make it executable.
+3. a parameter file for graph.
+
+To plot, just type "plot" and answer some questions.
+
+They are implemented on Pangea (I haven't tried hanuma.)
+
+xingzhou liu
+

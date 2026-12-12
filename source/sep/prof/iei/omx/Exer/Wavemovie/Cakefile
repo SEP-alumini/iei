@@ -1,0 +1,59 @@
+#define USRLIBS -lsepclass
+#define BINDIR .
+#include <SEP.defs>
+
+default&: view
+
+/* view the document in the previewer */
+
+view&:  Wavemovie.rs wavemovie.rt Wavemovie.ps
+	texpr -s -2 -v assignment.tex
+
+/* print the document on the laser writer */
+
+print&: Wavemovie.rs wavemovie.rt Wavemovie.ps
+	texpr -s -2 printer=sparc assignment.tex
+
+/* copy the source files from the book */
+
+$Wavemovie.rs: Cakefile
+$	cp ../../movies/Wavemovie.rs Wavemovie.rs
+
+$wavemovie.rt: Cakefile
+$        cp ../../../../sepclasslib/wavemovie.rt wavemovie.rt
+
+Wavemovie.H: Wavemovie.x
+	Wavemovie.x - > Wavemovie.H
+
+/* rule for creating a movie file out of a data file */
+
+%.M: %.H
+	Taplot <%.H gainpanel=every >%.M
+
+/* rule for creating a vplot file out of a movie frame */
+
+%.v: %.M
+	Window f3=11 n3=1 <%.M |Ta2vplot title=% >/dev/null out=%.v
+
+/* rule for converting vplot files to postscript files */
+
+%.ps: %.v
+	pstexpen %.v %.ps
+
+/* rule for what happens when clicking the middle mouse button in the figure
+caption box */
+
+%.idoc&: %.M
+	Animator <%.M &
+
+/* rule for compiling and creating the executable file */
+
+#define WAVEMV Wavemovie.o wavemovie.o
+Wavemovie.x: WAVEMV
+	FLINK(WAVEMV,Wavemovie.x)
+
+clean&:
+	-RM_CMD *trace *.x *.o *.log *.aux a.out core junk* H* *.f *.M *.H *.h *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>

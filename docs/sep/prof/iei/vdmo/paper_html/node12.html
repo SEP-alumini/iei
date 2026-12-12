@@ -1,0 +1,235 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Reflected head waves on sections</TITLE>
+<META NAME="description" CONTENT="Reflected head waves on sections">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">MIGRATION WITH VELOCITY ESTIMATION</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node11.html">Decomposing a gather by</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION001110000000000000000">
+Reflected head waves on sections</A>
+</H2>
+<P><P>
+It is common for an interpreter looking at a stacked section
+to identify a reflected head wave.
+Experimentally it is just a hyperbolic asymptote seen in (<I>y</I>,<I>t</I>)-space.
+Theoretically, it is a ray that moves away from a source along
+a horizontal interface until it encounters an irregularity,
+a fault perhaps, from which it reflects and returns toward the source.
+Reflected head waves are sometimes called reflected refractions.
+This event provides an easy velocity estimate,
+namely,  <IMG WIDTH="88" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img24.gif"
+ ALT="$v\ =\ 2\,dy/dt$">.From a processing point of view,
+such a velocity measurement is unexpected,
+because automatic processing extracts all velocity information in offset space,
+a space which many interpreters prefer to leave inside the computer.
+Of course,
+for a reflected head wave to be identified, a
+special geological circumstance must be present--a
+scatterer strong enough to have its hyperbolic asymptote visible.
+The point scatterer must also be strong enough to get through
+the typical suppression effects of shot and geophone
+patterns and CDP stacking.
+The most highly suppressed events,
+water velocity and ground roll, are just those whose velocities are
+most often apparent on stacked sections.
+(Recall Larner's streaks).
+<P><P>
+Velocity estimates made from reflections are averages of all the layers
+above the reflection point.
+To get depth resolution, it is necessary to
+subtract velocity estimates of different depth levels.
+Because of the subtraction, accuracy is lost.
+So with reflected waves, there is naturally a trade-off between
+accuracy and depth resolution.
+On the other hand,
+velocity estimates from head waves naturally have a high resolution in depth.
+<P><P>
+Processing seems to ignore or discriminate against
+the backscattered head wave,
+yet it is often seen and used.
+There must be an explanation.
+Perhaps there is also a latent opportunity.
+From a theoretical point of view,
+Clayton's cosines showed that at wide angles
+the velocity and dip sensitivity of midpoint and offset are exchanged.
+At late times another factor becomes significant:
+the aperture of a cable length can be much less than
+the width of a migration hyperbola.
+So, although it is easy to find an asymptote in midpoint space,
+there is little time shift at the end of the cable in offset space.
+<P><P>
+What processing could take advantage of lateral reflectivity
+and could enhance, instead of suppress,
+our ability to determine velocity in this way?
+Start by stacking at a high velocity.
+Then use the idea that at any depth  <I>z</I>,  the
+power spectrum of the data  <IMG WIDTH="57" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img25.gif"
+ ALT="$U ( \omega , k_y )$"> should
+have a cutoff
+at the evanescent stepout <IMG WIDTH="49" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img26.gif"
+ ALT="$p ( z )\ =\ $"><IMG WIDTH="54" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img27.gif"
+ ALT="$k_y / \omega\ =\ $">1 / <I>v</I> ( <I>z</I> ).
+This would show up in a plot of
+the power spectrum  <IMG WIDTH="33" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img28.gif"
+ ALT="$ U^{{{\rm }} * \,} U$">, or better yet of
+the dip spectrum, as a function of depth.
+Perhaps it would be still better to visually inspect
+the seismic section itself after filtering
+in dip space about the expected velocity.
+<P><P>
+The wave-extrapolation equation is an all-pass filter,
+so why does the power spectrum change with depth?
+It changes because at any depth  <I>z</I> it is necessary
+to exclude all the seismic data before  <I>t</I>=0.
+This data should be zeroed before computing the dip spectrum.
+The procedure is depicted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html#fig:specz">9</A>.
+<P><CENTER>
+<A NAME="fig:specz">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/specz.gif" height=82 ALT = "specz"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/specz.gif">specz</A>
+<BR>
+Figure 9</STRONG> 
+	The dip-spectrum method of velocity determination.
+	To find the velocity at any depth, seek the steepest dip
+	on the section at that depth.
+	On the left, at the earth's surface, you see the surface ground roll.
+	In frames B and C the slowest events are the asymptotes
+	of successively faster hyperbolas.
+<P>
+<BR>
+ <A HREF="../Gif/specz_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+To my knowledge this method has never been tried.
+I believe it is worth some serious testing.
+Even in the most layered of geological regions
+there are always faults and irregularities
+to illuminate the full available spectrum.
+Difficulty is unlikely to come from weak signals.
+More probably, the potential for difficulty
+lies in near-surface velocity irregularity.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Assume that the data  <I>P</I>(<I>y</I>,<I>h</I>,<I>t</I>) is constant
+with midpoint  <I>y</I>.
+Given a common-midpoint gather  <I>P</I>(<I>h</I>,<I>t</I>,<I>z</I>=0),  define
+a Stolt-type integral transformation
+from  <I>P</I>(<I>h</I>,<I>t</I>,<I>z</I>=0) to  <I>P</I>(<I>h</I>=0,<I>t</I>,<I>z</I>) based on
+the double-square-root equation:
+
+<P ALIGN="CENTER"><IMG WIDTH="502" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img29.gif"
+ ALT="\begin{displaymath}
+{\partial \ \over \partial z} \ P\ \eq \ 
+-\,i\ {\omega \ove...
+ ...ft[ \sqrt{1\ -\ (Y+H)^2}\ +\ 
+\sqrt{1\ -\ (Y-H)^2} \ \right]\ P\end{displaymath}"></P>
+As with Stolt migration, your answer should be expressed as a 2-D 
+inverse Fourier transform.
+<LI>
+Start with a CDP gather  <I>u</I>(<I>h</I>,<I>t</I>) defined (by reciprocity) at
+both positive and negative values of  <I>h</I>.
+Describe the effect of the following operations:
+Fourier transform to  <IMG WIDTH="58" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img30.gif"
+ ALT="$U( k_h , \omega )$">;multiply by  <IMG WIDTH="137" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img31.gif"
+ ALT="$1\ +\ \sgn( \omega ) \, \sgn( k_h )$">;transform back to (<I>h</I>,<I>t</I>)-space.
+</OL>
+<P><CENTER>
+<A NAME="fig:exer">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/exer.gif" height=180 ALT = "exer"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/exer.gif">exer</A>
+<BR>
+Figure 10</STRONG> 
+	What is this?
+<P>
+<BR>
+ <A HREF="../Gif/exer_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html177"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">MIGRATION WITH VELOCITY ESTIMATION</A>
+<B> Up:</B> <A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html178"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node11.html">Decomposing a gather by</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

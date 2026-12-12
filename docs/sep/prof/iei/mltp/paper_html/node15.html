@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Subtractive removal of multiple reflections</TITLE>
+<META NAME="description" CONTENT="Subtractive removal of multiple reflections">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html211"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html217"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">Slanted deconvolution and inversion</A>
+<B> Up:</B> <A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Previous:</B> <A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node14.html">Modeling regimes</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Subtractive removal of multiple reflections</A>
+</H2>
+<P><P>
+Stacking may be thought of as a multiplicative process.
+Modeling leads to subtractive processes.
+The subtractive processes are a supplement to stacking, not an alternative:
+After subtracting, you can stack.
+<P><P>
+First we try to model the multiple reflections,
+then we try to subtract them from the data.
+In general, removal by subtraction is more hazardous than
+removal by multiplication.
+To be successful, subtraction requires a correct amplitude as 
+well as a timing error of less than a quarter-wavelength.
+<P><P>
+Statistically determined empirical constants may be introduced
+to account for discrepancies between 
+the modeling and reality. 
+In statistics this is known as
+<EM>regression.</EM>
+For example, knowing that a collection of data points should fit
+a straight line, we can use the method of least-sum-squared-residuals 
+to determine the best parameters for the line.
+A careful study of the data points might begin by removing the straight line,
+much as we intend to remove multiple reflections.
+Naturally an adjustable parameter can help account
+for the difficulty expected in calculating the precise
+amplitude for the multiples.
+An unknown timing error is much harder to model.
+Because of the nonlinearity of the mathematics,
+a slightly different, more tractable approach is to take as
+adjustable parameters the coefficients in a convolution filter.
+Such a filter could represent any scale factor and time shift.
+It is tempting to use a time-variable filter to account
+for time-variable modeling errors.
+An inescapable difficulty with this is that a filter can represent
+a lot more than just scaling and amplitude.
+And the more adjustable parameters you use,
+the more the model will be able to fit
+the data, whether or not the model is genuinely related to the data.
+<P><P>
+The difficulty of subtracting multiple reflections is really just this:
+If an inadequate job is done of modeling the multiples--say, for example,
+of modeling the geometry or velocity--then you need
+many adjustable parameters
+in the regression.
+With many adjustable parameters,
+primary reflections get subtracted as well as multiples.
+Out goes the baby with the bath water.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html211"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html217"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html219"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html220"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">Slanted deconvolution and inversion</A>
+<B> Up:</B> <A NAME="tex2html218"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Previous:</B> <A NAME="tex2html212"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node14.html">Modeling regimes</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

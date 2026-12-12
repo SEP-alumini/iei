@@ -1,0 +1,2012 @@
+\chapter{Dispersion relations}
+\label{paper:dspr}
+
+\def\IEIPROG{..}
+\def\cn{dspr}
+
+%\section{INTRODUCTION}
+\par
+This chapter attends to those details that enable us to do a
+{\em  high-quality} job of downward continuing wavefields.
+There will be few new seismic imaging concepts here.
+There will, however, be interesting examples of pitfalls.
+And in order to improve the quality of seismic images of the earth,
+several new and interesting mathematical concepts will be introduced.
+Toward the end of the chapter
+a program is prepared
+to simulate and compare various migration methods.
+\subsection{The magic of color}
+\par
+The first thing we will consider in this chapter is signal strength.
+Echoes get weaker with time.
+This affects the images, and requires compensation.
+\par
+Next, seismic data is colored by filtering.
+This filtering can be done in space as well as time.
+Time-series analysis involves the concept of
+enhancing the signal-to-noise ratio by filtering to suppress
+some spectral regions and enhance others.
+Spectral weighting can also be used on wavefields in
+the space of  $\omega$  and  $k$.
+In the absence of noise,
+wave-equation theory tells us what filters to use.
+Loosely, the wave equation is a filter with a flat amplitude
+response in $( \omega , k)$-space and a phase response that 
+corresponds to the time delays of propagation.
+The different regions of  $( \omega , k)$-space have different amounts of noise.
+But the different regions need not all be displayed
+at the strength proposed by the wave equation,
+any more than data must be displayed with  $\Delta x = \Delta z$.
+\par
+An example of the mixture of filter theory and migration theory
+is provided by the behavior of the spatial Nyquist frequency.
+Because seismic data is often spatially aliased,
+this example is not without practical significance.
+Think of an impulse function with its Nyquist frequency removed.
+The removal has little relative effect on the impulse,
+but a massive %
+{\em  relative %
+} effect on the zeroes surrounding the impulse.
+When migrating an impulse by frequency domain methods,
+spatial frequencies just below the spatial Nyquist are treated
+much differently from frequencies just above it.
+One is treated as left dip, the other as right dip.
+This discontinuity in the spatial frequency domain
+causes a spurious, spread-out response in the space domain
+shown in Figure~\ref{fig:hypnoise}.
+\activeplot{hypnoise}{height=3.5in}{ER}{
+	Hyperbola amplified to exhibit surrounding Nyquist noise (top)
+	removed by filtering (bottom).
+	}
+\par
+The spurious Nyquist noise is readily suppressed,
+not by excluding the Nyquist frequency from the display,
+but by a narrow band filter such as used in the display, namely
+$(1\,+\,\cos \, k_x \Delta x ) /(1\,+\,.85\,\cos  \, k_x \Delta x ) $
+which goes smoothly to zero at the spatial Nyquist frequency.
+This filter has a simple tridiagonal representation in the $x$-domain.
+
+\subsection{Survey of migration technique enhancements}
+\par
+In our quest for quality, we will also recall
+various approximations as we go.
+Now is the time to see how 
+the use of approximations degrades results,
+and to discover how to improve those results.
+Five specific problems will be considered:
+\begin{itemize}
+\item[{1}]
+The frequency dispersion that results from the
+approximation of differential operators by difference operators
+\item[{2}]
+The anisotropy distortion of phase and group velocity
+that results from square-root approximations
+\item[{3}]
+The effect of truncation at the end of the survey line
+\item[{4}]
+Dips greater than ninety degrees
+\item[{5}]
+Wraparound problems of Fourier transformation
+\item[{6}]
+The effect of $v(z)$ upon the Stolt method and how to
+improve the result by stretching
+\end{itemize}\par
+
+\todo{ SOMEWHAT OUT OF ORDER, CAN I REALLY POSTPONE 
+IMPEDANCE TILL AFTER CONTRACTOR?}
+
+Following study of these approximations,
+is a penetrating study of causality,
+which covers much ground including how Fourier domain
+migration can simulate the causality intrinsic to time domain migrations
+and a grand summary of techniques.
+A single program is presented that can simulate
+diffraction hyperbolas from many different migration methods.
+This facilitates comparison of techniques and optimization of parameters.
+Figure~\ref{fig:hypnoise}
+and many of the other figures in this chapter were produced
+with this program, so you should be able to reproduce them.
+\subsection{A production pitfall: weak instability from v(x)}
+\par
+Some quality problems cannot be understood in the Fourier domain.
+Unless carefully handled,
+lateral velocity variation can create instability.
+\par
+The existence of lateral velocity jumps causes reflections from steep faults.
+A more serious problem is that the extrapolation equations
+themselves have not yet been carefully stated.
+The most accurate derivation 
+of extrapolation equations included in this book
+so far was done from dispersion
+relations, which themselves imply velocity constant in  $x$.
+The question of how a dispersion relation
+containing a  $v\,k_x^2$  term should be represented
+was never answered.  It might be represented by
+$v(x,z) \partial_{xx}$,
+$\partial_x v(x,z) \partial_x$,
+$\partial_{xx} v(x,z)$  or any combination of these.
+Each of these expressions,
+however, implies a different numerical value for the
+internal reflection coefficient.
+Worse still, by the time all the axes are discretized, it turns out that one
+of the most sensible representations leads to
+reflection coefficients greater than unity and to numerical instability.
+\par
+A weak instability is worse than a strong one.
+A strong instability will be noticed immediately, but
+a weak instability might escape notice and later
+lead to incorrect geophysical conclusions.
+Fortunately, a stability analysis leads to a
+{\em  bulletproof}
+method at the end of chapter \ref{crft/paper:crft}.
+
+\section{COSMETIC ASPECT OF WAVE EXTRAPOLATION}
+\par
+Frequency filtering, dip filtering, and gain control are
+three processes whose purposes seem to be largely cosmetic:
+they are used to improve the appearance of data.
+The criteria used to choose the quantitative parameters of 
+these and similar processes
+are often vague and relate to human experience or visual perception.
+In principle, it should be possible to 
+choose the parameters by invoking information theory
+and using objective criteria such as signal and noise dip spectra.
+But in routine practice this is not yet being done.
+\par
+The importance of cosmetic processes is not to be underestimated.
+On many occasions, for example, a comparison of processing techniques
+(in order to choose a contractor perhaps?)
+has been frustrated by an accidental change in cosmetic parameters.
+These cosmetic processes arise naturally within wave-propagation theory.
+It seems best to first understand how they arise,
+and then to build them into the processing,
+rather than try to append them in some artificial way after the processing.
+The individual parts of the wave-extrapolation equations
+will now be examined to show their cosmetic effects.
+\subsection{t  squared}
+\par
+Echos get weaker with time.
+To be able to see the data at late times,
+we generally increase data amplification with time.
+I have rarely been disappointed by my choice
+of the function  $t^2$  for the scaling factor.
+The  $t^2$  scaling function cannot always be expected to work,
+because it is based on a very simple model.
+But I find  $t^2$  to be more satisfactory
+than a popular alternative,
+the growing exponential.
+The function  $t^2$  has no parameters whereas the exponential
+function requires two parameters,
+one for the time constant, and one for the time
+at which you must stop the exponential because it gets too large.
+\par
+The first of the two powers of  $t$  arises because we are
+transforming three dimensions to one.
+The seismic waves are spreading out in three dimensions,
+and the surface area on the expanding spherical wave increases
+in proportion to the radius squared.
+Thus the area on which the energy is distributed is increasing
+in proportion to time squared.
+But seismic amplitudes are proportional to the square root of the energy.
+So the basic geometry of energy spreading predicts only a single power
+of time for the spherical divergence correction.
+\par
+An additional power of  $t$  arises from a simple absorption calculation.
+Absorption requires a model.
+The model I'll propose is too simple to explain
+everything about seismic absorption,
+but it nicely predicts the extra power of  $t$  that experience
+shows we need.
+For the model we assume:
+\begin{center}
+\begin{tabular}{lp{4.75in}}
+1 & One dimensional propagation\\
+2 & Constant velocity\\
+3 & Constant absorption $Q^{-1}$\\
+4 & Reflection coefficients random in depth\\
+5 & No multiple reflections\\
+6 & White source\\
+\end{tabular}
+\end{center}
+\par
+These assumptions immediately tell us that a monochromatic wave
+would decrease exponentially with depth,
+say, as  $\exp ( - \alpha \, \omega \, t ) $  where  $t$  is travel-time depth
+and  $\alpha$  is a decay constant which is inversely
+proportional to the wave quality factor  $Q$.
+Many people go astray when they model
+real seismic data by such a monochromatic wave.
+A better model is that the seismic source is
+broad band, for example an impulse function.
+Because of absorption,
+high frequencies decay rapidly,
+eventually leaving only low frequencies,
+hence a lower signal strength.
+At propagation time  $t$  the original white (constant) spectrum is replaced
+by the forementioned function  $\exp ( - \alpha \, \omega \, t ) $  which is
+a damped exponential function of frequency.
+The seismic energy available for the creation of an impulsive time function
+is just proportional to the area under the damped exponential
+function of frequency.
+As for the phase, all frequencies will be in phase
+because the source is assumed impulsive and the velocity is assumed constant.
+Integrating the exponential from zero to infinite frequency
+provides us with an inverse power of  $t$  thus
+completing the justification of a  $t^2$  divergence correction.
+\par
+It is curious that the shape
+of the expected seismogram envelope  $t^{-2}$  does
+not depend on the dissipation constant  $\alpha$.
+But changing the spectrum of the seismic source does change
+the shape of the envelope.
+It is left for an exercise to show that a seismic source
+with spectrum  $| \omega |^{\beta}$  implies a divergence
+correction  $t^{{2+} \beta}$.
+\par
+The seismic velocity increases with depth,
+so sometimes people who know the velocity may improve
+the divergence correction by
+making it a function of velocity (and hence offset) as well as time.
+\par
+In reality it may be fortuitous that  $t^2$  fits data so well.
+Actually,  $Q$  generally increases with depth whereas reflection coefficients
+generally decrease with depth.
+\subsection{Noise, surface waves and clip}
+\par
+If seismic data contained nothing but reflections,
+then there would be little trouble plotting it.
+You would simply multiply by  $t^2$  and then scale
+so that the largest data values stayed in the available plotting area.
+In reality there are two problems:
+(1) noisy traces and (2) noise propagation modes.
+We have noisy traces because
+the people in the world won't all be quiet while we listen for echoes.
+Noise propagation modes are waves trapped in surface layers.
+So their divergence is in a two-dimensional space rather
+than the three-dimensional space for reflections.
+Water noises are additionally strong because of the homogeneity
+and low absorption of water.
+\par
+Noises are handled by ``clipping'' data values
+at some level lower than the maximum.
+Clipping means that values larger than the clip value
+are replaced by the clip value.
+Since the size of the noise is generally unpredictable,
+the most reliable method is to use quantiles.
+Imagine the data points sorted in numerical order by
+the size of their absolute values.
+The $n^{ {\rm th}}$ quantile is defined as the absolute value
+that is $n$/100 of the way
+between the smallest and largest absolute value.
+So if data is clipped at the $99^{{{\rm }} th}$ percentile,
+then up to one percent of the data can be infinitely strong noise.
+I find that most field profiles have less than 10\% noisy points.
+So I often clip at thrice the $90^{ {\rm th}}$ percentile.
+To find the quantile, it is not necessary to fully sort the data.
+That would be slow.
+Hoare's algorithm is much faster
+(see FGDP or Claerbout and Muir [1973] for full reference
+and more geophysical context).
+\par
+Different plots have different purposes.
+It is often important to preserve linearity during processing,
+but at the last stage---plotting---linearity can be sacrificed
+to enable us to see all events, large and small.
+After all, human perceptions are generally logarithmic.
+In our lab we generally use power laws.
+I find that replacing data points by their signed square roots
+generally compresses all signals into a visible range.
+When plotting field profiles with a very close trace spacing,
+it may be better to use the signed cube roots.
+More generally, we do non-linear gain with
+\begin{equation}
+\hbox{Display}  \eq \sgn ( \hbox{Data} ) \ \  | \hbox{Data} |^{\gamma}
+\label{eqn:1p1}
+\end{equation}
+Gamma is a term in photography to describe nonlinearity of photographic film.
+Most of the data plots in this book use  $\gamma =1$, $t^2$ gain,
+and clip at the $99^{ {\rm th}}$ percentile.
+\par
+The industry standard approach seems to be AGC (Automatic Gain Control).
+AGC means to average the data magnitude in some interval and
+then divide by the magnitude.
+Although AGC is nonlinear,
+it is more linear than using  $\gamma$  so it is presumably better if
+you plan later processing.
+But with AGC, you lose reversibility and the sense of absolute gain.
+\par
+Figure~\ref{fig:arctic} is an interesting example.
+\activeplot{arctic}{width=6.0in}{ER}{
+	Arctic profile from Western Geophysical.
+	Left, with $t^2$.  Center with $t^2$ and $\gamma =0.4$.
+	Right, with Western's AGC.
+	}
+Since it is a split spread, you assume it to be land data.
+Ships can't push cables in front of them.
+But the left panel clearly shows marine multiples.
+The reverberation period is uniform,
+and there are no reflections before the water bottom.
+It must be data collected on ice over deep water (375m).
+From the non-linear gain in the center panel we clearly
+see a water wave, and before it a fast wave in the ice.
+There is also weak low-velocity, low-frequency ``ground roll'' on the ice.
+There are also some good reflections.
+%\subsection{Complex velocity in the 5$^\circ$ equation}
+\subsection{Complex velocity in the 5 degree equation}
+\par
+The 5$^\circ$ equation, namely, 
+\begin{eqnarray}
+{\partial P  \over \partial z}&=&{1 \over v }\  {\partial P  \over \partial t}
+\label{eqn:1p2a}
+\\
+i\,k_z &=& {-i \omega  \over v }
+\label{eqn:1p2b}
+\end{eqnarray}
+states that a wavefront will take some time to get from
+one depth to another.
+With velocity $v$ being a real constant, waves controlled by (\ref{eqn:1p2a})
+and (\ref{eqn:1p2b})
+propagate without change in form.
+In practice 
+waveform changes are observed.  So  $v$  should not be a real constant.
+An imaginary part of the velocity would cause attenuation.
+A frequency-dependent velocity would cause frequency dispersion.
+\subsection{Absorption}
+\par
+A basic model arises when  ${v ( \omega ) }$  is defined by the equation
+\begin{equation}
+ {-i \omega  \over v ( \omega ) }  \eq 
+{\omega_0  \over v_0} \ 
+\left( {-i \omega  \over \omega_0} \  \right)^{ 1 - \epsilon }
+\label{eqn:1p3}
+\end{equation}
+For $\epsilon=0$, equation (\ref{eqn:1p3}) gives a constant velocity.
+Equation (\ref{eqn:1p3}) models the so-called causal,
+constant  $Q$  attenuation
+where  $Q^{-1} = \tan \, \pi \epsilon$.
+Figure~\ref{fig:qhale} shows an example of a synthetic seismogram generated
+by the exploding-reflector model
+using equations (\ref{eqn:1p2a}), (\ref{eqn:1p2b})
+and (\ref{eqn:1p3}).
+\activeplot{qhale}{width=6.0in}{NR}{
+	Synthetic seismogram for an earth with $Q\ \approx\ 100$. (Hale)
+	}
+\par
+Equation (\ref{eqn:1p3}) creates attenuation
+by introducing an imaginary part into the velocity.
+The main effect of this attenuation is to weaken the arrivals
+at late time.
+A secondary effect is to make the frequency content of late arrivals
+lower.
+A tertiary effect is this:
+It happens that the requirement of causality forces 
+the real part of the velocity
+to be slightly frequency-dependent.
+In the figure, this slight frequency-dependence is
+evidenced by the ``rise time'' on each pulse 
+being faster than the ``fall time.''
+This means that the high frequencies are traveling slightly faster
+than the low frequencies.
+In practice, this tertiary effect is rarely noticeable.
+\par
+In making earth images,
+earth dissipation might be compensated
+by amplifying high-frequency energy during downward continuation.
+This might be done just like migration, except
+that  $k_z = -\sqrt{ \omega^2 / v^2 - k_x^2 } $  would
+be replaced by something
+like  $ik_z  = (-i \omega )^{{1-} \epsilon}$.
+In practice, however, no one would really do this,
+since it would amplify high frequency noise.
+This raises the issue of signal-to-noise ratio.
+\par
+Noise isn't simply an ambient random fluctuation.
+It is mainly repeatable if the data is reshot.
+Noise is anything for which we have no satisfactory model.
+On a practical level, time-variable filters are often used to select
+pleasing time-variable passbands.
+Equations (\ref{eqn:1p2a}),
+(\ref{eqn:1p2b}) and (\ref{eqn:1p3}) could be used for this implementation
+of time-variable filters,
+but it would be an oversimplification to view their use as compensation
+for the earth  $Q$.
+\subsection{Dispersion}
+\par
+The frequency-dependence of velocity in the case of surface waves is
+more dramatic.
+For example, a frequency-dependent velocity is given by the equation
+\begin{equation}
+{-i \omega   \over  v ( \omega ) }  \eq 
+{-i \omega   \over v_0} \  \sqrt{1\ +\  \omega_0^2 / \omega^2 }
+\label{eqn:1p4}
+\end{equation}
+\par
+The left side of Figure~\ref{fig:sword} contains
+some frequency-dispersive ground roll.
+On the right side of Figure~\ref{fig:sword}, the
+dispersion has been backed out by a migration-like process.
+One difference between this process and migration is that
+migration extrapolates down the $z$-axis whereas on the right
+of Figure~\ref{fig:sword} the extrapolation is along the $x$-axis.
+(The extrapolation direction is really just in the computer).
+\activeplot{sword}{width=6.0in}{ER}{
+	Dispersive surface wave (left), with the frequency dispersion
+	backed out (right).
+	Bottom shows two arrivals, the direct, straight-line arrival,
+	and a hyperbola flank.
+	The hyperbola represents sidescatter
+	that must come from some object on the
+	earth's surface off to the side of the survey line. (Conoco, Sword)
+	}
+Each trace on the right of Figure~\ref{fig:sword} is processed separately.
+In migration,
+data  $p(t,z=0)$  is extrapolated to an image  $p(t=0,z)$  using
+a dispersion
+relation  $k_z = -\sqrt { \omega^2 /v^2 - k_x^2 }$.
+In this process, data  $p(t,x=0)$  is extrapolated to an
+image  $p(t=0,x)$  using
+a dispersion relation like  $k_x = f( \omega /v )$.
+After this pseudomigration a pseudodiffraction is done with a
+{\em  constant}
+velocity.
+The total effect is to undo the frequency dispersion.
+Finally,
+it is possible to see that the noise consists of two separate events.
+Techniques resembling this 
+one were first used to locate faults in coal seams
+(Beresford-Smith and Mason [1980]).
+
+\subsection{False semicircles in migrated data}
+\par
+Dip filtering can be used to suppress multiples.
+Chapter \ref{mltp/paper:mltp} will show that multiples are unlike primaries in
+one important respect:
+their strength may change rapidly in the horizontal direction.
+They need not be spread out into broad diffraction hyperbolas as
+primaries must.
+This difference arises because multiples often spend much time focusing
+themselves in the irregular, near-surface areas.
+Common evidence for this behavior is contained in the appearance
+of wide-angle migrated sections.
+Such sections often show semicircular arcs coming all the way up to 
+the surface. 
+These arcs warn that something is wrong.  The arcs could result from
+multiples, statics, or unexplained impulsive noise.
+In any case, they could be partially suppressed without touching primaries.
+\subsection{Zapping multiples in dip space}
+\par
+Think of the migration of a 
+common-depth-point stack as downward continuation in
+$ ( \omega , k_x , z ) $-space.
+Ordinarily, velocity increases with depth.
+As the downward continuation proceeds,
+the velocity cutoff along the evanescent line
+bites out more and more area
+from the $ ( \omega , k_x ) $-space.
+Energy beyond this cutoff does not fit the primary wave-propagation
+model, and it should be suppressed as soon as it is encountered.
+Such noise suppression can lead to a large drop in total power
+at late times.
+\subsection{Mixed appearance of dip-filtered data}
+\par
+An objection often raised against dip filtering is that it can give data a 
+{\em  mixed} 
+appearance.
+{\em  Mixed}
+means that adjacent channels appear to have been averaged and that
+they are no longer independent.
+This is indeed an effect of dip filtering, and it is inevitable at late times
+since the horizontal resolving power of reflection
+data decreases with time.
+There are two reasons for decreasing lateral resolution.
+First, dissipation causes high frequencies to disappear.
+Second, ray bending causes the angular aperture to decrease for deeper sources.
+It is unrealistic to ignore this fundamental limitation and imagine
+that adjacent channels should have an appearance of independence.
+If a mixed appearance is to be avoided for display purposes, then I 
+advocate removing the low-velocity, coherent, signal-generated noise
+and replacing it by low-velocity, incoherent, Gaussian, random noise.
+Many plotters lose dynamic range at close trace spacing, and random
+noise can tend to restore it.
+\subsection{Accentuating faults}
+\par
+It often happens that the location of oil is controlled by faulting.
+But the dominating effect of stratified reflectors may overwhelm the
+weak diffraction evidence of faulting.
+A cosmetic process could weaken the zero and small dips,
+accentuating dips in the range of 10$^\circ$ to 60$^\circ$,
+and then suppress the wide angles and evanescent energy.
+As with frequency filtering, sharp cutoffs are not desirable because
+of the implied long (and in space, wide) impulse response.
+\subsection{Dip filtering}
+\par
+Dip filtering is conveniently incorporated
+into the wave extrapolation equations.
+Instead of initializing the Muir expansion
+with  $i k_z = -i \omega  r_0$  we use  
+$i k_z =\epsilon-i \omega  r_0$.
+(Recall from chapter \ref{omk/paper:omk} that  $r_0$  is the cosine
+of an exactly fitting angle).
+For the 15$^\circ$ equation we have
+\begin{equation}
+i\,k_z^{ (15) }\,v \eq -\,i\, \omega \ +\
+{v^2 \, k_x^2 
+\over  \epsilon\  -\ i\, \omega \, ( r_0 \ +\  1 ) }
+\label{eqn:1p5a}
+\end{equation}
+For the 45$^\circ$ equation we have
+\begin{equation}
+i\,k_z^{ (45) }\,v \eq -\,i\, \omega \ +\
+{v^2 \,k_x^2  \over  -\,i\, \omega \, 2\ +\  {v^2 \, k_x^2  
+\over  \epsilon\  -\ i\, \omega \, ( r_0 \ +\  1 ) }
+}
+\label{eqn:1p5b}
+\end{equation}
+\par
+Figures \ref{fig:hyp15} and \ref{fig:hyp45} show
+hyperbolas of diffraction for
+the 15$^\circ$ and 45$^\circ$ equations
+with and without the dip filtering parameter  $\epsilon$.
+\activeplot{hyp15}{height=3.3in}{ER}{
+	Diffraction hyperbolas of the 15$^\circ$ equation
+	without dip filtering (left),
+	and with dip filtering (right).
+	}
+
+\activeplot{hyp45}{height=3.3in}{ER}{
+	Diffraction hyperbolas of the 45$^\circ$ equation
+	without dip filtering (left),
+	and with dip filtering (right).
+	}
+
+\subsection{Gain control does dip filtering too}
+\par
+Echoes arriving late are weaker than echoes arriving early.
+Thus data is ordinarily scaled for plotting using some time-variable scale.
+Should migration be done before or after this scaling?
+The results will differ in an interesting way.
+The top part of the hyperbola has flat dip, whereas the
+asymptotes, which come later, have steep dip.
+So, amplification of late information coincidentally amplifies the steep dips.
+I think the main effect of choosing to do
+migration before or after scaling is selection of 
+the dip spectrum in the final display.
+A pedantically correct approach is to migrate first and scale second,
+but the result will be weaker in dip and fault information
+than the answer obtained by scaling first and migrating second.
+A side benefit of the latter method is that you can save computer memory
+by storing scaled values as short integers.
+I used 16 bit integer storage in my pioneering work.
+Computations and local storage used 32 bit floating point arithmetic.
+I see little justification for 32 bit storage generally used today.
+We can't interpolate between channels to 4 bits of accuracy.
+
+\subsection{Rejection by incoherence or rejection by filtering?}
+\par
+It is a pitfall to judge a supposed noncosmetic process by a cosmetic effect.
+I once got caught.
+The process was migration before stack.
+The feature that was deemed desirable was the relative strength of the steepest
+clear event on the record, a fault-plane reflection.
+But even gain control can affect dip spectra!
+I hoped the process was working by correctly eliminating some of the
+rejection of steep dips by CDP stack.
+Perhaps it was, but how could I know whether this was happening
+or whether dips were being accidentally enhanced by spatial filtering?
+\subsection{Spatial scaling before migration}
+\par
+Scaling on the time axis before migration can be advantageous.
+What about scaling on the space axis?
+The traditional methods of scaling that are called
+{\em 
+automatic gain control
+}
+(AGC) deduce a scaling divisor by
+smoothing the data envelope (or its square or its absolute value)
+over some window.
+Such scaling can vary rapidly from trace to trace,
+so concern is justified that diffractions might
+be caused by lateral jumps in the scaling function.
+On the other hand, there might be good reasons for the scale
+to jump rapidly from trace to trace.
+The shots and geophones used to collect land data
+normally have variable strength and coupling, and
+these problems affect the entire trace.
+\par
+A model must be found that respects both physics and statistics.
+I suggest allowing for 
+gain that is slowly time-variable and shots
+and geophones of arbitrarily variable strength,
+but I also prefer to regard an impulse
+as evidence that the earth really can focus.
+For example, data processing with this model can be implemented by
+smoothing the scaling
+{\em  envelope}
+with the filter
+\begin{equation}
+1 \ \ \ -\ \ \ 
+{\omega^2  \over  \alpha \ +\   \omega^2}
+\  
+{k_x^2  \over   \beta \ +\  k_x^2}
+\label{eqn:1p6}
+\end{equation}
+Filter cutoff parameters are  $\alpha$  and  $\beta$.
+When the scaling envelope has been smoothed with this filter,
+it no longer varies rapidly with both  $x$  and  $t$,  although
+it can vary with either one or the other.
+This filter (\ref{eqn:1p6}) can be economically implemented using
+the tridiagonal algorithm.
+\subsection{Exponential scaling}
+\par
+Exponential scaling functions have some ideal mathematical properties.
+Take the  $Z$-transform of a time function  $ a_t $:
+\begin{equation}
+A(Z) \eq a_0\ +\ a_1 \,Z\ +\ a_2 \,Z^2\ + \ ...
+\label{eqn:1p7}
+\end{equation}
+The exponentially gained time function is defined by
+\begin{equation}
+\uparrow A (Z) \eq a_0\ +\ a_1 \,e^{\alpha} \,Z\ +\ a_2 \,e^{ 2 \alpha } 
+\,Z^2\ +\ ...
+\label{eqn:1p8}
+\end{equation}
+The symbol $ \uparrow $ denotes exponential gain.
+Mathematically, $ \uparrow $  means that $Z$  is replaced by  $ e^{\alpha} Z $.
+Polynomial multiplication amounts to convolution of the coefficients:
+\begin{equation}
+C(Z)  \eq  A(Z) \  B(Z)
+\label{eqn:1p9}
+\end{equation}
+By direct substitution,
+\begin{equation}
+\uparrow C  \eq  ( \uparrow A ) \  ( \uparrow B )
+\label{eqn:1p10}
+\end{equation}
+This means that exponential gain can be done either before or after convolution.
+You may recall from
+Fourier transform theory that multiplication of a time function
+by a decaying exponential  $\exp (- \alpha t)$  is the equivalent
+of replacing  $- i \omega$  by  $ - i \omega + \alpha$  in the transform domain.
+\par
+Specialize the downward-continuation operator $\exp (ik_z z) $  to
+some fixed  $z$  and some fixed  $ k_x $.
+The operator has become a function of  $ \omega $  that may be expressed
+in the time domain as a filter  $ a_t $.
+Hyperbola flanks move 
+{\em  upward} 
+on migration.
+So the filter is 
+{\em  anticausal.}
+This is denoted by
+\begin{equation}
+A(Z) \eq 
+a_0\ \ +\ \ a_{-1} \  {1 \over Z }\ \ +\ \ a_{-2} \  {1 \over Z^2}\ \ +\ \ ...
+\label{eqn:1p11}
+\end{equation}
+The large negative powers of  $Z$  are associated with the hyperbola flanks.
+Exponentially boosting the coefficients of positive powers of  $Z$
+is associated with diminishing negative powers---so
+$\uparrow A$  is  $A$  with a weakened tail---and
+tends to attenuate flanks rather than move them.
+Thus $\uparrow A$  may be described as viscous.
+\par
+From a purely physical point of view cosmetic functions like gain
+control and dip filtering should be done after processing, say, $\uparrow (AB)$.
+But $\uparrow (AB)$ is equivalent to  ($ \uparrow A)$($ \uparrow B)$,
+and the latter operation amounts to using a viscous operator
+on exponentially gained data.
+In practice, it is common to
+forget the viscosity and create  $A$($ \uparrow B)$.
+Perhaps this means that dipping events carry more information than flat ones.
+\subsection{The substitution operator}
+\par
+The $\uparrow$ operator has been defined as
+the substitution  $ Z \ \to\ Z\, e^{\alpha} $.
+The main property of this operator is that
+if  $C=AB$,  then  $C$=($A$)($B$).
+This property would be shared by
+any algebraic substitution for  $Z$,
+not just the one for exponential gain.
+Another simple substitution can be used to achieve time-axis
+stretching or compression.
+For example, replacing  $Z$  by  $ Z^2 $  stretches the time axis by two.
+Yet another substitution, which has a deeper meaning than
+either of the previous two, is the substitution
+of the constant  $Q$  dissipation operator  $ ( -i \omega )^{\gamma} $.
+In summary:
+\begin{center}
+\begin{tabular}{|c|c|}  \hline
+\multicolumn{2}{|c|}{} \\
+\multicolumn{2}{|c|}{{\bf Substitutions for} $Z$-Transform
+                     Variable $Z$}  \\
+\multicolumn{2}{|c|}{[all\ preserve\ $C(Z)=A(Z)B(Z)$]} \\
+\multicolumn{2}{|c|}{} \\        \hline
+& \\
+Exponential growth & $Z\rightarrow Z_e^\alpha$  \\
+         & ($i\omega\rightarrow i\omega+\alpha$) \\ 
+& \\  \hline   &  \\
+Time expansion ($\alpha > 1$) & $Z\rightarrow Z^\alpha$ \\  
+& \\  \hline   &  \\
+(Inverse) Constant $Q$ dissipation &
+ $-i\omega\rightarrow (-i\omega)^\gamma$ \\
+& \\  \hline
+\end{tabular}
+\end{center}
+
+\begin{exer}
+
+\item
+Use a table of integrals to show that a seismic source
+with spectrum  $| \omega |^{\beta}$  implies a divergence
+correction  $t^{{2+} \beta}$.
+\item
+Assuming that  $t^2$  is a suitable divergence correction
+for field profiles,
+what divergence correction should be applied to CDP stacks?
+\item
+How is the  $t^2$  correction altered for water of travel
+time depth  $t_0$?
+Assume the  $Q$  of water is infinite.
+\item
+Consider a source spectrum  $e^{ - \beta | \omega | } $.
+How is the  $t^2$  correction altered?
+\item
+The spectrum in Figure~\ref{fig:qhale} shows high frequencies smoother
+than low frequencies.
+Explain.
+\item
+Propose some criteria that can be used in the selection of
+the cutoff parameters $\alpha$ and $\beta$ for the filter (\ref{eqn:1p6}).
+\end{exer}
+
+\section{ANISOTROPY DISPERSION IN MIGRATION}
+\par
+Two distinct types of errors are made in wave migration.
+Of greater practical importance is
+{\em 
+frequency dispersion,
+}
+which occurs when different frequencies propagate at different speeds.
+This may be reduced by improving the accuracy of finite-difference
+approximations to differentials.
+Its cure is refinement of the differencing mesh.
+\par
+Of secondary importance, and the subject of this section, is 
+{\em 
+anisotropy dispersion.
+}
+Anisotropic wave propagation is waves going different directions
+with different speeds.
+In principle, anisotropic dispersion
+is remedied by the Muir square-root expansion.
+In practice, the expansion is generally truncated at either
+the 15$^\circ$ or 45$^\circ$ term, creating anisotropy error in data processing.
+The reasons often given for truncating the series and causing the error are
+(1) the cost of processing and (2) the
+larger size of other errors in the overall
+data collection and processing activity.
+Anisotropy error
+should be studied in order to (1)
+recognize the problem when it occurs and (2)
+understand the basic trade-off between cost and accuracy.
+\par
+Anisotropy is often associated with the propagation of light in crystals.
+In reflection seismology, anisotropy is occasionally invoked to explain
+small discrepancies between borehole velocity measurements (vertical
+propagation) and velocity determined by normal moveout (horizontal propagation).
+These fundamental, physical anisotropies
+and the subject of this section, anisotropy in data processing,
+share a common mathematical and conceptual basis.
+
+\subsection{Rays not perpendicular to fronts}
+\par
+Anisotropy means that waves propagating in different directions
+propagate at different speeds.
+Anisotropy does
+{\em  not}
+mean that velocity is a function
+of spatial location, and thus 
+anisotropy does not cause rays to bend.
+The peculiar thing about anisotropy
+is that rays are not perpendicular to wavefronts.
+Figure~\ref{fig:aniso} illustrates this idea.
+\activeplot{aniso}{height=1.9in}{NR}{
+	Wavefronts in an isotropic medium (left) and an
+	anisotropic medium (right).
+	Note that on the right,
+	the rays are not perpendicular to the wavefronts.
+	(Rothman)
+	}
+The diagram on the left shows spherical wavefronts emanating from a point
+source at the origin.
+This is the usual, isotropic case.
+The diagram on the right shows the nonspherical wavefronts
+of the 15$^\circ$ migration equation.
+Note that near the $z$-axis they are nearly spherical,
+but further away they do a poor job of matching a sphere with
+its center at the origin.
+
+\par
+The ideal wavefront from a Huygens secondary source is a semicircle.
+The secondary source that results from the 15$^\circ$
+extrapolation equation is an ellipse.
+The secondary source that results from the 45$^\circ$ 
+extrapolation equation is an interesting, heartlike shape.  These are 
+drawn in Figure~\ref{fig:anisoxz}.
+\activeplot{anisoxz}{height=2.0in}{NR}{
+	Wavefronts of 15$^\circ$ (left) and 45$^\circ$ (right)
+	extrapolation equations,
+	inscribed within the exact semicircle.
+	Waves with  $\sin\,\theta = v k_x /\omega = \pm 1$  are marked
+	with small dots.
+	Evanescent energy lies beyond the dots.  (Rothman)
+	}
+In practice, the top parts of the ellipse and the heart are rarely
+observed because they are in the evanescent zone,
+and the  $x$-axis is seldom refined enough for them to be below
+the aliasing frequency.
+The center of the heart is sometimes seen in
+the  $(x,t)$-plane when the
+45$^\circ$ program is used.
+It is shown by a line drawing in Figure~\ref{fig:anisoxt}
+and shown using a 45$^\circ$
+diffraction program in Figure~\ref{fig:aniso45}.
+\par\noindent
+\activesideplot{anisoxt}{width=2.8in}{NR}{
+	45$^\circ$ heart theory.
+	The cusp arises in the evanescent region. (Rothman)
+	}
+\subsection{Wavefront direction and energy velocity}
+\par
+In ordinary wave propagation, energy propagates
+perpendicular to the wavefront.
+When there is anisotropy dispersion, the angle won't be perpendicular.
+\par
+The apparent horizontal velocity seen along the earth's surface is  $dx/dt$.
+The apparent velocity along a vertical,
+e.g., as seen in a borehole, is  $dz/dt$.
+By geometry, both of these apparent speeds exceed the wave speed.
+The vector perpendicular to the wavefront with a magnitude inverse to
+the velocity is called the slowness vector:
+\begin{equation}
+\hbox{slowness vector}\eq \left( {dt \over dx }\ , \  {dt \over dz }\, \right)
+\end{equation}
+\par
+The phase velocity vector is defined to go in the direction of
+the slowness vector, but have the speed of the wavefront normal.
+More precisely, the phase
+velocity vector is the slowness vector divided by its squared magnitude:
+\begin{equation}
+\hbox{phase velocity} \  \eq \ 
+{ \left(  {dt \over dx }\ ,\  {dt \over dz }\, \right)  
+\over  \left( { {dt \over dx }} \, \right)^2 \ +\  
+\left( { {dt \over dz }} \, \right)^2 } 
+\end{equation}
+
+\par
+For a disturbance of sinusoidal form,
+namely,  $\exp (i \phi )\ =$
+$\exp (-i \omega t \,+\,ik_x x \,+\, i k_z z )$,
+the phase  $\phi$  may be set equal to a constant:
+\begin{equation}
+0  \eq  d \phi  \eq 
+- \  \omega \, dt \ +\  k_x \, dx \ +\  k_z \, dz
+\end{equation}
+Thus, in Fourier space the slowness vector is
+\begin{equation}
+\hbox{slowness vector} \eq
+\left( {k_x  \over \omega }\  , \  {k_z  \over \omega }\, \right)
+\label{eqn:2p1a}
+\end{equation}
+\par
+The direction of energy propagation is somewhat more difficult to derive,
+but it comes from the so-called 
+group velocity vector:
+\begin{equation}
+\hbox{group velocity} \eq \left( {\partial \  \    \over  \partial k_x } \ ,\ 
+{ \partial \  \    \over  \partial k_z } \, \right) \  \omega (k_x , k_z )
+\label{eqn:2p1b}
+\end{equation}
+For the scalar wave equation
+$ \omega^2 / v^2  =  k_x^2 \ +\ k_z^2 $,
+the group velocity vector
+and the phase velocity vector turn out to be the same,
+as can be verified by differentiation and substitution.
+The most familiar type of dispersion is frequency dispersion,
+i.e. different frequencies travel at different speeds.
+Later in this section it will be shown
+that the familiar (15$^\circ$, 45$^\circ$, etc.)
+extrapolation equations do not exhibit frequency dispersion.
+That is, as functions of  $ \omega $  and angle  $ k_x / \omega $, the
+velocities in these equations do not depend on  $ \omega $.
+In other words,
+the elliptical and heart shapes in Figure~\ref{fig:anisoxz} are not
+frequency-dependent.
+\par
+An interesting aspect of anisotropy dispersion is that energy appears to
+be going in one direction when it is really going in another.
+An exaggerated instance of this occurs
+when the group velocity has a downward component
+and the phase velocity has an upward component.
+Figure~\ref{fig:group15},
+depicting the dispersion relation of the 45$^\circ$
+extrapolation equation, shows an example.
+A slowness vector, which is in the direction of the
+wavefront normal, has been selected
+by drawing an arrow from the origin to the dispersion curve.
+The corresponding direction of group velocity may now be determined
+graphically by noting that group velocity is defined by 
+the gradient operator in equation (\ref{eqn:2p1b}).
+Think of  $ \omega $  as the height of a hill from which  $ k_z $  points
+south and  $ k_x $  points east.
+Then the dispersion relation is a contour of constant altitude.
+Different numerical values of frequency
+result from drawing Figure~\ref{fig:group15} to different scales.
+The group velocity, in the direction of the gradient,
+is perpendicular to the contours of constant  $ \omega $.
+\activeplot{group15}{height=2.3in}{NR}{
+	Dispersion relation for downgoing extrapolation equation
+	showing group velocity vector and slowness vector. (Rothman)
+	}
+\par
+The anisotropy-dispersion phenomenon
+can be most clearly recognized in a movie,
+although it can be understood on a single frame,
+as in Figure~\ref{fig:prism}.
+The line drawing interprets energy flow from the top,
+through the prism, reflecting at the 45$^\circ$ angle,
+reflecting from the side of the frame,
+and finally entering an area of the figure that is sufficiently
+large and uncluttered for the phase fronts to be recognizable
+as energy apparently propagating upward but really propagating downward.
+\par
+\activeplot{prism}{width=6in}{NR}{
+	Plane waves of four different frequencies propagating through
+	a right, 45$^\circ$ prism.
+	Left is the wavefield.
+	Right is a ray interpretation
+	that illustrates different directions of energy and wavefront normal.
+	(Estevez)
+	}
+\par
+That neither energy nor information can propagate upward
+in Figure~\ref{fig:prism}
+should be obvious when you consider
+the program that calculates the wavefield.
+The program does not have the entire frame in memory; it produces one
+horizontal strip at a time from the strip just above.
+Thus the movie's phase fronts, which appear to be moving upward, seem curious.
+Theoretically, wave extrapolation
+using the 45$^\circ$ equation is not expected to handle angles to 90$^\circ$.
+Yet the example in Figure~\ref{fig:prism}
+shows that these extreme cases are indeed handled,
+although in a somewhat perverted way.
+\activeplot{overthrust}{height=2.8in}{NR}{
+	Ray reflected from the underside of an overthrust.
+	}
+\par
+I once saw a similar circumstance on reflection seismic data
+from a geologically overthrusted area.
+The data could not be made available to me at the time,
+and by now is probably long lost in the owner's files, so
+I can only offer the line drawing in Figure~\ref{fig:overthrust},
+which is from memory.
+The increasing velocity with depth causes the ray to bend upward
+and reflect from the underside of the overthrust.  
+To see what is happening in the wave equation, it is helpful
+to draw the dispersion curve at two different velocities,
+as in Figure~\ref{fig:disper2z}.
+\activeplot{disper2z}{height=2.4in}{NR}{
+	Dispersion curve at two different
+	velocities,  $ v_{\rm fast} $  and  $ v_{\rm slow} $.
+	}
+\par
+Downward continuation of a bit of energy
+with some particular stepout  $ dt/dx  =  k_x / \omega $  begins
+at an ordinary angle on the near-surface, slow-velocity dispersion curve.
+But as deeper velocity material is encountered, that same stepout
+implies a negative phase velocity.
+Although the thrust angle is unlikely to be quantitatively correct,
+the general picture is appropriate.
+It is like Figure~\ref{fig:prism}.
+
+\subsection{Analyzing errors of migration}
+\par
+A dipping reflector that is flat and regular can be analyzed in its entirety
+using the phase velocity concept.
+The group velocity concept is required only when more than one angle
+is simultaneously present.
+This simultaneity occurs with the point scatterer response.
+It also occurs when there is
+variable reflection amplitude along a dipping bed.
+The group velocity is needed because representation of
+either a curved event or an
+amplitude anomaly requires a range of plane-wave angles.
+Analogously, in time-series analysis 
+the Fourier representation of an amplitude-modulated sinusoid
+requires a bandwidth of sinusoids.
+\par
+Figure~\ref{fig:undermig} depicts a smooth,
+flat, dipping bed that has been undermigrated
+because the  $ \hat k_z $  defined
+by some rational square-root approximation
+or some numerical approximation
+did not match the correct square-root value of  $ k_z $.
+\activesideplot{undermig}{width=2.5in}{NR}{
+	Undermigrated dipping reflector.
+	}
+\par
+The error in Figure~\ref{fig:undermig} is entirely a time-shift error.
+Since the reflection coefficient is constant along the reflector,
+no lateral shift error can be recognized.
+The time error may be theoretically determined by
+\begin{equation}
+{dt \over  \  t } \ \ \ \  \approx \ \ \ \  
+{dz \over  \  z } \ \ \ \  \approx \ \ \ \  
+{ \hat k_z \ -\  k_z   \over  k_z }
+\label{eqn:2p2}
+\end{equation}
+For the so-called 15$^\circ$ equation, it turns out that about a 
+half-percent phase error is made at 25$^\circ$.
+\par
+Next, the error in the collapse of a hyperbola will be determined.
+Figure~\ref{fig:aniso}0 depicts the downward continuation of a hyperbola.
+For clarity, the downward continuation was not taken all the way to the focus.
+Select a ray of some Snell's parameter  $p = dt/dx$  by 
+choosing some slope  $p$.
+Imagine a tangent line segment of slope  $p$  to each of the hyperboloids.
+If there were a little amplitude anomaly
+where the slope is  $p$,
+you would be able to identify it on each of the hyperboloids.
+\par
+\activesideplot{errcollapse}{width=3.4in}{NR}{
+	Error of hyperbola collapse.
+	Note that the actual curve is above the desired curve, but the actual
+	point is below the desired point.
+	}
+\par
+In Figure~\ref{fig:aniso} the amount of time moved is too little;
+likewise, the lateral distance moved is too small.
+In practice,
+errors of the 15$^\circ$ equation with  $r_{0\,=\,1}$
+are sometimes compensated
+by an increase in either  $z$  or  $v$  of about 6\%.
+The amounts of the errors may be calculated from
+\begin{eqnarray}
+{ \Delta t  \over \  t} \ \  \ \ &=&\ \  \ \ 
+{ { \partial \    \over  \partial \omega } \   ( \hat k_z \ -\  k_z )  
+\over  { \partial \    \over  \partial \omega } \  k_z } 
+\label{eqn:2p3a}
+\\
+{ \Delta x   \over  \  x } \ \  \ \ &=&\ \  \ \ 
+{ { \partial \  \    \over  \partial k_x } \   ( \hat k_z \ -\  k_z )  
+\over  { \partial \  \    \over  \partial k_x } \  k_z }
+\label{eqn:2p3b}
+\end{eqnarray}
+\par\noindent
+where  $ k_z $  is taken to be a function of  $ \omega $  and
+$ k_x $.  It turns out that for the 15$^\circ$ equation, about a
+half-percent group velocity error occurs at 20$^\circ$.
+Thus the group velocity error is generally worse than the phase
+velocity error.
+\subsection{Derivation of group velocity equation}
+\par
+An impulse function at the origin in  $(x,z)$-space
+is a superposition of Fourier components:
+\begin{equation}
+\int \int \  e^{ +\,i\,k_x x \ +\  i\,k_z z }
+\  dk_x \  dk_z
+\label{eqn:2p4}
+\end{equation}
+Physics (and perhaps numerical analysis) leads to a dispersion relation
+that is a functional relation
+between  $\omega$, $k_x$, and $ k_z $,
+say,  $ \omega ( k_x , k_z )$.  
+The most common example of such a dispersion relation
+is the scalar wave
+equation  $ \omega^2 = v^2 \, ( k_x^2 \ +\  k_z^2 )$.
+The solution to the equation is
+\begin{equation}
+e^{ -\,i\, \omega t \ +\  i\, k_x x \ +\  i\, k_z z }
+\label{eqn:2p5}
+\end{equation}
+Integrating (\ref{eqn:2p5}) over $ (k_x , k_z ) $ produces a monochromatic
+time function that at  $t = 0$  is an impulse at  $(x,z) = (0,0)$.
+This expression at some very large time  $t$  is
+\begin{equation}
+\int \int \  e^{ -\,i\,t\, [ \omega (k_x , k_z ) \ -\  k_x
+ \  x / t \ -\  k_z \  z / t ] } \  dk_x \  dk_z
+\label{eqn:2p6}
+\end{equation}
+At  $t$  very large, the integrand is a
+very rapidly oscillating function
+of unit magnitude.
+Thus the integral will be nearly zero unless the quantity
+in square brackets is found to be
+nearly independent of  $k_x $  and  $k_z $  for some sizable area
+in  $ (k_x , k_z )$-space.  
+Such a flat spot can be found in the same way that the maximum
+or minimum of any two dimensional function is found,
+by setting derivatives equal to zero.
+This analytical approach is known as the stationary phase method.
+It gives
+%{\nobreak
+\begin{eqnarray}
+0 \ \ \ \ &=&\ \ \ \  { \partial \  \    \over  \partial k_x } \   [\ \ \ \ \ ]
+\  \eq \  { \partial \omega \    \over  \partial k_x } \ \ -\  {x \over t }
+\label{eqn:2p7a}
+\\
+0 \ \ \ \ &=&\ \ \ \  { \partial \  \    \over  \partial k_z } \  [\ \ \ \ \ ]
+\  \eq \  { \partial \omega \    \over  \partial k_z } \ -\  {z \over t }
+\label{eqn:2p7b}
+\end{eqnarray}
+%}
+So, in conclusion, at time  $t$  the disturbances will be located at
+\begin{equation}
+(x,z) \  \eq \  t \  \left( { \partial \omega \    \over  \partial k_x } \ ,\ 
+{ \partial \omega \    \over  \partial k_z } \, \right)
+\label{eqn:2p8}
+\end{equation}
+which justifies the definition of group velocity.
+\par
+Now let us see how the left side of 
+Figure~\ref{fig:anisoxz} was calculated.
+The 15$^\circ$ dispersion relation was solved for  $\omega$  and
+inserted into (\ref{eqn:2p8}).
+The resulting  $(x,z)$  turned out to be a function of  $k_x / \omega$.
+Trying all possible values of  $k_x / \omega$  gave the curve.
+\subsection{Derivation of energy migration equation}
+\par
+Energy migration in  $(x,t)$-space is analyzed in a fashion similar
+to the way the group velocity was derived.
+Take depth to be large in the integral
+\begin{equation}
+\int \int \  e^{ i\,z\, [ k_z ( \omega , k_x ) \ -\  \omega \  t / z \ +\ 
+k_x \  x / z ] } \  d \omega \  dk_x
+\label{eqn:2p9}
+\end{equation}
+The result is that the energy goes to
+\begin{equation}
+(x,t) \  \eq \  z \  \left( \, { - \  { \partial k_z   \over  \partial k_x } \ ,\ 
+{ \partial k_z   \over  \partial \omega \  } } \, \right)
+\label{eqn:2p10}
+\end{equation}
+This justifies our previous assertion
+that (\ref{eqn:2p3a}) and (\ref{eqn:2p3b}) can be used to analyze
+energy propagation errors.
+Equation (\ref{eqn:2p10}) was also used
+to calculate the curve in Figure~\ref{fig:anisoxt}.
+The validity of the stationary phase concept
+is confirmed by Figure~\ref{fig:aniso45},
+which was produced using inverse Fourier transformation.
+\activesideplot{aniso45}{height=3.3in}{ER}{
+	Impulse response of the 45$^\circ$ wave-extrapolation equation.
+	The arrival before  $t_0$  is a wraparound.
+	}
+
+\subsection{Extrapolation equations are not frequency-dispersive.}
+\par
+To prove that the familiar 15$^\circ$, 45$^\circ$, etc. wave extrapolators
+are not frequency-dispersive, recall from chapter \ref{omk/paper:omk} that
+the dispersion relations all have the
+form  $k_z / \omega  =  f( k_x / \omega )$,  where  $f$  is
+a semicircle approximation, say, 15$^\circ$ or 45$^\circ$.
+No dispersion relation of this form can be frequency-dispersive.
+Performing the derivatives required by (\ref{eqn:2p10}), you see that while the
+$(x,t)$-coordinates of a wavefront depend on the dip angle
+through the parameter  $v k_x / \omega$, they
+do not depend explicitly on  $\omega$.
+So any frequency dispersion observed in practice does
+not arise from a 15$^\circ$ or 45$^\circ$ approximation.
+
+\section{FREQUENCY DISPERSION IN WAVE-MIGRATION}
+\par
+Frequency dispersion results from different frequencies propagating
+at different speeds.
+The physical phenomenon of frequency dispersion is rarely heard in daily life,
+although many readers may have heard it while ice skating on lakes and rivers.
+Elastic waves caused by cracking ice propagate dispersively,
+causing pops to change into percussive notes.
+Frequency dispersion is generally observable on seismic waves that propagate
+along the earth's surface
+but frequency dispersion is hardly ever perceptible
+on internally reflected waves.
+In seismic data processing,
+frequency dispersion is a nuisance and an embarrassment to process designers.
+It arises mainly with the finite differencing method
+because differential operators and difference operators
+do not coincide at high frequencies.
+Frequency dispersion can always be suppressed by sampling more densely,
+and it is the job of the production analyst to see that this is done.
+Figure~\ref{fig:freqdisp} depicts some dispersed pulses.
+\activesideplot{freqdisp}{height=1.6in}{NR}{
+	(a) A pulse. (b) A pulse slightly dispersed as by the physical
+	dissipation of high frequencies.
+	(c) A pulse with a substantial amount of frequency dispersion,
+	such as could result from careless data processing.
+	}
+\par
+Frequency dispersion caused by data processing can be a useful warning
+that the data is in danger of being aliased.
+Frequency-domain methods do not depend on difference operators, so
+they have the advantage of not showing dispersion.
+The penalties that go along with this advantage are
+(1) limitation to constant material properties,
+(2) wraparound, and
+(3) the occurrence of spatial aliasing without the warning of dispersion.
+\activeplot{taner}{height=8.5in}{NR}{
+	Conquering frequency dispersion.
+	(Taner and Koehler, distributed by Seiscom Delta Inc.)
+	}
+\par
+Figure~\ref{fig:taner} shows an example
+of frequency dispersion in migrated data.
+At the top of the figure is a CDP stack.
+In the middle is the data after processing with no
+attempt to control frequency dispersion.
+The worst dispersion is near shot point 200 at 4 seconds.
+The bottom shows the data after reprocessing
+with greater attention to dispersion.
+
+\subsection{Spatial aliasing various space axes}
+\par
+Aliasing can occur on the axes of time, depth, geophone, shot, midpoint,
+offset, or crossline.
+In practice, aliasing is the worst on the horizontal space axes.
+Figure~\ref{fig:kxalias} provides an illustration.
+Looking at that figure,
+you get confused about whether the dip is to the left or right.
+Mathematical analysis has the same difficulty.
+The dispersion relation of the wave equation enables us to compute the
+vertical spatial frequency  $ k_z $  from the temporal frequency  $ \omega $,
+the velocity  $v$,  and the horizontal spatial frequency  $ k_x $  using the
+semicircle relation  $ k_z ( \omega , k_x )  =  $
+$\sqrt { \omega^2 / v^2 \ -\  k_x^2 }$.
+Sampling on the  $x$-axis sets an upper limit on  $ k_x $  equal
+to the Nyquist frequency  $ \pi / \Delta x $.
+Both frequency-domain methods and finite-difference methods
+treat higher frequencies
+as though they were folded back at the Nyquist frequency.
+Thus the semicircle dispersion relation is
+replicated above the Nyquist frequency,
+as shown in Figure~\ref{fig:kxalias}.
+\activesideplot{kxalias}{width=3.4in}{NR}{
+	The effective dispersion relation of the wave equation when
+	the horizontal axis is sampled.
+	Frequencies are given for typical zero-offset migration.
+	}
+\par
+The problem of spatial aliasing begins when two circles touch each other,
+as shown at 20 Hz in Figure~\ref{fig:kxalias}.
+This occurs when a half-wavelength  $v/2f$  equals
+the spatial sample interval  $\Delta x$.
+The exploding-reflector model implies that the 
+velocity to use is half the rock velocity.
+Thus the aliasing problem is avoided if 
+$2 f \Delta x<  {1\over 2}\  v_{\rm rock}$.
+For a rock velocity equal to 2 km/sec, the safe frequencies
+are listed in the table below:
+\begin{center}
+\begin{tabular}{|c|c|c|}  \hline   & &  \\
+ &\ $\triangle x$\ & {\rm safe frequency}  \\
+& &  \\   \hline  & &  \\
+{\rm standard} & {\rm 25m} & $<20 $Hz  \\
+& &  \\   \hline  & &  \\
+{\rm reconnaissance} & {\rm 50m} & $<10 $Hz \\
+& &  \\   \hline  & &  \\
+{\rm 3-D cross line} & {\rm 100m} & $<5 $Hz \\
+& &  \\   \hline
+\end{tabular}
+\end{center}
+\par
+Another view of the spatial aliasing problem is that steeply dipping waves
+are suppressed by the geophone group.
+(This disregards shot-space aliasing).
+From this standpoint the limit
+past which spatial aliasing begins should be thought
+of in terms of angles at which energy is missing from the data.
+Taking the ray angle to be 30$^\circ$ instead of 90$^\circ$ doubles
+horizontal wavelengths.
+Thus, for 30$^\circ$ and a rock velocity of 2 km/sec,
+to ensure safety from aliasing,
+frequencies should be in the ranges listed below:
+\begin{center}
+\begin{tabular}{|c|c|c|}  \hline & &  \\
+ &\ $\triangle x$\ & {\rm safe frequency} \\
+& &  \\   \hline  & &  \\
+{\rm standard} & {\rm 25m} & $<40 $Hz  \\
+& &  \\   \hline  & &  \\
+{\rm reconnaissance} & {\rm 50m} & $<20 $Hz \\
+& &  \\   \hline  & &  \\
+{\rm 3-D cross line} & {\rm 100m} & $<10 $Hz \\
+& &  \\   \hline
+\end{tabular}
+\end{center}
+\par
+Because data usually has good signal above 40 Hz,
+wide-angle processing is often frustrated by spatial aliasing.
+\par
+The problem of spatial aliasing usually overshadows the difference between
+the 15$^\circ$ and the 90$^\circ$ equations.
+Aliased energy does not move between hyperbola flanks and the apex.
+Aliased energy tends to stay in place.
+This is illustrated on Figure~\ref{fig:fdvrso} which shows
+a 90$^\circ$ hyperbola and a 15$^\circ$ hyperboloid
+from a finite difference equation.
+Overall, there is little difference.
+Look at the amplitude of the hyperbolic arrival.
+It is dropping off faster than predicted by spherical spreading and
+the obliquity function.
+This is because the dispersion curve semicircles overlap one another.
+There can be no angles of propagation beyond
+that which aliases  $x$.
+Since waves can't go so steeply, they don't.
+The pulse doesn't spread properly.
+\par
+\activeplot{fdvrso}{height=3.4in}{ER}{
+	One second of synthetic hyperbolas with  $\Delta t =  4\ $ms,
+	$\Delta x  =  25\ $meters, and velocity 2 km/sec.
+	Fourier domain 90$^\circ$ hyperbola (top)
+	and 15$^\circ$ finite difference hyperboloid
+	(bottom).
+	}
+\subsection{Second space derivatives}
+\par
+The defining equation for a second
+{\em  difference}
+operator is
+\begin{equation}
+{ \delta^2 \    \over  \delta x^2 } \  P  \eq 
+{P(x\ +\ \Delta x)\ -\ 2P(x)\ +\ P(x\ -\ \Delta x) \over ( \Delta x )^2 } 
+\label{eqn:3p1}
+\end{equation}
+The second
+{\em  derivative}
+operator is defined by taking the limit
+\begin{equation}
+{\partial^2 \over  \partial x^2} \  P \ \  
+\matrix{\ \  \cr  = \cr \lim \ \Delta x \to 0}\ \ {\delta^2\over \delta x^2}\ P
+\label{eqn:3p2}
+\end{equation}
+Many different definitions can all go to the same limit
+as  $ \Delta x $  goes to zero.
+The problem is to find an expression that is accurate when  $ \Delta x $  is
+larger than zero and, on a practical level,
+is not too complicated.
+Our first objective is to see how the accuracy of 
+equation (\ref{eqn:3p1}) can be evaluated quantitatively.
+Second, we will look at an expression that is slightly more complicated
+than (\ref{eqn:3p1}) but much more accurate.
+\par
+The basic method of analysis we will use is Fourier transformation.
+Take the derivatives of
+the complex exponential  $ P  =  P_0 \  \exp \  ( i k x ) $  and
+look at any errors as functions of the spatial frequency  $k$.
+For the second derivative,
+\begin{equation}
+{ \partial^2 \    \over  \partial x^2 } \  P
+ \eq  -\, k^2 \,P
+\label{eqn:3p3}
+\end{equation}
+Define  $ \hat k $  by an expression analogous to the difference
+operator:
+\begin{equation}
+{ \delta^2 \    \over  \delta x^2 }
+\  P
+ \eq  -\, \hat k^{2\,} P
+\label{eqn:3p4}
+\end{equation}
+Ideally  $ \hat k $  would equal $k$.
+Inserting
+the complex exponential $ P =P_0 \ \exp \ ( i k x ) $ into (\ref{eqn:3p1}),
+we see that the definition (\ref{eqn:3p4})
+gives an expression for $\hat k $ in terms of $k$:
+\begin{equation}
+- \hat k^2 P  \eq  {P_0 \over  \Delta x^2 } \ 
+\left[ \ e^{ik(x+\Delta x)}\ -\ 2\,e^{ikx} + e^{ik( x - \Delta x )} \right]
+\label{eqn:3p5a}
+\end{equation}
+\begin{equation}
+-\ { \delta^2 \    \over  \delta x^2 }
+ \eq 
+\hat k^2  \eq  {2 \over  \Delta x^2 } \ 
+[ 1 \ -\  \cos (k \Delta x ) ]
+\label{eqn:3p5b}
+\end{equation}
+It is a straightforward matter
+to make plots of $ \hat k \Delta x $
+versus $ k \Delta x $ from (\ref{eqn:3p5b}).
+The half-angle trig formula allows us to take an
+analytic square root of (\ref{eqn:3p5b}), which is
+\begin{equation}
+{\hat k \, \Delta x  \over 2 } \eq   \sin \  { k \, \Delta x   \over 2 }
+\label{eqn:3p5c}
+\end{equation}
+Series expansion shows that for low frequencies  $ \hat k $  is
+a good approximation to  $k$.
+At the Nyquist frequency,
+defined by  $ k   \Delta x  =  \pi $,
+the approximation  $ \hat k   \Delta x   =  2 $
+is a poor approximation to  $ \pi $.
+\subsection{The 1/6 trick}
+\par
+Increased absolute accuracy may always be purchased by reducing  $ \Delta x $.
+Increased accuracy relative to the Nyquist frequency
+may be purchased at a cost of computer time and analytical clumsiness by
+adding higher-order terms, say,
+\begin{equation}
+{ \partial^2 \    \over  \partial x^2 } \ \ \  \approx \ \ \  { \delta^2 \   
+\over  \delta x^2 } \ -\  { \Delta x^2   \over 12 }\  { \delta^4 \   
+\over  \delta x^4 } \ +\  \ \hbox{etc.}
+\label{eqn:3p6}
+\end{equation}
+As $ \Delta x $ tends to zero (\ref{eqn:3p6}) tends to the basic definitions
+(\ref{eqn:3p1}) and (\ref{eqn:3p2}).
+Coefficients like the 1/12 in (\ref{eqn:3p6})
+may be determined by the Taylor-series
+method if great accuracy is desired at small  $k$.
+Or somewhat different coefficients may be determined by curve-fitting
+techniques if accuracy is desired over some range of  $k$.
+In practice (\ref{eqn:3p6}) is hardly ever used, because there is a less
+obvious expression that offers much more accuracy at less cost!
+The idea is indicated by
+\begin{equation}
+{ \partial^2 \    \over  \partial x^2 } \ \ \  \approx \ \ \ 
+{ { \delta^2 \    \over  \delta x^2 }   \over  1 \ +\  b \, { \Delta x^2 }
+  { \delta^2 \    \over  \delta x^2 } }
+\label{eqn:3p7a}
+\end{equation}
+where  $b$  is an adjustable constant.
+The accuracy of (\ref{eqn:3p7a}) may be numerically evaluated
+by substituting from (\ref{eqn:3p5b}) to get
+\begin{equation}
+\left( \  { \hat k  \, \Delta x   \over 2 }\  \right)^2  \eq 
+{\sin^2 \ {k\,\Delta x\over 2} \over 1\ -\  b\,4\ \sin^2\ {k\,\Delta x\over 2}}
+\label{eqn:3p7b}
+\end{equation}
+The square root of (\ref{eqn:3p7b})
+is plotted in Figure~\ref{fig:sixth} for a value of $b = 1/6$.
+\activeplot{sixth}{height=2.5in}{NR}{
+	Accuracy of the second-derivative representation
+	equation \protect(\ref{eqn:3p7a})
+	and      \protect(\ref{eqn:3p7b})
+	(for $b=1/6$) as a function of spatial wavenumber.
+	The sign of the square root of \protect(\ref{eqn:3p7b})
+	was chosen to agree with  $k$
+	in the range  $ - \pi $  to  $ \pi $  and to be 
+	periodic outside the range. (Hale)
+	}
+\par
+Taking $b$ in (\ref{eqn:3p7a}) and (\ref{eqn:3p7b}) to be 1/12, then 
+(\ref{eqn:3p7a}), (\ref{eqn:3p7b}) and (\ref{eqn:3p6}) would agree
+to second order in  $ \Delta x $.
+The 1/12 comes from series expansion, but the 1/6 fits over a
+wider range and is a value in common use.
+Francis Muir has pointed out
+that the value  $ 1/4  -  1/ \pi^2  \  \approx $ $ 1/6.726 $  gives an
+{\em  exact} 
+fit at the Nyquist frequency and an accurate fit over all lower frequencies!
+Few explorationists consider the remaining
+accuracy deficiency of (\ref{eqn:3p7a}) and (\ref{eqn:3p7b})
+to be sufficient to warrant interpolation
+of field-recorded values.
+Figure~\ref{fig:sixth5} compares hyperbolas for various values of $b$.
+Observe in Figure~\ref{fig:sixth5} that the longest wavelengths
+travel at the same speed regardless of  $b$.
+The time axis in Figure~\ref{fig:sixth5} is only 256 points long,
+whereas in practice it would be a thousand or more.
+So Figure~\ref{fig:sixth5} exaggerates the frequency dispersion
+attributable in practice to finite differencing the $x$-axis.
+\activeplot{sixth5}{height=8.5in}{ER}{
+	Hyperbolas for  $b\ =\ 0 , 1/12 , 1/6.726 , 1/6 , 1/5$.
+	}
+\par
+Let us be sure it is clear how (\ref{eqn:3p7a}) and (\ref{eqn:3p7b}) are put
+into use.
+Take  $b = 1/6$.
+The simplest prototype equation is the heat-flow equation:
+\begin{equation}
+{ { \partial \    \over  \partial t } } \  q
+ \eq 
+{ \partial^2 \    \over  \partial x^2 } \  q
+\ \ \  \approx \ \ \ 
+{  { \delta^2 \    \over  \delta x^2 }   
+\over  1 \ +\  { \Delta x^2   \over 6 }\ \ 
+{  { \delta^2 \    \over  \delta x^2 }  }
+} \ \  q
+\label{eqn:3p8}
+\end{equation}
+Multiply through the denominator:
+\begin{equation}
+\left(
+1 \ +\  { \Delta x^2   \over 6 }\ 
+{  { \delta^2 \    \over  \delta x^2 }  } \ 
+\right) { \partial \    \over  \partial t } \  q \ \ \  \approx \ \ \
+\delta_{xx} \  q
+\label{eqn:3p9}
+\end{equation}
+\subsection{Time and depth derivatives---the bilinear transform}
+\par
+You might be inclined to think a second derivative is a
+second derivative and that there is no mathematical reason to do 
+time derivatives differently than space derivatives.
+This is not the case.
+A hint of disparity 
+between  $t$  and  $x$  derivatives comes from boundary conditions.
+With time derivatives
+(and often with the depth $z$ derivative)
+we must consider causality---which
+means the future is determined solely from the present and past.
+Appropriate boundary conditions on the time axis
+are initial conditions---the function (and perhaps some derivatives)
+is specified at
+{\em  one}
+point, the initial point in time.
+For depth  $z$  that special point is the earth's surface at  $z=0$.
+But lateral space derivatives are different:
+they require boundary conditions at two widely separated points,
+usually at the left and right sides of the volume.
+\par
+The differential equation
+\begin{equation}
+{dq \over dz } \eq   \,i\,{ {k }_z ( \omega , k_x ) } \,q
+\label{eqn:3p10}
+\end{equation}
+is associated with the very definition of  ${k_z }$.
+The analogous difference equation will define  ${\hat k}_z$:
+\begin{equation}
+{ q_{{z} + \Delta z}  \ -\  q_z   \over  \Delta z }
+ \eq   \,i\, {\hat k}_z \ 
+{ q_{{z} + \Delta z}  \ +\  q_z   \over 2 }
+\label{eqn:3p11}
+\end{equation}
+Inserting the 
+solution of (\ref{eqn:3p10})
+$q = q_0   \exp ( i {k_z } z )$ into (\ref{eqn:3p11}) gives
+us the relation between the desired  $k_z$  and the actual  $\hat k_z$.
+\begin{equation}
+\,i\, {\hat k}_z \, \Delta z  \eq 
+2 \ 
+{  e^{ i {k_z } \, \Delta z } \ -\  1  
+\over   e^{ i {k_z } \, \Delta z } \ +\  1}
+ \eq  2 \ 
+{ e^{ i {k_z } \, \Delta z /2 } \ -\  e^{ -i {k_z } \, \Delta z /2 }  
+\over  e^{ i {k_z } \, \Delta z /2 } \ +\  e^{{-} i {k_z } \, \Delta z /2 } }
+\label{eqn:3p12}
+\end{equation}
+This equation is known as the bilinear transform.
+\begin{eqnarray}
+\,i\, {\hat k}_z \, \Delta z \ \ \ &=&\ \ \ 
+2 \, i \  { \sin  \, {k_z } \, \Delta z / 2    \over
+\cos  \, {k_z } \, \Delta z / 2  }
+\label{eqn:3p13}
+\\
+   { {\hat k}_z \, \Delta z   \over 2 }\ \ \ &=&\ \ \ 
+\tan \, { {k_z } \, \Delta z   \over 2 }
+\label{eqn:3p14}
+\end{eqnarray}
+\par
+Equation (\ref{eqn:3p14}) gives the accuracy of
+first derivatives obtained using the Crank-Nicolson method.
+Recall the migration differencing schemes in chapter \ref{txz/paper:txz}.
+We did the time differencing in the same way that we did the depth
+differencing.
+So the same accuracy limitation must apply, namely,
+\begin{equation}
+  { \hat \omega \, \Delta t   \over 2 } \eq 
+ \tan \, { \omega \, \Delta t   \over 2 }
+\label{eqn:3p15}
+\end{equation}
+Series expansion shows
+that  $ \hat \omega$  goes to  $ \omega $  as  $ \Delta t $  goes to zero.
+Relative errors in  $ \omega $  at  (4, 10, and 20) points per wavelength
+are (30\%, 3\%, and 1\%).
+These errors are quite large,
+calling for either a choice
+of small $ \Delta t $ or a more accurate method than (\ref{eqn:3p14}).
+\par
+The bad news is that there does not seem to exist a representation of causal
+differentiation that is any more accurate than the Crank-Nicolson 
+representation.
+There is nothing like the 1/6 trick.
+Thus the sample intervals of  $ \Delta z $  and  $\Delta t$  must be reduced
+considerably from the Nyquist criterion.
+The practical picture may not be as bleak as the one I am painting.
+Many people are pleased with both the speed and accuracy of time-domain
+migrations at  $ \Delta t  =  4 $ milliseconds.
+\par
+Stolt's classic paper [1978]
+besides introducing the fast Fourier transform migration method,
+points out that more accuracy can be achieved
+when the requirement of causality is dropped.
+Stolt shows how dropping causality at the known depth level
+while retaining it at the next level allows stable finite differencing.
+With the depth $z$-axis we are stuck with causal derivatives,
+although Fourier methods could be used for discrete layers.
+The depth axis is not so troublesome as
+the  $x$-  and  $t$-axes, however, because it affects computer time only,
+not data storage.
+\par
+Finite difference solutions don't just approximate the frequency---what
+they really do is to approximate  $\exp  i k_z \Delta z$.
+Solve (\ref{eqn:3p11}) for the unknown.
+\begin{equation}
+{q_{{z} + \Delta z}  }
+ \eq 
+\left(
+{1 \ +\  i\, {\hat k}_z { \Delta z } / 2  
+\over 1 \ -\  i\, {\hat k}_z { \Delta z } / 2 }
+\right)
+\ {q_z }
+\label{eqn:3p16}
+\end{equation}
+So for  $N_z$  layers in depth  $z  =  N   \Delta z$  we
+have the approximation
+\begin{equation}
+e^{ i k_z N \Delta z }
+\ \ \  \approx \ \ \ 
+\left(
+{1 \ +\  i\, {\hat k}_z { \Delta z } / 2  
+\over 1 \ -\  i\, {\hat k}_z { \Delta z } / 2 }
+\right)^N
+\label{eqn:3p17}
+\end{equation}
+which will be of later use
+for Fourier domain simulations of finite difference programs.
+Such simulations
+enable us to compare the accuracy
+of various migration methods.
+
+\section{ACCURACY---THE CONTRACTOR'S VIEW}
+\par
+A chain is no stronger than its weakest link.
+Economy dictates that all the links should be equally strong.
+Many broad questions merit study
+such as the errors associated with velocity uncertainty and 
+with migration after, rather than before, stack.
+Having read this far,
+you are now qualified to attack these broad questions.
+Now we will narrow our focus
+and examine only the errors in downward continuation
+that result from familiar data processing approximations.
+\par
+In the construction of a production program for wave-equation migration,
+weakness arises from approximations made in many different places.
+Economy dictates that funds to purchase accuracy should be
+distributed where they will do the most good.
+Geophysical contractors naturally become experts
+on accuracy/cost trade-offs in the migration of stacked data.
+Contractors will use the equations and program gathered below
+to obtain best results for the lowest cost.
+Users of reflection data are interested
+in learning to recognize imperfect migrations,
+so they may want to use the program
+to see the effect of various shortcuts.
+\par
+In preparation for a big production job
+there are two general approaches to examining accuracy.
+The first approach,
+which gives the best insight into qualitative phenomena,
+is to make synthetic hyperbolas by the various methods.
+The synthetic hyperboloids can be be compared to the data at hand
+with a video movie system or by plotting on transparent paper.
+In the second approach
+you compute travel times of hyperboloids or spheroids
+of waves of different stepouts and frequencies for different mesh sizes, etc.
+Then an optimization program can be run to minimize the average error over
+the important range of parameters.
+\par
+It is not necessary to write
+a time domain 45$^\circ$ finite difference migration program
+to see what its synthetic hyperboloids would look like.
+We can simply express all the formulas in the $( \omega , k_x )$-domain
+and then do an inverse two-dimensional Fourier transformation.
+To facilitate comparisons between the many migration methods
+we will gather equations from different parts of the book
+in the order that they are needed.
+Then I'll present the program
+that makes the diffraction hyperbolas for many methods.
+Using the same equations you can compute travel times and solve
+the optimization problem as you wish.
+\subsection{Lateral derivatives}
+\par
+First,  $k_x$  will range over  $\pm \pi / \Delta x$.
+If the $x$-axis is going to be handled by finite differencing
+then we will need equation (\ref{eqn:3p7b}):
+$$
+\left( \  { \hat k  \, \Delta x   \over 2 }\  \right)^2  \eq 
+{\sin^2\ {k\,\Delta x\over 2} \over 1
+\ -\  b \, 4 \  \sin^2 \  { k \, \Delta x   \over 2 }}
+$$
+So if the $x$-axis is going to be handled by finite differencing then
+subsequent reference to  $k_x$  should be replaced by  ${\hat k}_x$.
+The finite differencing introduces the free parameter  $b$.
+Likewise, you could also scale the whole expression
+by an adjustable parameter near unity.
+Also,  $\Delta x$  isn't necessarily fixed by the data collection.
+You could always interpolate the data before processing.
+A finite-difference method using interpolated data could be mandated
+by enough lateral velocity variation.
+
+\subsection{Viscosity and causality}
+\par
+The frequency  $\omega$  will range over  $\pm \pi / \Delta t$.
+If the $t$-axis is going to be handled by finite differencing
+then we will need the  $Z$-transform variable equation (\ref{eqn:6p2})
+\begin{equation}
+Z  \eq  e^{{i} \, \omega \, \Delta t}
+\label{eqn:6p2}
+\end{equation}
+and the causal derivative (\ref{eqn:6p29})
+\begin{equation}
+- \, i \hat \omega  \eq 
+{ {2 \over  \Delta t } \  { 1 \ -\  \rho Z   \over  1 \ +\  \rho Z } }
+\ \ \ \ \ \ \ \ \ \ \ \ \ -1 \ << \  \rho \ < \  1 
+\label{eqn:6p29}
+\end{equation}
+The data can be subsampled or supersampled before processing,
+so  $\Delta t$  is an adjustable parameter.
+The causality parameter  $\rho$  should be
+a small amount less than unity,
+say  $\rho=1-\epsilon$  where  $\epsilon > 0$  is an adjustable parameter.
+You may want to introduce  $\rho$   even if you are migrating
+in the frequency domain because it reduces wraparound
+in the time domain---it is a kind of viscosity.
+The  $\epsilon$  should be about inverse to the data length,
+say  $1 / N_t $  where  $N_t$  is the number of points on the time axis.
+(Because I made many plots of synthetic hyperbolas with square root gain,
+$\gamma =1/2$, time wraparounds were larger than life.
+So I had the program default to  $\epsilon$  four times larger).
+If you like to adjust free parameters,
+you could separately adjust numerator and denominator values of  $\rho$.
+Subsequently, I'll distinguish between  $\omega$  and  $\hat \omega $,
+but you can take  $\hat \omega$  to be  $\omega$  if you don't care to
+introduce causality.
+
+\subsection{Retarded Muir recurrence}
+\par
+The  $k_z$  square root may be computed with the square root function
+in your computer or by Muir's expansion.
+For Fourier domain calculations incorporating causality,
+you must use a complex square root function.
+This will also take care of the
+evanescent region automatically---you no longer have the discontinuity
+between evanescent and nonevanescent regions.
+The square root of a complex number is multivalued,
+so you better first check that your computer
+chooses the phase as described in Figure~\ref{fig:kzplane}.
+Mine did.
+But I found that limited numerical accuracy prevented me from
+achieving strict positivity of the real part of the impedance
+until I replaced the expression  $\sqrt{s^2 \,+\, v^2 k^2}\,-\,s$  by
+its algebraic
+equivalent  $v^2 k^2 / ( \sqrt { s^2 \,+\, v^2 k^2} \,+\,s)$.
+\par
+For finite differencing we will need the Muir recurrence.
+Let  $r_0 $  define the cosine of the angle that starts
+the Muir recurrence, often 0$^\circ$ or 45$^\circ$.
+This is another free parameter for optimization.
+This angle is also an angle of exact fit
+for all orders of the recurrence.
+\begin{equation}
+s  \eq  - \, i\, \hat \omega
+\label{eqn:6p29}
+\end{equation}
+Starting from  $R_0 = r_0 \,s$  the Muir recursion is
+equation  (\ref{eqn:6p30}):
+\begin{equation}
+R_{n+1}  \eq  s\ +\  { v^2 \, k_x^2   \over  s \ +\  R_n }
+\label{eqn:6p30}
+\end{equation}
+\par
+For a diffraction program we will be evaluating  $\exp ( -Rz)$.
+Since  $R$ can be proven to have a positive real part,
+the exponential should never grow.
+Finite difference calculations are normally done with retarded time.
+To retard time,  $\exp ( -Rz)$  is expressed as
+\begin{equation}
+e^{ -\,R\,z/v }  \eq  e^{ -\,( R\,-\,s)\,z/v} \ \  e^{ - s\,z/v }
+\label{eqn:7p1}
+\end{equation}
+As discussed earlier in this chapter,
+you probably don't want the time shift of retardation
+to be associated with viscous effects.
+So you will probably want to downward continue instead with
+\begin{equation}
+e^{ -\,[ R( -i \hat \omega ) \,+\, i \hat \omega  ]\,z/v } \ \ 
+e^{ + i \omega\,z/v}
+\label{eqn:7p2}
+\end{equation}
+Notice the signs and distinction of  $\omega$  from  $\hat \omega$.
+\par
+From equation (\ref{eqn:6p30})
+we see that  $R-s$  should have a positive real part.
+I found that numerical roundoff sometimes prevented it.
+So the Muir recurrence was reorganized to incorporate the retardation.
+Let
+\begin{equation}
+R '   \eq  R \ -\  s
+\label{eqn:7p3}
+\end{equation}
+Equation (\ref{eqn:6p30}) becomes
+\begin{equation}
+R ' _{n+1}  \eq  { v^2 \, k_x^2   \over  2\,s \ +\  R ' _n }
+\label{eqn:7p4}
+\end{equation}
+From Muir's rules,
+you can see that $R ' $ will always have a positive real part
+if we start it that way, so we start it from
+\begin{equation}
+{R ' }_1  \eq  { v^2 \,k_x^2   \over  s\, ( 1 \ +\  r_0 ) }
+\label{eqn:7p5}
+\end{equation}
+(Combining (\ref{eqn:7p5}) and (\ref{eqn:7p3})
+gives the same 15$^\circ$ equation as does (\ref{eqn:6p30}).)
+Mathematically (\ref{eqn:7p2}) is identical to
+\begin{equation}
+e^{ - \, R '  \, z/v} \ \  e^{ + i \omega \,z/v }
+\label{eqn:7p6}
+\end{equation}
+but numerically the exponential in (\ref{eqn:7p6}) is assured to decay in $z$.
+\subsection{Stepping in depth}
+\par
+If you are using finite differences on depth,
+or travel-time depth,
+then we have the relation (\ref{eqn:3p14}):
+$$
+   { {\hat k}_z \, \Delta z   \over 2 } \eq 
+\tan \, { {k_z } \, \Delta z   \over 2 }
+$$
+which can be used in  $\exp \, i k_z z$.
+Since dissipation may be present,
+the quantities above may be complex.
+Let  $N_z$  be the number of depth layers,
+generally equal or less than  $N_t$.
+Adapting (\ref{eqn:3p17}) to (\ref{eqn:7p6}) gives
+\begin{equation}
+e^{ - \, R '   \, N \, \Delta z / v }
+\ \ \  \approx \ \ \ 
+\left(
+{1\ -\ R '   \Delta z  / 2 v  
+\over 1\ +\ R '   \Delta z  / 2 v}
+\right)^N
+\label{eqn:7p7}
+\end{equation}
+\subsection{Lightning phase shift migration}
+\par
+Not only can the causality and viscosity features of time domain
+methods be incorporated in the frequency domain,
+but the square roots and complex exponentials of the phase shift method
+can be replaced by complex multiplies and divides.
+First note that the square root expansion need not begin from
+a starting guess or from a lower order iteration.
+It could begin from the square root previously obtained from the
+preceding  $\omega$  or  $k$.
+(I noticed this when an early version of the program had a bug
+that made all my 15$^\circ$ calculations look like 90$^\circ$ calculations)!
+Also, $\Delta z/v$ is necessarily small in the phase shift method
+to accommodate imaging at every time point.
+So the finite differencing form (\ref{eqn:7p7}) is probably as good as
+the complex exponential.
+Why don't you try it?
+\subsection{Final appearances}
+\par
+The output of an impulse-response program always looks awful.
+The main reason is the large area of $( \omega , k_x )$-space
+which is near the Nyquist frequency or above the evanescent cutoff.
+Since we rarely sample data in time as coarsely
+as the Nyquist criterion permits,
+the program below defaults to final filtering with the filter  $(1+Z)/(1-.8Z)$.
+This filter still passes a lot of energy outside the usual bandwidth
+of seismic data.
+Since all land data and most marine data
+do not have the zero frequency component,
+the program contains an option to filter further
+with  $(1-Z)/(1-.8Z)$.
+I haven't displayed anything with this extra filter
+because I wanted this book to show
+all the artifacts you might encounter.
+Furthermore, I deliberately enhanced the visibility of artifacts
+on wiggle-trace, variable-area plots
+by plotting with the nonlinear  $\gamma=1/2$  gain.
+(Perspective hidden-line drawings always have linear gain).
+Since my plots are necessarily about 10 cm square in this book
+and in practice you will look at plots of about a hundred times the area,
+I plotted only one second of travel time.
+\subsection{Program}
+\par
+Many of the figures in the book were made with the program presented here.
+To enable you to reproduce them I am including the complete program.
+The parameter input and data output calls are site dependent,
+but I include them anyway to help clarify the defaults,
+increasing the odds that you can get exactly what I did.
+%\listing{\IEIPROG/\cn/allhyp/allfigs.rs}
+\progdex{allhyp}{synthetic hyperbolas}
+Twenty-two plots displayed in this book were made with this program.
+The output of the program is 2-D Fourier transformed,
+the real part taken, and plotted.
+Different input parameters for the different plots are in the table below.
+\todo{Beware of chapter cross references.}
+\begin{center}
+\begin{tabular}{llp{4.75in}}
+Figure & Default parameter overrides\\
+ \ref{omk/fig:huygens}a & tfilt=0\\   
+ \ref{omk/fig:huygens}b \\   
+ \ref{txz/fig:freqhyp}a \\   
+ \ref{txz/fig:freqhyp}b & $\hat{\omega}$\\   
+ \ref{fig:hypnoise}a & $\hat{\omega}$, $v\,=\,2.0$, xf=.5, xfilt=0\\
+ \ref{fig:hypnoise}b & $\hat{\omega}$, $v\,=\,2.0$, xf=.5\\
+ \ref{fig:hyp15}a & 15$^\circ$\\
+ \ref{fig:hyp15}b & 15$^\circ$, $\epsilon\,=\,1$\\
+ \ref{fig:hyp45}a & 45$^\circ$, tf=.2\\
+ \ref{fig:hyp45}b & 45$^\circ$, tf=.2, $\epsilon\,=\,1$\\
+ \ref{fig:aniso45} & 45$^\circ$, tf=.2, $\hat{\omega}$\\
+ \ref{fig:fdvrso}a & $v$=2.0, 90$^\circ$\\
+ \ref{fig:fdvrso}b & $v$=2.0, 15$^\circ$, $\hat{\omega}$,
+						$\hat{k}_x$, $\hat{k}_z$\\
+ \ref{fig:sixth5}a & ${\hat{k}}_x$, $\hat{\omega}$, $b^{-1}$=1000000.\\
+ \ref{fig:sixth5}b & ${\hat{k}}_x$, $\hat{\omega}$, $b^{-1}$=12.\\
+ \ref{fig:sixth5}c & ${\hat{k}}_x$, $\hat{\omega}$, $b^{-1}$=6.726\\
+ \ref{fig:sixth5}d & ${\hat{k}}_x$, $\hat{\omega}$, $b^{-1}$=6.\\
+ \ref{fig:sixth5}e & ${\hat{k}}_x$, $\hat{\omega}$, $b^{-1}$=5.\\
+ \ref{crft/fig:cxfreq}a\\   
+ \ref{crft/fig:cxfreq}b & $\hat{\omega}$\\   
+ \ref{fig:bigdz}a & $\Delta z$=.004, 45$^\circ$,
+			tf=.3, $\hat{\omega}$, $\hat{k}_x$, $\hat{k}_z$\\
+ \ref{fig:bigdz}b & $\Delta z$=.012, 45$^\circ$,
+			tf=.3, $\hat{\omega}$, $\hat{k}_x$, $\hat{k}_z$\\
+\end{tabular}
+\end{center}
+\par
+It is rumored that accuracy can be improved by
+making the  $z$  mesh coarser.
+This couldn't happen if  $x$  and  $t$  were in the continuum,
+but since they may be discretized,
+there is the possibility of errors fortuitously canceling.
+To test this rumor,
+I tried tripling $\Delta z$  (actually,
+tripling the increment in travel-time depth).
+The result is in Figure~\ref{fig:bigdz}.
+\activeplot{bigdz}{height=4.0in}{ER}{
+	Left is a 45$^\circ$ point diffraction in $(x,z,t)$-space
+	with  $\Delta z =v\Delta t$.
+	At the right,
+	with  $\Delta z =3v\Delta t$.
+	}
+What do you think?
+\par
+Complete as this analysis must seem,
+it is limited by the assumption of Fourier analysis
+that velocity is constant laterally.
+To handle this problem we turn now to the final lecture on techniques.
+
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                        

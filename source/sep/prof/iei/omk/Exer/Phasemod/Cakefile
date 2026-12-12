@@ -1,0 +1,51 @@
+#define DEBUG
+#define USRLIBS -lsepclass
+#define BINDIR .
+#include <SEP.defs>
+
+default&: view
+
+getprogs&:
+        cp ../../progs/Phase.rs Phase.rs
+        cp ../../../Lib/phasemod.rt phasemod.rt
+
+view&:
+	texpr -s -2 -v assignment.tex
+
+print&:
+	texpr -s -2 printer=lw assignment.tex
+
+run&: 
+	phase.x vel=3. conj=1 <Hspikes >Hmod
+
+runtrunc&: Hspikes2
+       phasetrunc.x vel=3. conj=1 tc=0.32 <Hspikes2 >Hmodtrunc
+
+
+#define PHASE Phase.o phasemod.o
+
+phase.x: PHASE 
+        FLINK (PHASE,phase.x)
+
+#define PHASETRUNC Phase.o phasetrunc.o
+
+phasetrunc.x: PHASETRUNC
+	FLINK(PHASETRUNC,phasetrunc.x)
+
+Hspikes:
+       Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=16,32,48 d1=.010 d2=.025 >Hspikes
+
+Hspikes2:
+       Spike n1=64 n2=64 nsp=3 k1=15,30,45 k2=32,32,32 d1=.010 d2=.025 >Hspikes2
+
+
+clean&:
+	-RM_CMD *.x *.o  a.out core j* H* *.f *.T *.h *.V *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+
+
+
+
+

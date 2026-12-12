@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Final appearances</TITLE>
+<META NAME="description" CONTENT="Final appearances">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node40.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node38.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node40.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html483"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node38.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html489"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html491"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node40.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html492"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node40.html">Program</A>
+<B> Up:</B> <A NAME="tex2html490"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Previous:</B> <A NAME="tex2html484"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node38.html">Lightning phase shift migration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00146000000000000000">
+Final appearances</A>
+</H2>
+<P><P>
+The output of an impulse-response program always looks awful.
+The main reason is the large area of <IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img32.gif"
+ ALT="$ ( \omega , k_x ) $">-space
+which is near the Nyquist frequency or above the evanescent cutoff.
+Since we rarely sample data in time as coarsely
+as the Nyquist criterion permits,
+the program below defaults to final filtering with the filter  (1+<I>Z</I>)/(1-.8<I>Z</I>).
+This filter still passes a lot of energy outside the usual bandwidth
+of seismic data.
+Since all land data and most marine data
+do not have the zero frequency component,
+the program contains an option to filter further
+with  (1-<I>Z</I>)/(1-.8<I>Z</I>).
+I haven't displayed anything with this extra filter
+because I wanted this book to show
+all the artifacts you might encounter.
+Furthermore, I deliberately enhanced the visibility of artifacts
+on wiggle-trace, variable-area plots
+by plotting with the nonlinear  <IMG WIDTH="53" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img143.gif"
+ ALT="$\gamma =1/2$"> gain.
+(Perspective hidden-line drawings always have linear gain).
+Since my plots are necessarily about 10 cm square in this book
+and in practice you will look at plots of about a hundred times the area,
+I plotted only one second of travel time.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html483"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node38.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html489"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html491"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node40.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html492"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node40.html">Program</A>
+<B> Up:</B> <A NAME="tex2html490"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Previous:</B> <A NAME="tex2html484"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node38.html">Lightning phase shift migration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

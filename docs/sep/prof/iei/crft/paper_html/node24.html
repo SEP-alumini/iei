@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>THE BULLETPROOFING OF MUIR AND GODFREY</TITLE>
+<META NAME="description" CONTENT="THE BULLETPROOFING OF MUIR AND GODFREY">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node25.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html299"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html306"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node25.html">Stability of the differential</A>
+<B> Up:</B> <A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<B> Previous:</B> <A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node23.html">Fractional integration and constant</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00140000000000000000">
+THE BULLETPROOFING OF MUIR AND GODFREY</A>
+</H1>
+<P><P>
+Stable extrapolation can be assured by preserving certain symmetries.
+It will be shown that stability is
+assured in both the differential equation
+<A NAME="eqn:8p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p1">&#160;</A><IMG WIDTH="125" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img211.gif"
+ ALT="\begin{displaymath}
+{d q\over dz } \eq - \ R\ q\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(80)</TD></TR>
+</TABLE>
+and its Crank-Nicolson approximation
+<A NAME="eqn:8p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p2">&#160;</A><IMG WIDTH="284" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img212.gif"
+ ALT="\begin{displaymath}
+{q_{n+1} \ -\ q_n \over \Delta z } \eq 
+ -\ {R\over 2 }\ ( q_{n+1} \ +\ q_n )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(81)</TD></TR>
+</TABLE>
+provided that  <IMG WIDTH="59" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img213.gif"
+ ALT="$ R\ +\ R^ { {\rm *} \, } $"> is
+a positive definite (actually, semidefinite) matrix.
+When stability was studied in the previous section 
+the operator  <I>R</I> was a scalar  <I>Z</I>-transform.
+Because <I>Z</I>-transforms were used,
+the mathematics of that section was particularly suitable
+for time domain migrations.
+Because  <I>R</I> was a scalar,
+the mathematics of that section was particularly suitable
+when data has been Fourier transformed over  <I>x</I>.
+Here we will focus on the
+<EM>matrix</EM>
+character of  <I>R</I>.
+Thus we are concerning ourselves with migration in the <I>x</I>-domain.
+Our purpose in doing this theoretical work
+is to gain the ability to write a ``bulletproof'' program
+for migrating seismic data in the presence of lateral velocity variation.
+As an example,
+the familiar 45<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img15.gif"
+ ALT="$^\circ$"> extrapolation equation
+will be put in the bulletproof form.
+This section, combined with the previous one,
+gives a general theory for stable migration in (<I>t</I>,<I>x</I>)-space.
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html307"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node25.html#SECTION00141000000000000000">
+Stability of the differential equation</A>
+<LI><A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node26.html#SECTION00142000000000000000">
+Stability of the difference equation</A>
+<LI><A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#SECTION00143000000000000000">
+Application to 45 degree wavefield extrapolation</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html299"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html306"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node25.html">Stability of the differential</A>
+<B> Up:</B> <A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<B> Previous:</B> <A NAME="tex2html300"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node23.html">Fractional integration and constant</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,249 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Z - transform</TITLE>
+<META NAME="description" CONTENT="Z - transform">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html230"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">Review of impedance filters</A>
+<B> Up:</B> <A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">Beware of infinity!</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00132000000000000000">
+Z - transform</A>
+</H2>
+<P><P>
+The <I>Z</I>-transform of an arbitrary, time-discretized function  <I>x</I><SUB><I>t</I></SUB> is
+defined by
+<A NAME="eqn:6p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p1">&#160;</A><IMG WIDTH="526" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img91.gif"
+ ALT="\begin{displaymath}
+X(Z) \eq \cdots x_{-2} \,Z^{-2} \ +\ x_{-1} \,Z^{-1} \ +\ x_0 
+ \ +\ x_1 \,Z \ +\ x_2 \,Z^2 \ +\ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+Give  <I>Z</I> the physical interpretation of time delay by one time unit.
+Then  <I>Z<SUP>2</SUP></I> delays two time units.
+Expressions like  <IMG WIDTH="78" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img92.gif"
+ ALT="$X(Z)\,U(Z)$"> and  <IMG WIDTH="93" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img93.gif"
+ ALT="$X(Z)\,U(1/Z)$"> are
+useful because they imply convolution and cross-correlation
+of the time-domain coefficients.
+(See FGDP).
+<P><P>
+Going on to consider numerical values for the delay 
+operator  <I>Z</I>,  we discover that it is useful to ask whether  <I>X</I>(<I>Z</I>) is
+finite or infinite.
+Numerical values of  <I>Z</I> that are of
+particular interest are  <I>Z</I> = +1,  <I>Z</I> = -1,  and
+all those complex values of  <I>Z</I> which are unit magnitude,
+say,  |<I>Z</I>| = 1 or
+<A NAME="eqn:6p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p2">&#160;</A><IMG WIDTH="113" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img94.gif"
+ ALT="\begin{displaymath}
+Z \eq e^{{i} \, \omega \, \Delta t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+where  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$"> is the real Fourier transform variable.
+Taking  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$"> to be real means that  <I>Z</I> is on the unit circle.
+Then the  <I>Z</I>-transform is a discrete Fourier transform.
+Our attention can be restricted to time functions with a finite
+amount of energy by demanding that  <I>U</I>(<I>Z</I>) be
+finite for all values of  <I>Z</I> on the unit circle  |<I>Z</I>| = 1.
+Filter functions are always restricted to have finite energy.
+<P><P>
+The most straightforward way to say that a filter is causal
+is to say that its time domain coefficients vanish
+before zero lag, that is  <I>u</I><SUB><I>t</I></SUB> = 0 for  <I>t</I>&lt;0.
+Another way to say it is to say that  <I>U</I>(<I>Z</I>) is finite for <I>Z</I>=0.
+At  <I>Z</I>=0 the <I>Z</I>-transform would be infinite
+if the coefficients  <IMG WIDTH="67" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img95.gif"
+ ALT="$u_{-1} ,\ u_{-2} ,$"> etc.&nbsp;were not zero.
+For a causal function,
+each term in  |<I>U</I>(<I>Z</I>)| will be smaller if  <I>Z</I> is taken
+inside the disk  |<I>Z</I>|&lt;1 rather than on it.
+Thus convergence at  <I>Z</I>=0 and on the circle  |<I>Z</I>|=1 implies
+convergence everywhere inside the unit disk.
+So boundedness combined with causality means convergence in the unit disk.
+Convergence at  <I>Z</I> = 0 but not on the circle  |<I>Z</I>| = 1 would
+refer to a causal function with infinite energy,
+a case of no practical interest.
+What kind of function converges on the circle, at  <IMG WIDTH="47" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img96.gif"
+ ALT="$Z = \infty$">,but not at  <I>Z</I> = 0?
+What function converges at all three places,
+<I>Z</I> = 0,  <IMG WIDTH="47" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img96.gif"
+ ALT="$Z = \infty$">, and  |<I>Z</I>| = 1?
+<P><P>
+The filter  <IMG WIDTH="85" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img97.gif"
+ ALT="$ 1/(1 \ -\ 2Z) $"> can be
+expanded into powers of  <I>Z</I> in (at least)
+two different ways.
+These are
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p3">&#160;</A><A NAME="eqn:6p3">&#160;</A><A NAME="eqn:6p3">&#160;</A><IMG WIDTH="547" HEIGHT="87" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img98.gif"
+ ALT="\begin{eqnarray}
+{1 \over 1 \ -\ 2Z} &=& 1 \ +\ 2Z \ +\ 4Z^2 \ +\ 8Z^3 \ +\ \cdo...
+ ...+\ {1 \over 2Z }\ +\ {1 \over 4Z^2 } \ +\ \cdots \right]
+\nonumber\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+<TR><TD></TD><TD></TD></TR>
+</TABLE>
+Which of these two infinite series 
+converges depends on the numerical value of  <I>Z</I>.
+For  |<I>Z</I>| = 1 the first series diverges, but the second converges.
+So the only acceptable filter is
+<EM>anticausal.</EM>
+Is a series expansion unique?
+It is if it converges.
+Complex-variable theory proves this.
+<P><P>
+Let  <I>b</I><SUB><I>t</I></SUB> denote a filter.
+Then  <I>a</I><SUB><I>t</I></SUB> is its inverse filter
+if the convolution of  <I>a</I><SUB><I>t</I></SUB> with  <I>b</I><SUB><I>t</I></SUB> is a delta function.
+In the Fourier domain, we would say that
+filters are inverse to one another if their Fourier transforms
+are inverse to one another.
+<I>Z</I>-transforms can be used to define
+the inverse filter, say,   <I>A</I>(<I>Z</I>) = 1/<I>B</I>(<I>Z</I>).
+Whether the filter   <I>A</I>(<I>Z</I>) is causal depends on 
+whether it is finite everywhere inside the unit disk,
+or really on whether  <I>B</I>(<I>Z</I>) vanishes
+<EM>
+anywhere
+</EM>
+inside the disk.
+For example,  <I>B</I>(<I>Z</I>) = 1  -  2<I>Z</I> vanishes at  <I>Z</I> = 1/2.
+There  <I>A</I>(<I>Z</I>)  =  1/<I>B</I>(<I>Z</I>) must
+be infinite, that is to say, the series  <I>A</I>(<I>Z</I>)
+must be nonconvergent at  <I>Z</I> = 1/2.
+Thus--as we have just seen--<I>a</I><SUB><I>t</I></SUB> is noncausal.
+A most interesting case, called
+<EM>
+minimum phase,
+</EM>
+occurs when both a filter  <I>B</I>(<I>Z</I>) and its inverse are causal.
+In summary:
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1">
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>causal</TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="96" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img99.gif"
+ ALT="$\mid B(Z)\mid\ <\ \infty\ $"> for 
+<IMG WIDTH="58" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img100.gif"
+ ALT="$\ \mid Z\mid\ \leq 1$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>causal inverse</TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="112" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img101.gif"
+ ALT="$\mid 1/B(Z)\mid\ <\ \infty\ $"> for 
+<IMG WIDTH="58" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img100.gif"
+ ALT="$\ \mid Z\mid\ \leq 1$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>minimum phase</TD>
+<TD ALIGN="CENTER" NOWRAP>both above conditions</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html221"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html229"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html230"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">Review of impedance filters</A>
+<B> Up:</B> <A NAME="tex2html228"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html222"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html">Beware of infinity!</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

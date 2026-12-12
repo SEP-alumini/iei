@@ -1,0 +1,307 @@
+% Author Mihai Popovici April 92
+\def\beq{\begin{equation}}
+\def\eeq{\end{equation}}
+
+\righthead{Computer Assignment 6}
+\lefthead{GP284} 
+
+\title{Computer Assignment 6 \\
+Phase shift modeling}
+{\bf Your Name:}
+
+
+\ABS{
+The first part of this computer assignment will go over the Phase Shift
+theory. Read it to understand what's going on.  The second part will
+give you the opportunity to generate synthetic data using
+the Phase shift method.  You will learn to do 
+Phase Shift migration and modeling.}
+
+\mhead{THE PHASE SHIFT ALGORITHM}
+The derivation of the Phase Shift migration 
+algorithm
+starts with the scalar wave equation
+\beq
+{\partial^2 p \over \partial z^2}+{\partial^2 p \over \partial x^2} 
+= {1 \over v^2} {\partial^2 p \over \partial t^2}
+\label{eq:1}
+\eeq
+where $p=p(x,z,t)$ is the pressure field and $v=v(x,z)$ is the earth
+velocity.
+
+The pressure field $p(x,z,t)$ is a finite function and can be therefore
+expressed as a double Fourier series
+\beq
+p(x,z,t)={\sum_{k_x} \sum_{\omega} P(k_x,z,\omega)
+e^{i(k_x x -\omega t)}} .
+\label{eq:2}
+\eeq
+
+Substituting equation (\ref{eq:2}) in equation (\ref{eq:1}) we obtain
+\beq
+{\sum_{k_x} \sum_{\omega}[ {\partial^2 P(k_x,z,\omega) \over \partial z^2}  
+-k^2_x P(k_x,z,\omega) + 
+{\omega^2 \over v^2(x,z)} P(k_x,z,\omega)]
+e^{i(k_x x-\omega t)}= 0}. 
+\label{eq:2a}
+\eeq
+Equation (\ref{eq:2a}) should hold for any values of $k_x$ and $\omega$.
+This is possible only if each term inside the square parenthesis
+is zero.  This reasoning is similar to the condition that if
+a polynomial is zero for any values of $x$, the coefficients of the
+polynomial are zero. 
+Equation (\ref{eq:2a}) becomes 
+\beq
+{ {\partial^2 P(k_x,z,\omega)} \over {\partial z^2}}={(k^2_x- 
+{\omega^2 \over {v^2(x,z)}})} P(k_x,z,\omega)
+\label{eq:3}
+\eeq
+valid for all values of $k_x$ and $\omega$.
+The problem is that in this form, the $x$-coordinate in the pressure
+field is  Fourier transformed and there is no direct
+correspondence between a point $(x,z)$ in the medium,
+the velocity $v(x,z)$, and the corresponding value of $p(x,z,t)$
+at that location.  
+
+For a {\bf constant  velocity} we write 
+\beq
+k_z={\pm {[{\omega^2 \over v^2}-{k^2_x }]^{1 \over 2}}}
+\label{dispersion}
+\eeq
+where $k_z$ is constant for two given values of $k_x$ and $\omega$.
+Equation (\ref{dispersion}) is the well known {\bf dispersion }
+relation, which you will see again very many times.
+Equation (\ref{eq:3}) becomes an ordinary differential equation
+\beq
+{\partial^2 P \over \partial z^2}=-k_z^2 P .
+\label{eq:5}
+\eeq
+For each pair of values  $k_x$ and $\omega$ which determine a constant
+$k_z$, equation (\ref{eq:5}) has the analytic solution 
+\beq
+P(k_x,z_0+z,\omega)={P(k_x,z_0,\omega)}e^{ik_z z} .
+\label{eq:6}
+\eeq
+Equation (\ref{eq:6}) shows how in constant velocity media we
+can find the pressure field at a certain depth level $P(k_x,z_0+z,\omega)$, 
+if we know it at any other depth level $P(k_x,z_0,\omega)$.
+We will have to use equation  (\ref{eq:6}) for each pair of
+ $k_x$ and $\omega$ to find all the Fourier coefficients
+$P(k_x,z_0+z,\omega)$.  Then we can inverse Fourier transform
+the pressure field and obtain $p(x,z_0+z,t)$.
+\beq
+p(x,z_0+z,t)={\sum_{k_x} \sum_{\omega} P(k_x,z_0+z,\omega)
+e^{i(k_x x -\omega t)}}
+\label{eq:6aa}
+\eeq
+
+\shead{The direction of propagation}
+There are several ambiguities in equation (\ref{eq:6}) 
+that we need to discuss.  
+One is the question of time propagation.  If we know the
+pressure field (or wavefield) at a certain depth we can
+propagate it forward in time or backward in time.  We 
+can also propagate it up (along the $z$-axis) or down.
+To understand how we determine the propagation direction 
+we have to analyze the values and 
+sign of $k_z$. 
+There are several restrictions on the values of $k_z$.  Equation
+(\ref{eq:5}) has the solution (\ref{eq:6}) only for real
+values of $k_z$ which imposes the condition
+$$
+{\omega^2 \over v^2}-{k^2_x } \geq 0 .
+$$
+
+The solution represented in equation (\ref{eq:6}) is the
+Fourier transform of the wavefield.  The general solution 
+in time-space coordinates is obtained by summing all the 
+Fourier coefficients obtained from equation (\ref{eq:6})
+\beq
+p(x,z,t)={\sum_{k_x} \sum_{\omega} P(k_x,z_0,\omega) e^{ik_z z}
+e^{i(k_x x -\omega t)}} .
+\label{eq:6a}
+\eeq
+The function 
+$$
+e^{i(k_z z + k_x x -\omega t)}
+$$
+represents a plane wave.  Equation (\ref{eq:6a}) sums
+many plane waves to obtain the general solution.
+We examine the sign of $k_z$ necessary to upward 
+propagate a wave by examining each plane wave solution.
+If we ignore $k_x x$, which determines the lateral propagation,
+we can write
+$$
+k_z z - \omega t = phase(z,t) .
+$$
+The phase is constant along a plane wave, and we write
+$$
+k_z z = { \omega t + const}
+$$
+for the phase of a particular plane wave.  
+The plane wave is moving {\bf downward} when $k_z$ has the
+same sign with $\omega$ because $z$ increases with $t$
+in order to keep the phase constant.  So for the {\bf upward}
+moving waves we need to have opposite signs of $k_z$ and $\omega$
+(z is decreasing when t is increasing).
+We have now figured out that in order to have only {\bf upgoing}
+waves we have to look at the sign of $\omega$ and assign to
+$k_z$ the opposite sign.  
+
+Next we correlate this information
+with the depth level where we want to find the wavefield.
+If the known wavefield is at depth $z_0$ and we want to 
+find the wavefield at depth $z_0+z$, then  we have
+to propagate the wavefield back in time (toward $t=0$)
+because we know that the wavefield travels upward. This is
+the direction we are interested in for {\bf migration}. 
+If the known wavefield is at depth $z_0$ and we want to
+find the wavefield at depth $z_0-z$, then we are
+propagating the wavefield forward in time. This is the
+direction we are interested in for {\bf modeling}. 
+
+For depth varying velocity $v(z)$ we have $k_z$ 
+approximately constant only 
+for small depth intervals ($\Delta z$) 
+where we can consider the velocity constant. 
+Therefore equation (\ref{eq:6}) becomes 
+\beq
+P(k_x,z_0+\Delta z,\omega)={{P(k_x,z_0,\omega )}e^{ik_z \Delta z}}
+\label{eq:6b}
+\eeq
+and can be used to downward or upward extrapolate 
+the wave field for a small depth interval.
+
+\shead{The Imaging Condition}
+The exploding reflectors model assume all the reflectors explode
+at time $t=0$.  
+The exploding pressure wave will reach the surface
+at times which depend on the depth of the reflector.
+Let's suppose a reflector is buried at (double) traveltime $t=1 s$ 
+corresponding
+to a depth of $500 m$ and a velocity $vel=1000 m / s$. When we 
+downward continue the wavefield we will need to image that 
+reflector when we downward continue the wavefield to the
+$500 m$ depth. The problem is that during the phase-shift migration 
+algorithm we downward continue the wavefield which is
+Fourier transformed in $x$ and $t$ ($k_x$ and $\omega$ domain), that
+is $P(k_x,z,\omega)$.
+We care only about the time-frequency transformation as we want
+to keep the wavefield for $t=0$.  An option is to inverse Fourier
+transform the wavefield in the time domain, obtain $P(k_x,z,t)$ and
+pick only the values $P(k_x,z,t=0)$.  But because the 
+inverse Fourier transform in time has the form
+$$
+P(k_x,z,t)= \sum_{\omega} P(k_x,z_0,\omega) e^{-i\omega t}
+$$
+for $t=0$ the term $e^{-i\omega t}=1$, and we can sum the
+Fourier coefficients to find the value of the wavefield at $t=0$.
+
+
+\mhead{YOUR MISSION (should you decide to accept it...)}
+This exercise gives you the opportunity to generate synthetic data using
+the Phase shift method. 
+The two files that you need to compile your program are 
+{\tt Phase.fs } and {\tt phaseshift.r}.   
+The program uses {\tt ft1axis} and {\tt ft2axis} 
+to perform Fourier transforms. 
+The migrated image is generated by Fourier
+transforming the data model and downward continuing the wave field 
+in depth. This downward  continuation is carried out by multiplying the 
+wave field by a complex exponential.  At each depth imaging is performed by 
+summing all the Fourier coefficients.
+
+\begin{itemize}
+\item[1.] Compile the program {\tt phase.x} by typing
+        {\tt cake phase.x}.  Generate a synthetic model with
+	velocity $v=2000 m/s$ by typing {\tt cake Model}.
+	The program {\tt phase.x} executes and produces a file
+	called {\tt Model.H}. Later you use a program 
+	called {\tt Wiggle} to convert  the data file in a 
+	graphic file {\tt Model.v}.  You can print the graphic file by typing
+	{\tt <Model.v Pspen}.  Hand in a hardcopy and mark artifacts.
+
+\item[2.] Migrate the model by typing {\tt cake Image}. You will 
+	generate a file called {\tt Image.v}.  Make a hardcopy 
+	by typing {\tt <Image.v Pspen}. Hand in the
+	hardcopy and mark artifacts. 
+
+\item[3.] Change the program, so that it can model a depth-variable
+	  velocity. Remember to save the files {\tt Phase.fs} and
+	  {\tt phaseshift.r} in case you
+	  need them later.  To test your program, use only 2 velocities:
+	  {\tt vel=2000.} in the upper half of the model and  
+	  twice that velocity in the lower half of the model. 
+	  Hand in a hardcopy of the new synthetic model.
+	  Remember that the exploding reflectors model 
+	  requires half the real velocity.
+
+\item[4.] Migrate your synthetic model with the respective depth-variable
+          velocity and hand in a hardcopy.
+
+
+\item[5.] The reflectors explode at time t=0. 
+          Can you let the reflectors explode at time t$>$0 ? 
+	  If yes explain how.
+
+
+\item[6.] {\bf Extra credit}.  You can double the speed of the algorithm 
+          for variable velocity by 
+          reducing the range of frequencies to half. Explain how.
+           Justify how this will 
+          change the results. 
+          (You may try to code it).
+
+
+\end{itemize}
+
+
+\mhead{PROGRAM}
+
+The main program {\tt Phase.fs}, written in fortran-saw, 
+handles all the in/output of
+parameters and data. It calls the modeling subroutine in the file
+{\tt phaseshift.r}.
+You don't have to change the main program, all necessary changes can be made
+in the subroutine.
+
+\shead{Listing of {\tt phaseshift.r} }
+\listing{phaseshift.r}
+
+\mhead{COMMANDS:}
+
+\begin{itemize}
+\item	Compile the program with the command:
+
+		{\tt cake phase.x}
+
+\item   Generate the model and plot the output 
+	on your terminal with the commands:
+
+		{\tt cake Model}
+
+\item   Generate the migrated image and plot the output 
+	on your terminal with the commands:
+
+		{\tt cake Image}
+
+\item   You can make a hardcopy of this text with the command:
+	
+		{\tt cake print}
+
+\item   You can see this document on your terminal by typing:
+	
+		{\tt cake view}
+		
+\end{itemize}
+	
+
+        {\bf See your TA's, if you have problems. }
+
+
+
+
+
+
+
+

@@ -1,0 +1,36 @@
+#define USRLIBS IEILIB
+
+#define FIGDIR .
+
+#include <SEP.defs>
+#define ARGS gridsize=6.4,1.8 size=a xcenter=0 ycenter=0
+
+$#define THPLOTFIGS freqhyp fdvrso huygens hypnoise sixth5
+$#define RASTERFIGS hyp15 hyp45 aniso45 cxfreq bigdz
+$#define FIGLIST THPLOTFIGS RASTERFIGS
+
+#define FIGLIST cxfreq
+
+default&: tube
+
+FIGDIR/cxfreq.v : 4620.vi 4621.vi
+	vp_SideBySideAniso 4620.vi 4621.vi > FIGDIR/cxfreq.v
+
+%.vi : %.A
+	<%.A Ta2vplot > junk.V out=%.vi
+
+%.H: Allhyp.x hype.p % 
+	<% Allhyp.x par=hype.p > fk.H
+	<fk.H Ft3d sign1=-1 sign2=-1  > %.H
+	echo label1=sec  label2=kilometers >> %.H
+
+%.A:	%.H
+	<%.H Real > real.H
+	<real.H Byte gpow=.5 pclip=100  > %.A
+
+clean&: jclean
+	-/bin/rm -f *.v2 *.vi
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

@@ -1,0 +1,13 @@
+
+movies directory needs a bit of work,
+though the figures seem to be all here.
+
+likewise the time15 directory needs a bit of work,
+but should be fun finishing this up.
+
+Be careful, *.rs files in this directory are included directly in latex.
+
+New problems are:
+	(1) need elegant way to window off the last frame of movie.
+	    (tricky since f3=n3-1).
+	(2) will want banner letters like book3/uni/crosstalk

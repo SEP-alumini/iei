@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>ABSORBING SIDES</TITLE>
+<META NAME="description" CONTENT="ABSORBING SIDES">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node3.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node3.html">Data padding</A>
+<B> Up:</B> <A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<B> Previous:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+ABSORBING SIDES</A>
+</H1>
+<P><P>
+Computer memory cells are often used to model
+points in a volume that contains propagating waves.
+Though we often wish to model an infinite volume,
+the number of computer cells is, regrettably, finite.
+Waves in the computer reflect back from the boundaries
+of the finite computer memory
+when we would prefer
+that the waves had gone away to infinity.
+To avoid the need for infinite computer capacity
+this section develops the theory of absorptive side boundary conditions.
+<P><P>
+There are two kinds of side boundary difficulties.
+First is where we are at the end of our observations.
+Second is where we somehow decided to limit the extent of our calculations.
+These boundaries might be the same.
+But to avoid confusion,
+let us presume that the data is of more limited
+extent than the computer memory.
+So alongside the data,
+which comprises the initial conditions for the calculation,
+is a region which will be called the <EM>data padding</EM> .
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node3.html#SECTION00111000000000000000">
+Data padding</A>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html#SECTION00112000000000000000">
+Truncation at cable ends and at survey ends</A>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node5.html#SECTION00113000000000000000">
+Engquist boundaries for the scalar wave equation</A>
+<LI><A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node6.html#SECTION00114000000000000000">
+Engquist sides for the extrapolation equation</A>
+<LI><A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node7.html#SECTION00115000000000000000">
+Size of the reflection coefficient</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node3.html">Data padding</A>
+<B> Up:</B> <A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<B> Previous:</B> <A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node1.html">The craft of wavefield</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

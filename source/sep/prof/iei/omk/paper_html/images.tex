@@ -1,0 +1,1051 @@
+\batchmode
+\documentclass[11pt,minimal,article]{sep2e}
+\makeatletter
+\usepackage{jfc,makeidx,html}
+\makeindex
+
+\def\figdir{stolt/./../Fig}
+
+\def\tablerule{\noalign{\hrule}}
+
+\def\eq{\quad =\quad}
+
+
+\makeatother
+\ifx\AtBeginDocument\undefined \newcommand{\AtBeginDocument}[1]{}\fi
+\newenvironment{tex2html_wrap}{}{}
+\newbox\sizebox
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\addtolength{\textheight}{\footskip}\setlength{\footskip}{0pt}
+\addtolength{\textheight}{\topmargin}\setlength{\topmargin}{0pt}
+\addtolength{\textheight}{\headheight}\setlength{\headheight}{0pt}
+\addtolength{\textheight}{\headsep}\setlength{\headsep}{0pt}
+\setlength{\textwidth}{349pt}
+\newwrite\lthtmlwrite
+\makeatletter
+\let\realnormalsize=\normalsize
+\topskip=0pt
+\def\preveqno{}\let\real@float=\@float \let\realend@float=\end@float
+\def\@float{\let\@savefreelist\@freelist\real@float}
+\def\end@float{\realend@float\global\let\@freelist\@savefreelist}
+\let\real@dbflt=\@dbflt \let\end@dblfloat=\end@float
+\let\@largefloatcheck=\relax
+\def\@dbflt{\let\@savefreelist\@freelist\real@dbflt}
+\def\adjustnormalsize{\def\normalsize{\mathsurround=0pt \realnormalsize\parindent=0pt\abovedisplayskip=0pt\belowdisplayskip=0pt}\normalsize}
+\def\lthtmltypeout#1{{\let\protect\string\immediate\write\lthtmlwrite{#1}}}%
+\newcommand\lthtmlhboxmathA{\adjustnormalsize\setbox\sizebox=\hbox\bgroup}%
+\newcommand\lthtmlvboxmathA{\adjustnormalsize\setbox\sizebox=\vbox\bgroup%
+ \let\ifinner=\iffalse }%
+\newcommand\lthtmlboxmathZ{\@next\next\@currlist{}{\def\next{\voidb@x}}%
+ \expandafter\box\next\egroup}%
+\newcommand\lthtmlmathtype[1]{\def\lthtmlmathenv{#1}}%
+\newcommand\lthtmllogmath{\lthtmltypeout{l2hSize %
+:\lthtmlmathenv:\the\ht\sizebox::\the\dp\sizebox::\the\wd\sizebox.\preveqno}}%
+\newcommand\lthtmlfigureA[1]{\let\@savefreelist\@freelist
+       \lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmlfigureZ{\lthtmlboxmathZ\lthtmllogmath\copy\sizebox
+       \global\let\@freelist\@savefreelist}%
+\newcommand\lthtmldisplayA[1]{\lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmldisplayB[1]{\edef\preveqno{(\theequation)}%
+  \lthtmldisplayA{#1}\let\@eqnnum\relax}%
+\newcommand\lthtmldisplayZ{\lthtmlboxmathZ\lthtmllogmath\lthtmlsetmath}%
+\newcommand\lthtmlinlinemathA[1]{\lthtmlmathtype{#1}\lthtmlhboxmathA  \vrule height1.5ex width0pt }%
+\newcommand\lthtmlinlinemathZ{\egroup\expandafter\ifdim\dp\sizebox>0pt %
+  \expandafter\centerinlinemath\fi\lthtmllogmath\lthtmlsetmath}
+\def\lthtmlsetmath{\hbox{\vrule width0pt\vtop{\vbox{%
+  \kern.5pt\kern1.25 pt\hbox{\hglue.5pt\copy\sizebox\hglue1.25 pt}\kern.5pt%
+  \ifdim\dp\sizebox>0pt\kern1.25 pt\fi}%
+  \ifdim\hsize>\wd\sizebox \hrule depth0pt height0pt\fi}}}
+\def\centerinlinemath{\dimen1=\ht\sizebox
+  \ifdim\dimen1<\dp\sizebox \ht\sizebox=\dp\sizebox
+  \else \dp\sizebox=\ht\sizebox \fi}
+
+\def\lthtmlcheckvsize{\ifdim\ht\sizebox<\vsize\expandafter\vfill
+  \else\expandafter\vss\fi}%
+\makeatletter
+
+
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}%
+\lthtmltypeout{latex2htmlLength hsize=\the\hsize}%
+\lthtmltypeout{latex2htmlLength vsize=\the\vsize}%
+\lthtmltypeout{latex2htmlLength hoffset=\the\hoffset}%
+\lthtmltypeout{latex2htmlLength voffset=\the\voffset}%
+\lthtmltypeout{latex2htmlLength topmargin=\the\topmargin}%
+\lthtmltypeout{latex2htmlLength topskip=\the\topskip}%
+\lthtmltypeout{latex2htmlLength headheight=\the\headheight}%
+\lthtmltypeout{latex2htmlLength headsep=\the\headsep}%
+\lthtmltypeout{latex2htmlLength parskip=\the\parskip}%
+\lthtmltypeout{latex2htmlLength oddsidemargin=\the\oddsidemargin}%
+\makeatletter
+\if@twoside\lthtmltypeout{latex2htmlLength evensidemargin=\the\evensidemargin}%
+\else\lthtmltypeout{latex2htmlLength evensidemargin=\the\oddsidemargin}\fi%
+\makeatother
+
+\batchmode 
+%
+
+\inputdir{/home/kana/guest/hector/indexing/iei/omk}
+\stepcounter{section}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline659}%
+$\omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline661}%
+$v/f\ =\ 60$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline665}%
+$\Delta\, x_1$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline667}%
+$\Delta\, x_2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline669}%
+$\Delta\, x_3$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline671}%
+$\Delta  x_1 >  \Delta x_2 > \Delta x_3$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline675}%
+$1/ \Delta\, x_3$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline687}%
+$\Delta\, X$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline693}%
+$\Delta x_2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline695}%
+$ \theta $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline701}%
+$ v / \sin \, \theta $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline705}%
+$ v / \cos \, \theta $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath36}%
+\begin{displaymath}z \ \ =\ \  z_0 \ -\  x \  \tan \, \theta
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath40}%
+\begin{displaymath}z \ \ =\ \  v \, {t \over  \cos \, \theta } \ -\  x \  \tan \, \theta
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath44}%
+\begin{displaymath}t(x,z) \ \ =\ \  {z\over v }\ \cos\,\theta \ +\  {x \over v }\  \sin \, \theta
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline711}%
+$ f(t \ -\  t_0 ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath51}%
+\begin{displaymath}\hbox{moving wavefield} \ \ =\ \ 
+f\left( \ t\ -\  {x \over v}\ \sin\,\theta \ -\ {z\over v}\ \cos\,\theta\right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline715}%
+$\  \exp ( -i \omega t ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline717}%
+$ \exp [ - i \omega (t-t_0 ) ]$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath60}%
+\begin{displaymath}\hbox{moving cosine wave} \ \ =\ \  \cos
+\left[ \  \omega \left(  {x \over v }\  \sin \, \theta \ +\ 
+{z \over v }\  \cos \, \theta \ -\  t \   \right) \   \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline727}%
+$ \exp ( i k_x x ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath68}%
+\begin{displaymath}\hbox{Fourier kernel} \ =\  
+e^{ i \, k_x x} \  e^{ i \, k_z z} \  e^{ - \, i \omega t} 
+\ = \ 
+\exp [ i ( k_x x  \ +\  k_z z \ -\  \omega t ) ]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath77}%
+\begin{displaymath}\vbox{\offinterlineskip
+  
+  \hrule
+  \halign {&\vrule#&
+    \strut\quad\hfil#\quad\cr
+    height10pt &\multispan3 &\cr
+    &\multispan3 {\hfil\rm Angles and Fourier Components}\hfil&\cr
+    height10pt &\multispan3 &\cr
+    \noalign{\hrule}
+    height10pt &\omit    &&\omit  &\cr
+    &$\sin \theta =\displaystyle {\strut v\ k_x \over \omega}$
+          &&$\cos \theta = \displaystyle {\strut v\ k_z \over \omega}$\space &\cr
+   height10pt &\omit    &&\omit  &\cr
+  } 
+  \hrule}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline737}%
+$ \sin^2 \theta + \cos^2  \theta = 1 $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath85}%
+\begin{displaymath}k_x^2 \ +\  k_z^2 \ \ =\ \  { \omega^2   \over  v^2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline741}%
+$ P( \omega , k_x , k_z ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline743}%
+$ ( \omega , k_x , k_z ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline771}%
+$\exp(i\omega t_0)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline775}%
+$\exp(i k_z z_0)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath93}%
+\begin{displaymath}P( \omega , k_x , z ) \ \ =\ \  P( \omega , k_x , 0 )
+\  e^{ i\,k_z ( \omega , k_x ) z }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline787}%
+$x^2 \,+\,z^2 \,- \  v^2  t^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline793}%
+$( \omega , k_x )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline795}%
+$\exp ( i  k_z  z )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray103}%
+\begin{eqnarray}k_z \ \  & = & \ \  \pm
+\sqrt{ { \omega^2   \over  v^2 } \ -\ k_x^2 }
+\\& = & \ \  \pm \  {\omega \over v }\  
+\sqrt{ 1 \ -\  { v^2 \, k_x^2  \over  \omega^2 } \ }
+\\& = &\ \  \pm \  {\omega \over v }\,\  \cos \, \theta
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline799}%
+$ \exp ( -i \omega t \  + \  i\,k_z z ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline817}%
+$k_x^2 + k_z^2=\omega^2/v^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline833}%
+$e^{ i \phi }$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath121}%
+\begin{displaymath}p(x , z , t) \ =\ 
+\int  \int \  \left[\,P( k_x , k_z , t=0 )
+\, e^{ -i \omega ( k_x , k_z ) t } \right] \ 
+e^{ ik_x x + ik_z z }  dk_x \, dk_z 
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline843}%
+$ \phi = [ - \omega ( k_x , k_z ) \ +$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline845}%
+$ k_x \  (x / t) \ +\  k_z \  (z /t) ] t $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline851}%
+$ \partial \phi / \partial k_x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline853}%
+$ \partial \phi / \partial k_z $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath125}%
+\begin{displaymath}p(x , z , t) \ =\  \int \int \  \left[\,P( k_x , z=0 , \omega ) \  e^{
+ik_z ( \omega , k_x ) z } \right] \ 
+e^{{-i} \omega t + ik_x x } \  d \omega \, dk_x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline857}%
+$ P(k_x , 0 , \omega  ) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline867}%
+$ \tau $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline869}%
+$(x, \tau$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath132}%
+\begin{displaymath}\tau \ \ =\ \  {2\,z  \over  v_{\rm true} } \ \ =\ \  {z \over  v_{\rm half} }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath139}%
+\begin{displaymath}\tau (z) \ \ =\ \  \int_0^z \  {dz \over v (z) }
+\ \ \ \ \ \ \ \ \  {\rm or} \ \ \ \ \ \ \ \ 
+{ d \tau   \over dz }\ \ =\ \  {1 \over v }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray147}%
+\begin{eqnarray}x^2 \ +\  z^2 \ \ &=&\ \  v^2 \, t^2
+\\{ x^2   \over  v^2 } \ \ +\  \tau^2 \ \ &=&\ \  t^2
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline889}%
+$(x, \tau )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath173}%
+\begin{displaymath}\hbox{FT}^{-1} ( e^{{i} \, k_z \, z } ) \quad =\quad
+{1 \over \pi }\  { \partial \    \over  \partial z_0  } \ 
+{{\rm step} ( t \,-\, r/v )  
+\over  \sqrt{ t^2 \,-\, r^2 / v^2 }}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline903}%
+$\sqrt{ x^2 \,+\, (z-z_0 )^2 }$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline911}%
+$\times$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline923}%
+$ \Delta z $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath205}%
+\begin{displaymath}e^{ i\,k_z \Delta z }
+\quad =\quad
+\exp \left\{  \  - \ i \, {\omega \over v }\ \sqrt{
+1 \ -\  \left( { v\,k_x   \over \omega } \right)^2 }
+\  \Delta z \right\}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline925}%
+$ \Delta \tau $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline927}%
+$ \Delta z = v \Delta \tau $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath211}%
+\begin{displaymath}C\quad =\quad
+\exp  \left\{ \  - \,i \, \omega \  \Delta \tau\,\sqrt{
+1 \ -\  \left( { v\,k_x   \over \omega } \right)^2 }
+\ \ \right\}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath951}%
+\begin{displaymath}\vbox{
+\begin{tabbing}
+  $U(\omega, k_x, \tau = 0) = FT[u(t, x)]$                   \\  For \= $\tau = \triangle\tau, 2\triangle\tau$,
+         \ldots, end of time axis on seismogram   \\      \> For all \= $k_x$                        \\      \>         \> For all \= $\omega$            \\      \>         \>        \> $C = $exp$(-i\omega \triangle
+            \tau \sqrt{1 - v^2 k_x^2/ \omega^2}$   \\      \>         \>        \> $U(\omega, k_x, \tau) = 
+			       U(\omega, k_x, \tau - \Delta\tau ) \ast C$  \\      \> For all \= $k_x$                         \\      \>         \> Image$ (k_x, \tau) = 0$.        \\      \>         \> For all \= $\omega$            \\      \>         \>        \> Image$(k_x, \tau) = 
+			      $Image$(k_x, \tau) + U(\omega, k_x, \tau)$   \\      \> image$(x, \tau) = FT[$Image$(k_x, \tau)]$    \\\end{tabbing}
+}\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline953}%
+$\tau =0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline955}%
+$\tau>0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline957}%
+$U(\omega, k_x, \tau)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline963}%
+$\omega =0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline971}%
+$\sgn(\omega ) =\omega /|\omega |$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline979}%
+$\exp ( i \, k_z \, \Delta \, z )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath983}%
+\begin{displaymath}\vbox{
+\begin{tabbing}
+Image$(k_x, z) = FT[$image$(x, z)]$    \\For \= all $\omega$ and all $k_x$    \\    \> $U(\omega, k_x) = 0$.         \\For all $\omega$ \{                  \\For all $k_x$ \{                     \\For $z = z_{\rm max}, z_{\rm max} -\triangle z, z_{\rm max} -2\triangle z
+         $, \ldots, $0$ \{           \\    \> $C = \exp(+i\triangle z\omega\sqrt{v^{-2} -
+            {k_x}^2/\omega^2}$          \\    \> $U(\omega, k_x) = U(\omega, k_x) \ast C $     \\    \> $U(\omega, k_x) = U(\omega, k_x)  + $Image$(k_x, z)$     \\    \> \} \} \}                      \\$u(t, x) = FT[U(\omega, k_x)]$       \\\end{tabbing}
+}\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath997}%
+\begin{displaymath}p(x,t) \ \ \rightarrow \ \  P(k_x , \omega ) \ \  \rightarrow \ \ 
+P '  ( k_x ,k_z \ =\  \sqrt{ \omega^2 / v^2 \ -\  k_x^2 } )
+\ \  \rightarrow \ \  p'(x,z)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath236}%
+\begin{displaymath}P( \omega , k_x , z ) \ \ =\ \  e^{ i\,k_z z } \  P( \omega , k_x , z = 0 )
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath240}%
+\begin{displaymath}p(t,x,z) \ \ =\ \  \int \int \  e^{ i\,k_x x - i \omega t + i\,k_z z } \ 
+P( \omega , k_x , 0 ) \  d \omega \  dk_x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath243}%
+\begin{displaymath}\hbox{Image} (x,z) \ \ =\ \ 
+\int \int \  e^{ i\,k_x x } \ 
+e^{ i\,k_z ( \omega , k_x )\, z } \ 
+P( \omega , k_x , 0 ) \  d \omega \  dk_x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1009}%
+$(-i \omega t \ +\  ik_z z )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray253}%
+\begin{eqnarray}\omega \ \  & =& \ \ 
+-\,\sgn (k_z ) \ v \sqrt {  k_x^2 \ +\  k_z^2  }
+\\{ d \omega \    \over  d k_z } \ \  & =& \ \ 
+-\,\sgn (k_z ) \  v \  { k_z   \over  \sqrt { k_x^2 \ +\  k_z^2 } }
+\\{ d \omega \    \over  d k_z } \ \  & = &\ \ 
+	{-\,v | k_z |  \over  \sqrt { k_x^2 \ +\  k_z^2 } }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath267}%
+\begin{displaymath}\hbox{Image}(x,z) \quad =\quad
+\int \int  e^{ ik_z z + ik_x x } \,
+\left\{ \  
+P [ \omega ( k_x , k_z ) , k_x , 0 ] \,
+{ v | k_z |   \over   \sqrt { k_x^2 + k_z^2 } } \, \right\}
+\, dk_z \, dk_x
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1033}%
+$P( \omega , k_x , 0)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1043}%
+$ \cos \, \theta $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1049}%
+$z=z_{\rm max}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1065}%
+$\sgn(x) = x/|x|$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1067}%
+$\cos\theta$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+\stepcounter{subsection}
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1071}%
+$90^\circ$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1073}%
+$\Delta T$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1077}%
+$T/ \Delta T$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1083}%
+$45^\circ$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1085}%
+$\sqrt{2}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1101}%
+$t_{\rm max}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1103}%
+$\cos (z/vt)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1105}%
+$60^\circ$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath379}%
+\begin{displaymath}k_x^2 \ +\  k_z^2 \quad =\quad{ \omega^2   \over  v^2 }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1109}%
+$ \sin  \theta = v  k_x / \omega $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1111}%
+$ \sin \, \theta $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1113}%
+$ v \, k_x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1121}%
+$| \omega | > v(z) \, | k_x | $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath388}%
+\begin{displaymath}e^{ \pm \,i\, \sqrt { \omega^2 / v^2 \,-\, k_x^2 } \, z }
+\quad =\quad
+e^{ \pm \sqrt { k_x^2 \,-\, \omega^2 / v^2 } \, z }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1131}%
+$ k_z = \pm i k_x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1137}%
+$ V \, k_x $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1161}%
+$^\circ$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1165}%
+$\partial / \partial z$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1169}%
+$\partial / \partial x$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1173}%
+$2t_0 , \ 3t_0 , \ 4t_0 , ...$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1177}%
+$3t_0 , \ 5t_0 , \ 7t_0 , ...$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1183}%
+$z\,=\,0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1187}%
+${\partial P}/{\partial z}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1189}%
+$\,z=\,0$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath424}%
+\begin{displaymath}k_z \quad =\quad\pm \ 
+\sqrt {  {\omega^2  \over v^2} \ \ -\ \  k_x^2     }
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray431}%
+\begin{eqnarray}{\partial \   \over \partial t} &=& -\,i\,\omega
+\\{\partial \   \over \partial x} &=& \ \  i\,k_x
+\\{\partial \   \over \partial z} &=& \ \  i\,k_z
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1215}%
+${\partial t_0}/{\partial x}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray463}%
+\begin{eqnarray}{\partial t_0 \over \partial x} \ \ \ &=&\ \ \  { \sin \, \theta  \over v }
+\\{\partial t_0 \over \partial z} \ \ \ &=&\ \ \  { \cos \, \theta  \over v }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1233}%
+$p\,=\,{\partial t_0}/{\partial x}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1241}%
+$p\ =\ {\partial t_0}/{\partial x}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray489}%
+\begin{eqnarray}{\partial t_0  \over \partial x} \ \ \ &=&\ \ \ {\sin\,\theta  \over v }\quad =\quad p
+\\{\partial t_0  \over \partial z}\ \ \ &=&\ \ \ 
+{\cos\,\theta  \over v }\quad =\quad\sqrt{
+ {1 \over v (z)^2}\ -\ p^2  }
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray498}%
+\begin{eqnarray}t(x,z) \ \ \ &=&\ \ \ {\sin\,\theta  \over v }\  x\ +\ \int_0^z\ 
+{\cos\,\theta  \over v }\ d z
+\\t(x,z)\ \ \ &=&\ \ \ p\,x\ +\ \int_0^z\ 
+\sqrt{ {1 \over v ( z ) ^2 }\ -\ 
+p^2 } \ \ d z
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1247}%
+$\partial t_0 / \partial z $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath511}%
+\begin{displaymath}\hbox{SnellWave}(t,x,z)\quad =\quad f \, \left( \  t\ -\ 
+p\,x\ -\  \int_0^z\ 
+\sqrt{ {1 \over v ( z )^2}\ -\ p^2 } \ \ dz \  \right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath517}%
+\begin{displaymath}{\partial P(t,z)  \over \partial z} \quad =\quad-\ {1 \over v }\ {\partial P(t,z) 
+\over \partial t}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray523}%
+\begin{eqnarray}P(t,z) &=& f \left( \  t\ -\ {z \over v }\  \right)\ \ \ \ \ \ \ \ \ \ \  
+						{\rm for\ constant\ \ }v
+\\P(t,z) &=& f \left( \ t\ -\ \int_0^z\  {dz \over v (z) } \  \right)
+						\ \ \ \ \ \ {\rm for} \ v(z)
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath531}%
+\begin{displaymath}{\partial P(t,x,z)  \over \partial z} \quad =\quad
+-\  {\partial t_0  \over \partial z} \  {\partial P(t,x,z)  \over \partial t}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath537}%
+\begin{displaymath}P(t,x,z) \quad =\quad f ( t\ -\ p\,x\ -\ \int_0^z\ 
+{\partial t_0  \over \partial z} \  dz )
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1257}%
+$1/({\partial t_0}/{\partial z}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray550}%
+\begin{eqnarray}{\partial P(t,x,z) \over \partial z}\ \ \ &=&\ \ \ -\ {\cos\,\theta  \over v }\ 
+				{\partial P(t,x,z) \over \partial t}
+\\{\partial P(t,x,z) \over \partial z}\ \ \ &=&\ \ \ -\  
+				\sqrt{ {1 \over v ( z )^2}\ -\ p^2 }\ \ 
+				{\partial P(t,x,z)  \over \partial t}
+\\{\partial P(t,x,z)  \over \partial z}\ \ \ &=&\ \ \ - \  
+\sqrt{ {1 \over v(z)^2}\ -\ 
+{ \left( {\partial t_0  \over \partial x}  \right)}^2 } \ \ 
+				{\partial P(t,x,z)  \over \partial t}
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1265}%
+${\partial t_0}/{\partial x} = p$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1275}%
+$\exp ( -\, i \omega t\,+\,i\,k_x x )$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1277}%
+$ {\partial t_0}/{\partial x} \,=\, k_x / \omega $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1279}%
+$p\,=\,k_x / \omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath579}%
+\begin{displaymath}
+
+\fbox {\rule[-.4cm]{0cm}{1cm}$\displaystyle
+{\strut \partial t_0 \over \partial x}
+\hspace{.2in} =\hspace{.2in}\displaystyle {\strut \sin\theta \over v}
+\hspace{.2in} =\hspace{.2in} p \hspace{.2in}=\hspace{.2in}
+\displaystyle {\strut k_x \over \omega}$}
+
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1285}%
+$\partial / \partial t$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1287}%
+$- i \omega$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath600}%
+\begin{displaymath}{\partial P( \omega , k_x ,z)  \over \partial z} \quad =\quad+\ {i \omega} \ 
+\sqrt{
+{1 \over  v(z)^2} \ \ -\ { k_x^2  \over \omega^2}
+ } \ \ P( \omega , k_x ,z)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath609}%
+\begin{displaymath}P( \omega , k_x ,z)
+ \quad =\quad\exp \left( \,  i \omega
+ \int_0^z\ 
+\sqrt{{1 \over v(z)^2}\ -\ {k_x^2  \over \omega^2 }\  } \ \ dz \   \right)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1307}%
+$\ \ (t,x,z)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1309}%
+$\ \ ( \omega ,x,z)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1311}%
+$\ \ ( \omega , k_x , z)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline1313}%
+$\ \ ( \omega ,p,z)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+
+\end{document}

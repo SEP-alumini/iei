@@ -1,0 +1,88 @@
+\righthead{Computer Assignment 2}
+\lefthead{GP284} 
+
+\title{Time shifting in the frequency domain}
+{\bf Your Name:}
+\ABS{
+Welcome to Geophysics-284 computer problem assignments. You can do the
+assignment either on workstations or on terminals.
+Shifting a time series is equivalent to multiplication
+in the frequency domain.  For this exercise, you are given
+a real seismogram recorded in the Barents Sea.  It was recorded
+with a sampling rate of 4 millisec.
+}
+
+\mhead{Your Job:}
+\begin{itemize}
+\item[1.] Execute the program, as given, to see the input seismogram
+	   after both forward and inverse Fourier transformation.
+	   Plot both real and imaginary parts.
+
+\item[2.]  Delay the seismogram by 1 second (shift=1.) by multiplying its
+	   Fourier transform by a complex exponential. You'll need to use the 
+	   Fortran function 'cexp'. Plot both real and imaginary parts.  
+	   Identify and explain at least two computational artifacts: one
+	   in the real part and one in the imaginary part.
+
+\item[3.] Hand in the plots of the real and imaginary parts for each of 1-2.
+	   Also hand in the program listing for part 2. The plots and the 
+	   program should be included in this document.
+
+\end{itemize}
+
+
+\mhead{Commands:}
+
+\begin{itemize}
+\item	Compile the program with the command:
+
+		{\tt cake 10.x}
+
+\item   Generate the input data:
+
+		{\tt cake H10}
+
+\item	Next run it and plot the output on your terminal with the commands:
+
+	to see the real part:
+
+		{\tt 10.x <H10 shift=0. | Real | Graph | Tube}
+
+        to see the imaginary part
+
+		{\tt 10.x <H10 shift=0. | Imag | Graph | Tube}
+
+\item   to see it on the rastertek use {\tt Rpen} instead of {\tt Tube}
+
+\item   to get hardcopies replace {\tt Tube} by {Pspen printer=lw}
+
+\item   You can make a hardcopy of this text with the command:
+	
+		{\tt texpr -s printer=lw assignment.tex}
+		
+		lw means the laserwriter in the terminal room
+\end{itemize}
+	
+
+\mhead{The program}
+	The value of the variable "shift" in the program will be determined
+	by the "shift=" parameter on the command line. The shift should be
+	in units of seconds, so you'll have to use dt to convert to any other
+	units you might want to use.
+
+	Hint: What does a zero shift correspond to in the frequency domain?
+	A shift the same length as the total length of the data? Half the
+	length of the data? If you can first answer these questions, then
+	this exercise should be easy.
+
+\shead{Listing}
+\listing{10.r}
+
+
+
+
+
+
+
+
+

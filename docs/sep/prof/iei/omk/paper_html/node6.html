@@ -1,0 +1,273 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The input-output relation</TITLE>
+<META NAME="description" CONTENT="The input-output relation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node7.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node7.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node7.html">Travel-time depth</A>
+<B> Up:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node2.html">PLANE-WAVE SUPERPOSITION</A>
+<B> Previous:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node5.html">Waves in Fourier space</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00114000000000000000">
+The input-output relation</A>
+</H2>
+<P><P>
+At the heart of the migration process is the operation
+of downward continuing data.
+Given the input data on the plane of the earth's surface <I>z</I>=0,
+we must manufacture the data that could be recorded at depth  <I>z</I>.
+This is most easily done in the Fourier domain.
+Mathematically shifting on the <I>z</I>-axis is like
+shifting on the time <I>t</I>-axis.
+To shift on time by an amount <I>t<SUB>0</SUB></I> we multiply by <IMG WIDTH="64" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img28.gif"
+ ALT="$\exp(i\omega t_0)$"> and
+to shift on depth by an amount <I>z<SUB>0</SUB></I> we multiply by <IMG WIDTH="70" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img29.gif"
+ ALT="$\exp(i k_z z_0)$">.It is not quite this trivial however:
+the data field is not evidently a function of <I>k</I><SUB><I>z</I></SUB> because
+we do not have data given on a <I>z</I>-axis so we cannot
+simply Fourier transform it to <I>k</I><SUB><I>z</I></SUB>.
+Instead we have
+<A NAME="eqn:2p10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p10">&#160;</A><IMG WIDTH="287" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img30.gif"
+ ALT="\begin{displaymath}
+P( \omega , k_x , z ) \ \ =\ \ P( \omega , k_x , 0 )
+\ e^{ i\,k_z ( \omega , k_x ) z }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+Since the operation is a multiplication in the Fourier domain,
+it may be described as the engineering diagram
+in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node6.html#fig:inout">5</A>.
+<P><CENTER>
+<A NAME="fig:inout">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/omk/Gif/inout.gif" width=375 ALT = "inout"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/omk/Gif/inout.gif">inout</A>
+<BR>
+Figure 5</STRONG>  
+<BR>
+ <A HREF="../Gif/inout_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Downward continuation is a product relationship
+in both the <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$">-domain and the <I>k</I><SUB><I>x</I></SUB>-domain.
+What does the filter look like in the time and space domain?
+It turns out like a cone, that is,
+it is roughly an impulse function
+of  <IMG WIDTH="109" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img31.gif"
+ ALT="$x^2 \,+\,z^2 \,- \ v^2 t^2$">.More precisely, it is the Huygens secondary wave source
+that was exemplified by ocean waves entering a gap through a storm barrier.
+Adding up the response of multiple gaps in
+the barrier would be convolution over  <I>x</I>.
+Superposing many incident ocean waves would be convolution over  <I>t</I>.
+<P><P>
+Now let us see why the downward continuation filter
+has the mathematical form stated.
+Every point in the <IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img32.gif"
+ ALT="$( \omega , k_x )$">-plane refers to a sinusoidal plane wave.
+The variation with depth will also be sinusoidal,
+namely  <IMG WIDTH="64" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img33.gif"
+ ALT="$\exp ( i k_z z )$">.The value of  <I>k</I><SUB><I>z</I></SUB> for the plane wave
+is found simply by solving equation&nbsp;(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node5.html#eqn:2p8">8</A>):
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:2p11a">&#160;</A><A NAME="eqn:2p11b">&#160;</A><A NAME="eqn:2p11c">&#160;</A><A NAME="eqn:2p11a">&#160;</A><A NAME="eqn:2p11b">&#160;</A><A NAME="eqn:2p11c">&#160;</A><A NAME="eqn:2p11c">&#160;</A><A NAME="eqn:2p11b">&#160;</A><A NAME="eqn:2p11a">&#160;</A><IMG WIDTH="231" HEIGHT="141" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img34.gif"
+ ALT="\begin{eqnarray}
+k_z \ \ & = & \ \ \pm
+\sqrt{ { \omega^2 \over v^2 } \ -\ k_x^2 ...
+ ...mega^2 } \ }
+\\ & = &\ \ \pm \ {\omega \over v }\,\ \cos \, \theta\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(11)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+Choice of the <EM>plus </EM> sign
+means that  <IMG WIDTH="131" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img35.gif"
+ ALT="$ \exp ( -i \omega t \ + \ i\,k_z z ) $"> is a
+<EM>down</EM> going wave
+(because the phase will stay constant if  <I>z</I> increases as  <I>t</I> increases).
+Choice of a <EM>minus </EM> sign makes the wave <EM>up</EM> coming.
+The exploding-reflector concept requires upcoming waves,
+so we nearly always use the minus sign,
+whether we are migrating or modeling.
+<P><P>
+Mathematically we can imagine an arbitrary function of <I>t</I>, <I>x</I>, and <I>z</I>.
+Its three-dimensional Fourier transform fills a volume in the space of
+<IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>, and <I>k</I><SUB><I>z</I></SUB>.
+This arbitrary function is not a wavefield unless it vanishes
+everywhere except the cone-shaped surface
+<IMG WIDTH="111" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img36.gif"
+ ALT="$k_x^2 + k_z^2=\omega^2/v^2$"> given by the wave equation.
+Thus equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node6.html#eqn:2p10">9</A>) makes sense even though we
+cannot Fourier transform data over the <I>z</I>-axis because we
+don't observe data along the <I>z</I>-axis.
+It makes sense because if we know the mathematical function
+is a wavefield and if we know its Fourier transform over
+<IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img1.gif"
+ ALT="$\omega$"> and <I>k</I><SUB><I>x</I></SUB>, then we know its Fourier transform at any <I>k</I><SUB><I>z</I></SUB>
+and we can ``delay'' it in <I>z</I> (downward shift)
+by multiplying by <IMG WIDTH="64" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img33.gif"
+ ALT="$\exp ( i k_z z )$">.<P><P>
+The input-output filter, being of the form  <IMG WIDTH="16" HEIGHT="15" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img37.gif"
+ ALT="$e^{ i \phi }$">, appears
+to be a phase-shifting filter with
+<EM>
+no amplitude scaling.
+</EM>
+This bodes well for our plans to deconvolve.
+It means that signal-to-noise power considerations will be much
+less relevant for migration than for ordinary filtering.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Suppose that you are able to observe some shear waves at
+ordinary seismic frequencies.
+Is the spatial resolution better, equal, or worse than usual?
+Why?
+<LI>
+Scan this book for hyperbolic arrivals on field data and measure the
+Fresnel zone width.
+Where zero offset recordings are not made,
+a valid approximation is to measure  <IMG WIDTH="26" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img9.gif"
+ ALT="$\Delta x_2$"> along a <EM>tilted </EM> line.
+<LI>
+Evolution of a wavefield with time is described by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="493" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img38.gif"
+ ALT="\begin{displaymath}
+p(x , z , t) \ =\ 
+\int \int \ \left[\,P( k_x , k_z , t=0 )
+...
+ ... k_x , k_z ) t } \right] \ 
+e^{ ik_x x + ik_z z } dk_x \, dk_z \end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+Let  <I>P</I>(<I>k</I><SUB><I>x</I></SUB> , <I>k</I><SUB><I>z</I></SUB> , 0  ) be constant, signifying a point
+source at the origin in  (<I>x</I> , <I>z</I>)-space.
+Let  <I>t</I> be very large, meaning that
+phase = <IMG WIDTH="124" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img39.gif"
+ ALT="$ \phi = [ - \omega ( k_x , k_z ) \ +$"><IMG WIDTH="149" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img40.gif"
+ ALT="$ k_x \ (x / t) \ +\ k_z \ (z /t) ] t $"> in
+the integration is rapidly alternating with
+changes in  <I>k</I><SUB><I>x</I></SUB> and  <I>k</I><SUB><I>z</I></SUB>.
+Assume that the only significant contribution
+to the integral comes when the phase is stationary,
+that is,
+where  <IMG WIDTH="48" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img41.gif"
+ ALT="$ \partial \phi / \partial k_x $"> and
+<IMG WIDTH="48" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img42.gif"
+ ALT="$ \partial \phi / \partial k_z $"> both vanish.
+Where is the energy in (<I>x</I> , <I>z</I> , <I>t</I>)-space?
+<LI>
+Downward continuation of a wave is expressed by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="488" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img43.gif"
+ ALT="\begin{displaymath}
+p(x , z , t) \ =\ \int \int \ \left[\,P( k_x , z=0 , \omega ...
+ ...) z } \right] \ 
+e^{{-i} \omega t + ik_x x } \ d \omega \, dk_x\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Let  <IMG WIDTH="73" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/img44.gif"
+ ALT="$ P(k_x , 0 , \omega ) $"> be constant, signifying a point
+source at the origin in  (<I>x</I> , <I>t</I>)-space.
+Where is the energy in (<I>x</I> , <I>z</I> , <I>t</I>)-space?
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node7.html">Travel-time depth</A>
+<B> Up:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node2.html">PLANE-WAVE SUPERPOSITION</A>
+<B> Previous:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omk/paper_html/node5.html">Waves in Fourier space</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

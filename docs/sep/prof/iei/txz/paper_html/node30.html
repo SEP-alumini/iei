@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Stability of the explicit heat-flow equation</TITLE>
+<META NAME="description" CONTENT="Stability of the explicit heat-flow equation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html377"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html383"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html386"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">Explicit 15 degree migration</A>
+<B> Up:</B> <A NAME="tex2html384"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<B> Previous:</B> <A NAME="tex2html378"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00151000000000000000">
+Stability of the explicit heat-flow equation</A>
+</H2>
+<P><P>
+Begin with the heat-flow equation and Fourier transform over space.
+Thus  <IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img68.gif"
+ ALT="$\partial^2 /
+\partial x^2$"> becomes simply  - <I>k<SUP>2</SUP></I>,
+and
+<A NAME="eqn:8p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p5">&#160;</A><IMG WIDTH="149" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img143.gif"
+ ALT="\begin{displaymath}
+{\partial q \over \partial t } \eq - \ { \sigma \over c } \ k^2 \ q\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(69)</TD></TR>
+</TABLE>
+Finite differencing explicitly over time gives an equation
+that is identical in form to the inflation-of-money equation:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8p6a">&#160;</A><A NAME="eqn:8p6b">&#160;</A><A NAME="eqn:8p6a">&#160;</A><A NAME="eqn:8p6b">&#160;</A><A NAME="eqn:8p6b">&#160;</A><A NAME="eqn:8p6a">&#160;</A><IMG WIDTH="308" HEIGHT="77" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img144.gif"
+ ALT="\begin{eqnarray}
+{ q_{t+1} \ -\ q_t \over \Delta t } \ \ \ &=&\ \ \ 
+-\ { \sigma...
+ ...
+\left( 1 \ - \ { \sigma \, \Delta t \over c } \ k^2 \right) \ q_t\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(70)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(71)</TD></TR>
+</TABLE>
+For stability, the magnitude of  <I>q</I><SUB><I>t</I>+1</SUB> should be less than or equal to 
+the magnitude of  <I>q</I><SUB><I>t</I></SUB>.
+This requires the factor in parentheses to have a magnitude less than
+or equal to unity.
+The dangerous case is when the factor is more negative than  -1.
+There is instability when  <IMG WIDTH="102" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img145.gif"
+ ALT="$k^2 \gt 2c / ( \sigma \, \Delta t )$">.This means that the high frequencies are diverging with time.
+The explicit finite differencing on the time axis has caused disaster
+for short wavelengths on the space axis.
+Surprisingly, this disaster can be recouped by differencing
+the space axis coarsely enough!
+The second space derivative in the Fourier transform domain
+is  <IMG WIDTH="28" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img146.gif"
+ ALT="$ - \, k^2 $">.When the <I>x</I>-axis is discretized it becomes  <IMG WIDTH="25" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img147.gif"
+ ALT="$ - \hat k^2 $">.So, to discretize (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html#eqn:8p5">69</A>),
+(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html#eqn:8p6a">70</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html#eqn:8p6b">71</A>), just replace <I>k</I>
+by  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img135.gif"
+ ALT="$\hat k$">.Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html#eqn:8p4c">68</A>) shows that <IMG WIDTH="13" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img142.gif"
+ ALT="$ \hat k^2 $"> has an upper limit
+of  <IMG WIDTH="89" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img148.gif"
+ ALT="$ \hat k^2 \ =\ 4 / \Delta x^2 $"> at
+the Nyquist frequency  <IMG WIDTH="60" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img139.gif"
+ ALT="$ k \Delta x = \pi $">.Finally, the factor in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html#eqn:8p6b">71</A>) will be
+less than unity and there will be stability if
+<A NAME="eqn:8p7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p7">&#160;</A><IMG WIDTH="205" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img149.gif"
+ ALT="\begin{displaymath}
+\hat k^2 \eq { 4 \over \Delta x^2 }\ \ \ \le\ \ \ 
+{ 2 \, c \over \sigma \, \Delta t }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(72)</TD></TR>
+</TABLE>
+Evidently instability can be averted by a sufficiently dense sampling
+of time compared to space.
+Such a solution becomes unbearably costly, however, when the heat
+conductivity  <IMG WIDTH="30" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img150.gif"
+ ALT="$ \sigma ( x ) $"> takes on a wide range of values.
+For problems in one space dimension, there is an easy escape
+in implicit methods.
+For problems in higher-dimensional spaces, explicit methods
+must be used.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html377"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html383"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html385"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html386"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">Explicit 15 degree migration</A>
+<B> Up:</B> <A NAME="tex2html384"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<B> Previous:</B> <A NAME="tex2html378"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,52 @@
+#define IEI
+#define CHAPTER omk
+$#define USRLIBS -liei
+#include <SEP.defs>
+$#define FIGLIST ft2dofpulse stolt4 ftexer  DONT WANT stolt4 from here.
+#define FIGLIST ft2dofpulse ftexer
+
+#define WIGGLE Wiggle transp=y yreverse=1 title=" " 
+#define RASTER Byte pclip=100 | Ta2vplot xll=1 yll=1 xur=10 yur=10 fastplot=20
+
+default& : tube
+
+FIGDIR/stolt4.v& : stolt4.H
+	    < stolt4.H RASTER >stolt4.V out=FIGDIR/stolt4.v
+
+FIGDIR/ftexer.v : tx.v fk.v 
+	vp_SideBySideIso tx.v fk.v > FIGDIR/ftexer.v
+
+FIGDIR/%.v& : %.H 
+	    < %.H WIGGLE >%.V out=FIGDIR/%.v
+
+%.v& : %.H 
+	    < %.H WIGGLE >%.V out=%.v
+
+ft2dofpulse.H:	ft2dofpulse
+	ft2dofpulse - | Real  > ft2dofpulse.H
+
+stolt.H: stolttest
+	stolttest  - | Real  | Gpow gpow=.25 > stolt.H
+
+stolt4.H: stolt.H
+	Merge axis=1 space=n stolt.H stolt.H > junk1.H
+	Merge axis=2 space=n junk1.H junk1.H > stolt4.H
+
+tx.H:	tx 
+	tx -   | Real > tx.H
+
+fk.H:	tx 
+	tx - | Ft3d sign1=1 sign2=-1 | Cabs > fk.H
+
+Phase: Phase.o
+	LD LDOPTS Phase.o  IEILIB PVILIB SEPLIB FLIB2 SYSLIB  -o Phase
+
+	
+clean&: jclean
+	@-/bin/rm *.o *.f junk* *.H *.V *.v
+	@-/bin/rm -f stolttest ft2dofpulse tx Phase
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>
+

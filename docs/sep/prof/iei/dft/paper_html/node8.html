@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Shifted spectrum</TITLE>
+<META NAME="description" CONTENT="Shifted spectrum">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node9.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node9.html">TWO-DIMENSIONAL FT</A>
+<B> Up:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">SETTING UP THE FAST</A>
+<B> Previous:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">SETTING UP THE FAST</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00131000000000000000">
+Shifted spectrum</A>
+</H2>
+<P>
+I have omitted a bit of theory here that is found in PVI.
+<P><P>
+For an FT matrix of arbitrary size <I>N</I>,
+the desired shift is <I>N</I>/2, so values at alternate points
+in the time axis are multiplied by -1.
+A subroutine for that purpose is <TT>fth()</TT>.<A NAME="_prog:fth">&#160;</A> <PRE>
+# FT a vector in a matrix, with first omega = - pi
+#
+subroutine  fth( adj,sign, m1, n12, cx)
+integer i,       adj,      m1, n12
+real sign
+complex cx(m1,n12)
+temporary complex temp(n12)
+do i= 1, n12
+        temp(i) = cx(1,i)
+if( adj == 0)   { do i= 2, n12, 2
+                        temp(i) =  -temp(i)
+                  call ftu(  sign, n12, temp)
+                }
+else            { call ftu( -sign, n12, temp)
+                  do i= 2, n12, 2
+                        temp(i) =  -temp(i)
+                }
+do i= 1, n12
+        cx(1,i) = temp(i)
+return; end
+<P></PRE>
+<P>
+To Fourier transform a 1024-point complex vector <TT>cx(1024)</TT>
+and then inverse transform it, you would
+<PRE>
+call fth( 0, 1., 1, 1024, cx)
+ call fth( 1, 1., 1, 1024, cx)
+</PRE>
+<P>
+You might wonder about the apparent redundancy of using both
+the argument <TT>conj</TT> and the argument <TT>sign</TT>.
+Having two arguments instead of one allows
+us to define the <EM>forward</EM> transform for a <EM>time</EM> axis
+with the opposite sign as
+             the      forward  transform for a <EM>space</EM> axis.
+<P>
+The subroutine <TT>fth()</TT> is somewhat cluttered by
+the inclusion of a
+frequently needed practical feature--namely,
+the facility to extract vectors from a matrix,
+transform the vectors, and then restore them into the matrix.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html97"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node9.html">TWO-DIMENSIONAL FT</A>
+<B> Up:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">SETTING UP THE FAST</A>
+<B> Previous:</B> <A NAME="tex2html98"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dft/paper_html/node7.html">SETTING UP THE FAST</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

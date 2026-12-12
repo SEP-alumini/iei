@@ -1,0 +1,156 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>COSMETIC ASPECT OF WAVE EXTRAPOLATION</TITLE>
+<META NAME="description" CONTENT="COSMETIC ASPECT OF WAVE EXTRAPOLATION">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">t squared</A>
+<B> Up:</B> <A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node4.html">A production pitfall: weak</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+COSMETIC ASPECT OF WAVE EXTRAPOLATION</A>
+</H1>
+<P><P>
+Frequency filtering, dip filtering, and gain control are
+three processes whose purposes seem to be largely cosmetic:
+they are used to improve the appearance of data.
+The criteria used to choose the quantitative parameters of 
+these and similar processes
+are often vague and relate to human experience or visual perception.
+In principle, it should be possible to 
+choose the parameters by invoking information theory
+and using objective criteria such as signal and noise dip spectra.
+But in routine practice this is not yet being done.
+<P><P>
+The importance of cosmetic processes is not to be underestimated.
+On many occasions, for example, a comparison of processing techniques
+(in order to choose a contractor perhaps?)
+has been frustrated by an accidental change in cosmetic parameters.
+These cosmetic processes arise naturally within wave-propagation theory.
+It seems best to first understand how they arise,
+and then to build them into the processing,
+rather than try to append them in some artificial way after the processing.
+The individual parts of the wave-extrapolation equations
+will now be examined to show their cosmetic effects.
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html129"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html#SECTION00111000000000000000">
+t  squared</A>
+<LI><A NAME="tex2html130"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node7.html#SECTION00112000000000000000">
+Noise, surface waves and clip</A>
+<LI><A NAME="tex2html131"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node8.html#SECTION00113000000000000000">
+Complex velocity in the 5 degree equation</A>
+<LI><A NAME="tex2html132"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node9.html#SECTION00114000000000000000">
+Absorption</A>
+<LI><A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node10.html#SECTION00115000000000000000">
+Dispersion</A>
+<LI><A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node11.html#SECTION00116000000000000000">
+False semicircles in migrated data</A>
+<LI><A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node12.html#SECTION00117000000000000000">
+Zapping multiples in dip space</A>
+<LI><A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node13.html#SECTION00118000000000000000">
+Mixed appearance of dip-filtered data</A>
+<LI><A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node14.html#SECTION00119000000000000000">
+Accentuating faults</A>
+<LI><A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node15.html#SECTION001110000000000000000">
+Dip filtering</A>
+<LI><A NAME="tex2html139"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node16.html#SECTION001111000000000000000">
+Gain control does dip filtering too</A>
+<LI><A NAME="tex2html140"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node17.html#SECTION001112000000000000000">
+Rejection by incoherence or rejection by filtering?</A>
+<LI><A NAME="tex2html141"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node18.html#SECTION001113000000000000000">
+Spatial scaling before migration</A>
+<LI><A NAME="tex2html142"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node19.html#SECTION001114000000000000000">
+Exponential scaling</A>
+<LI><A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node20.html#SECTION001115000000000000000">
+The substitution operator</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html119"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html125"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">t squared</A>
+<B> Up:</B> <A NAME="tex2html126"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html120"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node4.html">A production pitfall: weak</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,210 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Slant stack and Fourier transform</TITLE>
+<META NAME="description" CONTENT="Slant stack and Fourier transform">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node15.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node15.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html207"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node15.html">Inverse slant stack</A>
+<B> Up:</B> <A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">SLANT STACK</A>
+<B> Previous:</B> <A NAME="tex2html202"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html">Interface velocity from head</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00126000000000000000">
+Slant stack and Fourier transform</A>
+</H2>
+<P><P>
+Let  <I>u</I>(<I>x</I>,<I>t</I>) be a wavefield.
+The <EM>slant stack </EM> <IMG WIDTH="44" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img33.gif"
+ ALT="$\bar u (p, \tau )$"> of the wavefield
+is defined mathematically by
+<A NAME="eqn:2p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p6">&#160;</A><IMG WIDTH="221" HEIGHT="64"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img36.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{\vert c\vert} \hline
+ \\ $\overline{u}(p, \tau) = \int u(x, \tau + px)\ dx$ 
+ \\  \\  \hline\end{tabular}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+<P><P>
+The integral across <I>x</I> in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p6">14</A>) is done at constant <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img15.gif"
+ ALT="$\tau$">, which
+is a slanting line in the (<I>x</I>,<I>t</I>)-plane.
+<P><P>
+Slant stack is readily expressed in Fourier space.
+The definition of the two-dimensional Fourier transformation of the
+wavefield  <I>u</I>(<I>x</I>,<I>t</I>) is
+<A NAME="eqn:2p7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p7">&#160;</A><IMG WIDTH="317" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img37.gif"
+ ALT="\begin{displaymath}
+U(k, \omega ) \eq
+\int \int \ e^{{i} \omega t \,-\, i k x} \ u(x,t)\ dx\ dt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Recall the definition of Snell's parameter
+in Fourier space  <IMG WIDTH="56" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img38.gif"
+ ALT="$p=k/ \omega$"> and
+use it to eliminate <I>k</I> from the 2-D Fourier transform (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p7">15</A>).
+<A NAME="eqn:2p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p8">&#160;</A><IMG WIDTH="333" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img39.gif"
+ ALT="\begin{displaymath}
+U( \omega p , \omega ) \eq 
+\int \int \ e^{{i} \omega (t\,-\,px) } \ u(x,t)\ dx\ dt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+Change the integration variable from  <I>t</I> to  <IMG WIDTH="71" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img20.gif"
+ ALT="$\tau = t-px$">.<A NAME="eqn:2p9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p9">&#160;</A><IMG WIDTH="375" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img40.gif"
+ ALT="\begin{displaymath}
+U( \omega p , \omega ) \eq 
+\int \ e^{{i}\omega\tau} \ [\ \int \ u(x, \tau \,+\,px )\ dx\ ]\ d \tau\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+Insert the definition (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p6">14</A>) into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p9">17</A>).
+<A NAME="eqn:2p10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p10">&#160;</A><IMG WIDTH="260" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img41.gif"
+ ALT="\begin{displaymath}
+U( \omega p , \omega ) \eq 
+\int \ e^{{i} \omega \tau } \ \, {\bar u} ( p, \tau ) \ d \tau\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+Think of  <IMG WIDTH="61" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img42.gif"
+ ALT="$U( \omega p, \omega )$"> as a one-dimensional function of  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img43.gif"
+ ALT="$\omega$">that is extracted from the <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img44.gif"
+ ALT="$(k, \omega )$">-plane
+along the line  <IMG WIDTH="48" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img45.gif"
+ ALT="$k = \omega p$">.<P><P>
+The inverse Fourier transform of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p10">18</A>) is
+<A NAME="eqn:2p11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p11">&#160;</A><IMG WIDTH="249" HEIGHT="64"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img46.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{\vert c\vert} \hline
+ \\ $\overline{u}(p, \...
+ ...U(\omega p, \omega)\ d\omega$\space \\  \\  \hline\end{tabular}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+<P><P>
+The result (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p11">19</A>) states that a slant stack can be created
+by Fourier-domain operations.
+First you transform  <I>u</I>(<I>x</I>,<I>t</I>) to  <IMG WIDTH="51" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img47.gif"
+ ALT="$U( k , \omega )$">.Then extract  <IMG WIDTH="61" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img42.gif"
+ ALT="$U( \omega p, \omega )$"> from   <IMG WIDTH="51" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img47.gif"
+ ALT="$U( k , \omega )$">.Finally, inverse transform from  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img43.gif"
+ ALT="$\omega$"> to  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img15.gif"
+ ALT="$\tau$"> and
+repeat the process for all interesting values of  <I>p</I>.
+<P><P>
+Getting  <IMG WIDTH="61" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img42.gif"
+ ALT="$U( \omega p, \omega )$"> from   <IMG WIDTH="51" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img47.gif"
+ ALT="$U( k , \omega )$"> seems easy,
+but this turns out to be the hard part.
+The line  <IMG WIDTH="48" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img45.gif"
+ ALT="$k = \omega p$"> will not pass nicely through all
+the mesh points (unless <IMG WIDTH="77" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img48.gif"
+ ALT="$p=\Delta t / \Delta x$">) so
+some interpolation must be done.
+As we have seen from the computational artifacts of Stolt migration,
+Fourier-domain interpolation should not be done casually.
+<P><P>
+Both (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p6">14</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p11">19</A>) are used in practice.
+In (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p6">14</A>) you have better control of truncation and aliasing.
+For large datasets, (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node14.html#eqn:2p11">19</A>) is much faster.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html207"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node15.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html210"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node15.html">Inverse slant stack</A>
+<B> Up:</B> <A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">SLANT STACK</A>
+<B> Previous:</B> <A NAME="tex2html202"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node13.html">Interface velocity from head</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

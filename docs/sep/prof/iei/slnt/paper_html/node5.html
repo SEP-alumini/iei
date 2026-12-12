@@ -1,0 +1,218 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>RADIAL TRACES</TITLE>
+<META NAME="description" CONTENT="RADIAL TRACES">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node6.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node6.html">Moveout-corrected radial traces</A>
+<B> Up:</B> <A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node1.html">Slanted waves</A>
+<B> Previous:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node4.html">Stepout review</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00110000000000000000">
+RADIAL TRACES</A>
+</H1>
+<P><P>
+Radial trace sections were introduced as an alternative
+to constant-offset sections.
+Previously
+the goal was to achieve a proper migration of 
+nonzero-offset data.
+We also saw the definition of dip moveout (DMO).
+DMO simplifies further analysis
+because after DMO we can analyze gathers
+assuming that they come from a horizontally layered earth.
+<P><P>
+A <EM>radial trace gather </EM> is defined by a deformation of
+an ordinary gather.
+Let the ordinary gather be denoted by  <I>P</I>(<I>x</I>,<I>t</I>).
+Let the radial parameter be denoted by  <I>r</I>=<I>x</I>/<I>t</I>.
+Then the radial trace gather  <I>P</I>'  (<I>r</I>,<I>t</I>) is defined
+by the deformation  <I>P</I>'  (<I>r</I>,<I>t</I>) = <I>P</I>(<I>rt</I>,<I>t</I>).
+<P><P>
+The horizontal location  <I>x</I> of the tip of a ray moves according
+to  <IMG WIDTH="76" HEIGHT="13" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img3.gif"
+ ALT="$x=vt\sin \theta$">.So in a constant-velocity medium,
+the radial trace with a fixed  <I>r</I>=<I>x</I>/<I>t</I> contains
+all the energy that propagates at angle  <IMG WIDTH="6" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img4.gif"
+ ALT="$\theta$">.<P><P>
+The constancy of propagation angle within a radial trace
+should be helpful in the analysis of multiple reflections.
+It should also be helpful in compensation for the shot waveform,
+since the antenna effects of the shot and geophone arrays
+are time-invariant on each radial trace.
+<P><P>
+Assuming reflectors at depth  <I>z</I><SUB><I>j</I></SUB> and constant velocity,
+hyperbolic travel-time curves are
+<A NAME="eqn:1p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1p1">&#160;</A><IMG WIDTH="157" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img5.gif"
+ ALT="\begin{displaymath}
+t^2 \, v^2 \eq x^2 \ +\ z_j^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+Let us see what happens to the hyperbola (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node5.html#eqn:1p1">2</A>) when the offset <I>x</I> is
+transformed to the radial parameter  <IMG WIDTH="55" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img6.gif"
+ ALT="$r\,=\,x/t$">.We get an equation for a family of curves
+in the (<I>r</I>,<I>t</I>)-plane (plotted in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node5.html#fig:radial1">2</A>.
+<A NAME="eqn:1p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1p2">&#160;</A><IMG WIDTH="177" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img7.gif"
+ ALT="\begin{displaymath}
+z_j^2 \eq t^2 \ ( \, v^2 \ -\ r^2 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+<P><CENTER>
+<A NAME="fig:radial1">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/radial1.gif" height=202 ALT = "radial1"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/radial1.gif">radial1</A>
+<BR>
+Figure 2</STRONG> 
+	Family of hyperbolas before and after transformation to radial space.
+<P>
+<BR>
+ <A HREF="../Gif/radial1_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/radial1_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/radial1_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/radial1_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/radial1_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+The asymptotes, instead of being 
+along sloping lines  <IMG WIDTH="76" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img8.gif"
+ ALT="$x^2 = \pm v^2 t^2$">,are along vertical lines  <IMG WIDTH="48" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img9.gif"
+ ALT="$r= \pm v$">.The filled region of the  (<I>r</I>,<I>t</I>)-plane is rectangular, while the filled
+region of the (<I>x</I>,<I>t</I>)-plane is triangular.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node5.html#fig:radial2">3</A> shows a field profile before and
+after transformation to radial space.
+<P><CENTER>
+<A NAME="fig:radial2">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/radial2.gif" height=180 ALT = "radial2"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/slnt/Gif/radial2.gif">radial2</A>
+<BR>
+Figure 3</STRONG> 
+	Field profile from Alberta (Western Geophysical)
+	interspersed with zero traces,
+	shown before and after radial-trace deformation.
+<P>
+<BR>
+ <A HREF="../Gif/radial2_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Zero traces were interspersed between live ones
+to clarify the shape of the deformation.
+To understand this deformation,
+it helps to remember that
+a field trace is a curve of constant <IMG WIDTH="48" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img10.gif"
+ ALT="$x\,=\,rt$">.<P><P>
+An interesting aspect of the radial-trace transformation
+is its effect on ground roll.
+A simple model of ground roll
+is a wave traveling horizontally at a constant rate.
+So on a radial-trace gather the ground roll
+is found as d.c. (zero frequency) on a few radial
+traces near  <IMG WIDTH="67" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img11.gif"
+ ALT="$r= \pm v_{\rm roll}$">.Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node6.html#fig:radial3">4</A> shows an approximation to the idealization.
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html111"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node6.html#SECTION00111000000000000000">
+Moveout-corrected radial traces</A>
+<LI><A NAME="tex2html112"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node7.html#SECTION00112000000000000000">
+Snell traces</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html107"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html109"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html110"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node6.html">Moveout-corrected radial traces</A>
+<B> Up:</B> <A NAME="tex2html108"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node1.html">Slanted waves</A>
+<B> Previous:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node4.html">Stepout review</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

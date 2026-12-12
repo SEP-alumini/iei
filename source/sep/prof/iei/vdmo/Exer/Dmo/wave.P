@@ -1,0 +1,5 @@
+n1=64
+n2=1
+d1=.001
+tdelay=.032
+wavelet=ricker2

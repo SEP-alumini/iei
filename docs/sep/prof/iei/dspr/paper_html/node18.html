@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Spatial scaling before migration</TITLE>
+<META NAME="description" CONTENT="Spatial scaling before migration">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node19.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node19.html">Exponential scaling</A>
+<B> Up:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">COSMETIC ASPECT OF WAVE</A>
+<B> Previous:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node17.html">Rejection by incoherence or</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION001113000000000000000">
+Spatial scaling before migration</A>
+</H2>
+<P><P>
+Scaling on the time axis before migration can be advantageous.
+What about scaling on the space axis?
+The traditional methods of scaling that are called
+<EM>
+automatic gain control
+</EM>
+(AGC) deduce a scaling divisor by
+smoothing the data envelope (or its square or its absolute value)
+over some window.
+Such scaling can vary rapidly from trace to trace,
+so concern is justified that diffractions might
+be caused by lateral jumps in the scaling function.
+On the other hand, there might be good reasons for the scale
+to jump rapidly from trace to trace.
+The shots and geophones used to collect land data
+normally have variable strength and coupling, and
+these problems affect the entire trace.
+<P><P>
+A model must be found that respects both physics and statistics.
+I suggest allowing for 
+gain that is slowly time-variable and shots
+and geophones of arbitrarily variable strength,
+but I also prefer to regard an impulse
+as evidence that the earth really can focus.
+For example, data processing with this model can be implemented by
+smoothing the scaling
+<EM>envelope</EM>
+with the filter
+<A NAME="eqn:1p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1p6">&#160;</A><IMG WIDTH="200" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img38.gif"
+ ALT="\begin{displaymath}
+1 \ \ \ -\ \ \ 
+{\omega^2 \over \alpha \ +\ \omega^2}
+\ 
+{k_x^2 \over \beta \ +\ k_x^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+Filter cutoff parameters are  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img10.gif"
+ ALT="$\alpha$"> and  <IMG WIDTH="9" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img39.gif"
+ ALT="$\beta$">.When the scaling envelope has been smoothed with this filter,
+it no longer varies rapidly with both  <I>x</I> and  <I>t</I>,  although
+it can vary with either one or the other.
+This filter (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node18.html#eqn:1p6">8</A>) can be economically implemented using
+the tridiagonal algorithm.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html264"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html270"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node19.html">Exponential scaling</A>
+<B> Up:</B> <A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">COSMETIC ASPECT OF WAVE</A>
+<B> Previous:</B> <A NAME="tex2html265"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node17.html">Rejection by incoherence or</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

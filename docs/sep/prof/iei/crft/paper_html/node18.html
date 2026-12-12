@@ -1,0 +1,316 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Causal integration</TITLE>
+<META NAME="description" CONTENT="Causal integration">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">Muir's rules for combining</A>
+<B> Up:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">Review of impedance filters</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00134000000000000000">
+Causal integration</A>
+</H2>
+<P><P>
+Begin with a function in discretized time  <I>p</I><SUB><I>t</I></SUB>.
+The Fourier transform with the substitution <IMG WIDTH="103" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img116.gif"
+ ALT="$Z = \exp (i \omega \Delta t)$">is the <I>Z</I>-transform
+<A NAME="eqn:6p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p8">&#160;</A><IMG WIDTH="517" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img117.gif"
+ ALT="\begin{displaymath}
+P(Z) \eq
+\cdots p_{{-2}} \, Z^{{-2}}\ +\ p_{{-1}} \, Z^{{-1}}\ +\ 
+p_0\ +\ p_1 \, Z\ +\ p_2 \, Z^2\ +\ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(29)</TD></TR>
+</TABLE>
+Define  <IMG WIDTH="26" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img118.gif"
+ ALT="$ -i \hat \omega $"> (which will turn out to be an approximation
+to <IMG WIDTH="26" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img119.gif"
+ ALT="$ -i \omega $">)  by
+<A NAME="eqn:6p9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p9">&#160;</A><IMG WIDTH="191" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img120.gif"
+ ALT="\begin{displaymath}
+{1 \over -i \hat \omega \,\Delta t } \eq {1 \over 2 }\ 
+{ 1\ +\ Z \over 1\ -\ Z }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(30)</TD></TR>
+</TABLE>
+Define another time function  <I>q</I><SUB><I>t</I></SUB>
+with <I>Z</I>-transform  <I>Q</I>(<I>Z</I>) by
+applying the operator to  <I>P</I>(<I>Z</I>):
+<A NAME="eqn:6p10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p10">&#160;</A><IMG WIDTH="221" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img121.gif"
+ ALT="\begin{displaymath}
+Q(Z) \eq {1 \over 2 }\ { 1\ +\ Z \over 1\ -\ Z} \ P(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+Multiply both sides by  (1-<I>Z</I>):
+<A NAME="eqn:6p11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p11">&#160;</A><IMG WIDTH="305" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img122.gif"
+ ALT="\begin{displaymath}
+(1\ -\ Z)\ Q(Z) \eq {1 \over 2 }\ (1\ +\ Z)\ P(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+</TABLE>
+Equate the coefficient of  <I>Z</I><SUP><I>t</I></SUP> on each side:
+<A NAME="eqn:6p12">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p12">&#160;</A><IMG WIDTH="217" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img123.gif"
+ ALT="\begin{displaymath}
+q_t\ -\ q_{{t-1}} \eq {p_t\ +\ p_{{t-1}} \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(33)</TD></TR>
+</TABLE>
+Taking  <I>p</I><SUB><I>t</I></SUB> to be an impulse function,
+we see that  <I>q</I><SUB><I>t</I></SUB> turns out
+to be a step function, that is,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p13a">&#160;</A><A NAME="eqn:6p13b">&#160;</A><A NAME="eqn:6p13a">&#160;</A><A NAME="eqn:6p13b">&#160;</A><A NAME="eqn:6p13b">&#160;</A><A NAME="eqn:6p13a">&#160;</A><IMG WIDTH="336" HEIGHT="57" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img124.gif"
+ ALT="\begin{eqnarray}
+p \ \ \ &=&\ \ \ \cdots \ 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, \...
+ ...\ \ \ \cdots 0, 0, 0, 0, 0, {1 \over 2 }, 1, 1, 1, 1, 1, 1, \cdots\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(34)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(35)</TD></TR>
+</TABLE>
+So  <I>q</I><SUB><I>t</I></SUB> is the discrete domain representation of the integral 
+of  <I>p</I><SUB><I>t</I></SUB> from minus infinity to time  <I>t</I>.
+It is the same as a Crank-Nicolson-style numerical integration
+of the differential equation  <I>dQ</I>/<I>dt</I> = <I>P</I>.
+The operator  (1+<I>Z</I>)/(1-<I>Z</I>) is called the bilinear transform.
+The accuracy of the approximation to differentiation
+can be seen by multiplication on
+top and bottom by  <I>Z<SUP>-.5</SUP></I> and
+substitution of  <IMG WIDTH="66" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img125.gif"
+ ALT="$Z = e^{{i} \omega \Delta t}$">.
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p14a">&#160;</A><A NAME="eqn:6p14b">&#160;</A><A NAME="eqn:6p14a">&#160;</A><A NAME="eqn:6p14b">&#160;</A><A NAME="eqn:6p14b">&#160;</A><A NAME="eqn:6p14a">&#160;</A><IMG WIDTH="395" HEIGHT="89" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img126.gif"
+ ALT="\begin{eqnarray}
+-\,i \ { \hat \omega \, \Delta t \over 2} \ \ &=&\ \ 
+{1\,-\,Z ...
+ ...elta t /2 }
+\ \ =\ \ -\,i \, \tan \ { \omega \, \Delta t \over 2 }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(36)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(37)</TD></TR>
+</TABLE>
+<P><P>
+The integration operator has a pole at  <I>Z</I> = 1,  which
+is exactly on the unit circle.
+This raises the possibility of the paradox of infinity.
+In other words, there are other noncausal expansions too.
+For example,
+taking  <IMG WIDTH="55" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img127.gif"
+ ALT="$1/(-i \omega )$"> to be an imaginary, antisymmetric function
+of  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$"> implies a real, antisymmetric time function,
+namely,  <IMG WIDTH="88" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img128.gif"
+ ALT="$\sgn(t) = t / \vert t\vert$">,  which is not usually regarded
+as the integration operator.
+To avoid any ambiguity, we introduce here
+a small positive number  <IMG WIDTH="5" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img129.gif"
+ ALT="$\epsilon$"> and define  <IMG WIDTH="63" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img130.gif"
+ ALT="$\rho = 1- \epsilon$">.The integration operator becomes
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p15a">&#160;</A><A NAME="eqn:6p15b">&#160;</A><A NAME="eqn:6p15c">&#160;</A><A NAME="eqn:6p15a">&#160;</A><A NAME="eqn:6p15b">&#160;</A><A NAME="eqn:6p15c">&#160;</A><A NAME="eqn:6p15c">&#160;</A><A NAME="eqn:6p15b">&#160;</A><A NAME="eqn:6p15a">&#160;</A><IMG WIDTH="475" HEIGHT="123" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img131.gif"
+ ALT="\begin{eqnarray}
+I \ \ \ &=&\ \ \ {1 \over 2 }\ {1\ +\ \rho Z \over 1\ -\ \rho Z...
+ ...1 \over 2 }\ +\ \rho Z\ +\ (\rho Z)^2\ +\ ( \rho Z )^3 \ +\ \cdots\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(38)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(39)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(40)</TD></TR>
+</TABLE>
+Because  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img132.gif"
+ ALT="$\rho$"> is slightly less than one, this series converges for any
+value of  <I>Z</I> on the unit circle. 
+If  <IMG WIDTH="5" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img129.gif"
+ ALT="$\epsilon$"> had been slightly negative instead of positive
+the expansion would have come out in negative
+instead of positive powers of  <I>Z</I>.
+<P><P>
+Now the big news is that the causal integration operator is an example
+of an impedance function.
+The operator is clearly causal with a causal inverse.
+Let us check in the frequency domain that the real part is positive.
+Rationalizing the denominator gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p16a">&#160;</A><A NAME="eqn:6p16b">&#160;</A><A NAME="eqn:6p16a">&#160;</A><A NAME="eqn:6p16b">&#160;</A><A NAME="eqn:6p16b">&#160;</A><A NAME="eqn:6p16a">&#160;</A><IMG WIDTH="525" HEIGHT="92" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img133.gif"
+ ALT="\begin{eqnarray}
+I \ \ =\ \ 
+{1 \over 2 }\ {(1\ +\ \rho Z) \over ( 1\ -\ \rho Z ...
+ ... \ +\ 2\,i\,\rho \, \sin \, \omega \Delta t 
+\over \rm{positive} }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(41)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(42)</TD></TR>
+</TABLE>
+Again, it is the choice of a positive  <IMG WIDTH="5" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img129.gif"
+ ALT="$\epsilon$"> that has
+caused  <IMG WIDTH="50" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img134.gif"
+ ALT="$1\ -\ \rho^2 $">, and hence the real part
+to be positive for all <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$">, as shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html#fig:cintegral">5</A>.
+<P><CENTER>
+<A NAME="fig:cintegral">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/crft/Gif/cintegral.gif" height=135 ALT = "cintegral"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/crft/Gif/cintegral.gif">cintegral</A>
+<BR>
+Figure 5</STRONG> 
+	The causal integration operator  <I>I</I>.
+	The frequency axis is represented by a discrete Fourier transform
+	over 256 points.
+	Zero time and zero frequency
+	are on the left end of their respective axes.
+<P>
+<BR>
+ <A HREF="../Gif/cintegral_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+As multiplication by  <IMG WIDTH="26" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img119.gif"
+ ALT="$ -i \omega $"> in
+the frequency domain is associated
+with differentiation  <I>d</I>/<I>dt</I> in the time domain,
+so is division by  <IMG WIDTH="26" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img119.gif"
+ ALT="$ -i \omega $"> associated with integration.
+People usually associate the 
+asymmetric operator  (1,-1) with differentiation.
+But notice that the inverse
+to the causal integration operator, namely,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p17a">&#160;</A><A NAME="eqn:6p17b">&#160;</A><A NAME="eqn:6p17a">&#160;</A><A NAME="eqn:6p17b">&#160;</A><A NAME="eqn:6p17b">&#160;</A><A NAME="eqn:6p17a">&#160;</A><IMG WIDTH="403" HEIGHT="66" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img135.gif"
+ ALT="\begin{eqnarray}
+I^{{-1}} \ \ \ &=&\ \ \ 2\ { 1\ -\ \rho Z \over 1\ +\ \rho Z }
+...
+ ... 2\ -\ 4 \rho Z\ +\ 
+4 ( \rho Z )^2\ -\ 4 ( \rho Z )^3
+\ +\ \cdots\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(43)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(44)</TD></TR>
+</TABLE>
+also represents differentiation, although it is completely causal
+and not at all asymmetric.
+In linear systems analysis 
+this representation of discrete differentiation
+is often the preferred one.
+The construction of higher-order, stable differential
+equations is subject to certain rules,
+to be covered,
+for combining impedances.
+<P><P>
+Occasionally it is necessary to have a
+<EM>negative</EM>
+real part for the differentiation operator.
+This can be achieved by taking  <IMG WIDTH="5" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img129.gif"
+ ALT="$\epsilon$"> to be negative, which means
+taking  <IMG WIDTH="36" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img136.gif"
+ ALT="$ \rho \gt 1 $">,  and doing the infinite series expansion in
+powers of  <I>Z<SUP>-1</SUP></I>, that is, anticausally instead of causally.
+In either the anticausal or the causal
+case the imaginary part will still be  <IMG WIDTH="26" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img119.gif"
+ ALT="$ -i \omega $">,  but the real
+part will have the opposite sign.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html249"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html250"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html">Muir's rules for combining</A>
+<B> Up:</B> <A NAME="tex2html248"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html242"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html">Review of impedance filters</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

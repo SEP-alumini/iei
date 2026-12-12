@@ -1,0 +1,253 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Deconvolution in routine data processing</TITLE>
+<META NAME="description" CONTENT="Deconvolution in routine data processing">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node5.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node5.html">A vertical seismic profile</A>
+<B> Up:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">MULTIPLE REFLECTION, CURRENT PRACTICE</A>
+<B> Previous:</B> <A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node3.html">Hard sea floor example</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00112000000000000000">
+Deconvolution in routine data processing</A>
+</H2>
+<P><P>
+The water depth in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node3.html#fig:multiple">1</A>
+is deeper than typical of petroleum prospecting.
+Figures <A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node4.html#fig:gsidecon">2</A> and <A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node4.html#fig:multiples20">3</A> are more typical.
+In Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node4.html#fig:gsidecon">2</A>,
+the depth is so shallow it is impossible to discern bounces.
+With land data the base of the weathered 
+zone is usually so shallow and indistinct
+that it is generally impossible to discern individual reflections.
+The word 
+<EM>shallow</EM>
+as applied to multiple reflections is
+<EM>defined</EM>
+to mean that the reflections recur
+with such rapidity that they
+are not obviously distinguished from one another.
+<P><P>
+Statisticians have produced a rich literature on
+the subject of deconvolution.
+For them the problem is really one of estimating a source waveform,
+not of removing multiple reflections.
+There is a certain mathematical limit in which
+the multiple-reflection problem
+becomes equivalent to the source-waveform problem.
+This limit holds when the reverberation
+is confined to a small physical volume
+surrounding the shot or the geophone,
+such as the soil layer.
+The reason that the source-waveform and
+multiple-reflection problems are equivalent in this limit 
+is that the downgoing wave from a shot is not simply intrinsic
+to the shot itself but also includes the local soil resonances.
+The word
+<EM>ghost</EM>
+in reflection seismology refers to the reflection of the source pulse
+from the surface (or sometimes from the base of the weathered layer).
+Because the source is so near to these reflectors,
+we often regard the ghost as part of the source waveform too.
+<P><P>
+An extensive literature exists on the vertical-incidence model
+of multiple reflections.
+Among wave-propagation theorists, the removal of all multiples
+is called
+<EM>inversion.</EM>
+It seems that for inversion theory to be applicable to the real problem,
+the theory must include
+a way to deal with an unknown, spectrally incomplete, shot waveform.
+<P><P>
+Routine work today typically ignores inversion theory
+and presumes the mathematical limit within which multiples may be handled
+as a shot waveform.
+The basic method was first developed for the industry by
+Schneider, Larner, Burg, and Backus [1964] of GSI (Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node4.html#fig:gsidecon">2</A>.
+<P><CENTER>
+<A NAME="fig:gsidecon">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/gsidecon.gif" width=450 ALT = "gsidecon"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/gsidecon.gif">gsidecon</A>
+<BR>
+Figure 2</STRONG> 
+	Field profiles before (left) and after (right) deconvolution.
+	(distributed by GSI, circa 1965)
+<P>
+<BR>
+ <A HREF="../Gif/gsidecon_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Despite many further theoretical developments and the continuing
+active interest of many practical workers,
+routine deconvolution is little changed.
+<P><P>
+Conventional industrial deconvolution (Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node4.html#fig:gsidecon">2</A>
+has many derivations and interpretations.
+I will state in simple terms what I believe to be the essence of deconvolution.
+Every seismogram has a spectrum.
+The spectrum is a product of many causes.
+Some causes are of fundamental interest.
+Others are extraneous.
+It is annoying when a seismogram is resonant
+just because of some near-surface phenomena.
+Deconvolution is basically a process in which strong resonances are measured,
+and then a filter is designed to suppress them.
+The filter is designed to have a spectrum that is roughly inverse
+to the spectrum of the raw data.
+Thus the output of the filter is roughly white
+(equal amounts of all frequencies).
+From the earliest times,
+seismologists have found that reflection seismic data
+rarely makes sense much outside the frequency band 10-100 Hz,
+so as a final step, frequencies outside the band are removed.
+(The assumption that the output spectrum should be white
+seems to most seismologists to be a weak assumption,
+but practice usually shows it better
+than interpreting earth images from raw data).
+<P><P>
+Another nonmathematical explanation of why deconvolution is
+a success in practice is that it equalizes the spectrum from trace to trace.
+It <EM>balances </EM> the spectra (Tufekcic et al [1981]).
+Not only is it annoying when a seismogram is resonant
+just because of some near-surface phenomena,
+but it is more annoying when the wave spectrum varies from trace to trace
+as the near surface varies from place to place.
+A variable spectrum makes it hard to measure stepouts.
+Notice that the conventional industrial deconvolution described
+above includes <EM>spectral balancing </EM> as a byproduct.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node4.html#fig:multiples20">3</A> shows data that needs spectral balancing.
+<P><P>
+<P><CENTER>
+<A NAME="fig:multiples20">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/multiples20.gif">multiples20</A>
+<BR>
+Figure 3</STRONG> 
+	Profile from the North Sea. (Western Geophysical)  Observe
+	strong reverberations with a period of about 90 ms.
+	These are multiple reflections from the sea floor.
+	Note that the strongest signal occurs at increasing offset
+	with increasing time.
+	This is because the strongest multiples are often at critical angle.
+	The strength of the reverberation
+	diminishes abruptly 1.8 km behind the ship.
+	This implies that the sea floor changes abruptly at that point.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/multiples20.gif" width=225 ALT = "multiples20"></TD>
+</TABLE>
+ <A HREF="../Gif/multiples20_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/multiples20_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/multiples20_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/multiples20_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/multiples20_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P><P>
+The above interpretation of deconvolution and why it works is different
+from what is found in most of the geophysical literature.
+Deconvolution is often interpreted
+in terms of the predictability of multiple reflections
+and the nonpredictability of primary reflections.
+It is shown in FGDP how multiple reflections are predicted.
+They are predicted, not by a strictly convolutional model,
+but approximately so.
+Prediction by convolution works best
+when the reverberation is all in shallow layers.
+Then it is like a source waveform.
+<P><P>
+Cardiovascular research is well integrated with routine practice,
+whereas pulmonary research is not.
+I compare this to migration and velocity theory being a good
+guide to industrial practice,
+whereas deconvolution theory is less so.
+The larger gap between theory and practice is something to be aware of.
+Some fields are more resistant to direct attack.
+In them you progress by more indirect routes.
+This is confusing for the student and demoralizing for the impatient.
+But that is the way it is.
+For more details, see Ziolkowski [1984].
+<P><P>
+The next few pages show land data with buried geophones
+confirming that source waveforms are mainly near-surface reverberation.
+Then we turn to departures from the convolutional model.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html101"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html103"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html104"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node5.html">A vertical seismic profile</A>
+<B> Up:</B> <A NAME="tex2html102"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">MULTIPLE REFLECTION, CURRENT PRACTICE</A>
+<B> Previous:</B> <A NAME="tex2html96"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node3.html">Hard sea floor example</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

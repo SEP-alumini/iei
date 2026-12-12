@@ -1,0 +1,262 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Migration by finite differences</TITLE>
+<META NAME="description" CONTENT="Migration by finite differences">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node31.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node2.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel--><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif"> 
+<A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node2.html">WAVE-EXTRAPOLATION EQUATIONS</A>
+<B> Up:</B> <A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>Migration by finite differences</H1>
+<A NAME="paper:omx">&#160;</A>
+<P><P>
+In the last chapter we learned how
+to extrapolate wavefields down into the earth.
+The process proceeded simply, since it is just a multiplication in the
+frequency domain by  <IMG WIDTH="105" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img1.gif"
+ ALT="$\exp [ ik_z ( \omega , k_x ) z ]$">.Finite-difference techniques will be seen to be complicated.
+They will involve new approximations and new pitfalls.
+Why should we trouble ourselves to learn them?
+To begin with, many people find finite-difference
+methods more comprehensible.
+In (<I>t</I>,<I>x</I>,<I>z</I>)-space, there are no complex numbers,
+no complex exponentials,
+and no ``magic'' box called FFT.
+<P><P>
+The situation is analogous to the one encountered
+in ordinary frequency filtering.
+Frequency filtering can be done as a product in the
+frequency domain or a convolution in the time domain.
+With wave extrapolation there are products in both the temporal frequency
+<IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img2.gif"
+ ALT="$\omega$">-domain and the spatial frequency <I>k</I><SUB><I>x</I></SUB>-domain.
+The new ingredient is the two-dimensional
+<IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img3.gif"
+ ALT="$( \omega , k_x )$">-space, which replaces
+the old one-dimensional <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img2.gif"
+ ALT="$\omega$">-space.
+Our question, why bother with finite differences?, is a two-dimensional
+form of an old question: After the discovery of the fast Fourier transform,
+why should anyone bother with time-domain filtering operations?
+<P><P>
+Our question will be asked many times and under many circumstances.
+Later we will have the axis of offset between the shot and
+geophone and the axis of midpoints between them.
+There again we will need to choose whether
+to work on these axes with finite differences
+or to use Fourier transformation.
+It is not an all-or-nothing proposition: for
+each axis separately either
+Fourier transform or convolution (finite difference) must be chosen.
+<P><P>
+The answer to our question is many-sided,
+just as geophysical objectives are many-sided.
+Most of the criteria for answering the
+question are already familiar from ordinary filter theory
+where a filter can be made time-variable.
+Time-variable filters are useful in reflection seismology
+because the frequency content of echoes changes with time.
+An annoying aspect of time-variable filters is that they cannot be 
+described by a simple product in the frequency domain.
+So when an application of time-variable filters comes along,
+the frequency domain is abandoned,
+or all kinds of contortions are made
+(stretching the time axis, for example) to try
+to make things appear time-invariant.
+<P><P>
+All the same considerations apply to the horizontal space axis  <I>x</I>.
+On space axes, a new concern is the seismic velocity  <I>v</I>.
+If it is space-variable, say  <I>v</I>(<I>x</I>), then the
+operation of extrapolating wavefields upward and downward
+can no longer be expressed as a product in the <I>k</I><SUB><I>x</I></SUB>-domain.
+Wave-extrapolation procedures must abandon the
+spatial frequency domain and go to finite differences.
+The alternative again is all kinds of contortions
+(such as stretching the <I>x</I>-axis)
+to try to make things appear to be space-invariant.
+<P><P>
+Fourier methods are 
+<EM>global.</EM>
+That is, the entire dataset must be in hand before processing can begin.
+Remote errors and truncations can have serious local effects.
+On the other hand, finite-difference methods are 
+<EM>local.</EM>
+Data points are directly related only to their neighbors.
+Remote errors propagate slowly.
+<P><P>
+Some problems of the Fourier domain have just been summarized.
+The problems of the space domain 
+will be shown in this chapter and chapter <A HREF="#crft_paper:crft"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>.
+Seismic data processing is a multidimensional task, and the different dimensions
+are often handled in different ways.
+But if you are sure you are content with the Fourier domain then you can
+skip much of this chapter and jump directly
+to chapter <A HREF="#ofs_paper:ofs"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> where you can learn about shot-to-geophone
+offset, stacking, and migration before stack.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node2.html#SECTION00110000000000000000">
+WAVE-EXTRAPOLATION EQUATIONS</A>
+<UL>
+<LI><A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node3.html#SECTION00111000000000000000">
+Meet the parabolic wave equation</A>
+<LI><A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node4.html#SECTION00112000000000000000">
+Muir square-root expansion</A>
+<LI><A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node5.html#SECTION00113000000000000000">
+Dispersion relations</A>
+<LI><A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node6.html#SECTION00114000000000000000">
+Depth-variable velocity</A>
+<LI><A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node7.html#SECTION00115000000000000000">
+Retardation (frequency domain)</A>
+<LI><A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node8.html#SECTION00116000000000000000">
+Lateral velocity variation</A>
+<LI><A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node9.html#SECTION00117000000000000000">
+Two velocities</A>
+<LI><A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node10.html#SECTION00118000000000000000">
+Splitting diffraction and lens terms</A>
+<LI><A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node11.html#SECTION00119000000000000000">
+Time domain</A>
+<LI><A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node12.html#SECTION001110000000000000000">
+Upcoming waves</A>
+</UL>
+<LI><A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html#SECTION00120000000000000000">
+FINITE DIFFERENCING</A>
+<UL>
+<LI><A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node14.html#SECTION00121000000000000000">
+The lens equation</A>
+<LI><A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node15.html#SECTION00122000000000000000">
+First derivatives, explicit method</A>
+<LI><A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node16.html#SECTION00123000000000000000">
+First derivatives, implicit method</A>
+<LI><A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node17.html#SECTION00124000000000000000">
+The explicit heat-flow equation</A>
+<LI><A NAME="tex2html66"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node18.html#SECTION00125000000000000000">
+The leapfrog method</A>
+<LI><A NAME="tex2html67"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html#SECTION00126000000000000000">
+The Crank-Nicolson method</A>
+<LI><A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#SECTION00127000000000000000">
+Solving tridiagonal simultaneous equations</A>
+<LI><A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html#SECTION00128000000000000000">
+The xxz derivative</A>
+<LI><A NAME="tex2html70"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node22.html#SECTION00129000000000000000">
+Difficulty in higher dimensions</A>
+</UL>
+<LI><A NAME="tex2html71"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node23.html#SECTION00130000000000000000">
+WAVEMOVIE PROGRAM</A>
+<UL>
+<LI><A NAME="tex2html72"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node24.html#SECTION00131000000000000000">
+Earth's surface boundary condition</A>
+<LI><A NAME="tex2html73"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node25.html#SECTION00132000000000000000">
+Time-domain analysis</A>
+<LI><A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node26.html#SECTION00133000000000000000">
+Internals of the film-loop program</A>
+<LI><A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node27.html#SECTION00134000000000000000">
+Side-boundary analysis</A>
+<LI><A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node28.html#SECTION00135000000000000000">
+Including lateral velocity variation</A>
+<LI><A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node29.html#SECTION00136000000000000000">
+Phase shift</A>
+</UL>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node30.html#SECTION00140000000000000000">
+MIGRATION IN THE (omega,x)-DOMAIN (KJ)</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel--><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif"> 
+<A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node2.html">WAVE-EXTRAPOLATION EQUATIONS</A>
+<B> Up:</B> <A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

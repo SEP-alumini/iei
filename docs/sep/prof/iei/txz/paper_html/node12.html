@@ -1,0 +1,248 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Definition of a recursive dip filter </TITLE>
+<META NAME="description" CONTENT="Definition of a recursive dip filter ">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html196"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html">Recursive-dip-filter implementation</A>
+<B> Up:</B> <A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Definition of a recursive dip filter </A>
+</H2>
+<P><P>
+Let  <I>P</I> denote raw data and  <I>Q</I> denote filtered data.
+When seismic data is quasimonochromatic,
+dip filtering can be achieved with spatial frequency filters.
+The table below shows filters with an adjustable cutoff parameter  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img48.gif"
+ ALT="$\alpha$">.
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1">
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>2|c| </TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TH ALIGN="CENTER" NOWRAP>2|c|<B>Dip Filters for Monochromatic
+Data</B> (<IMG WIDTH="26" HEIGHT="9" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img49.gif"
+ ALT="$\omega\approx$"> Const)</TH>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>2|c| </TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>Low Pass</TD>
+<TD ALIGN="CENTER" NOWRAP>High Pass</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="131" HEIGHT="33" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img50.gif"
+ ALT="$Q \eq \displaystyle {\strut \alpha\over\alpha + k^2} \ P$"></TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="131" HEIGHT="38" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img51.gif"
+ ALT="$Q \eq \displaystyle {\strut k^2 \over\alpha + k^2} \ P$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+<P><P>
+To apply these filters in the space
+domain it is necessary only to interpret  <I>k<SUP>2</SUP></I> as
+the tridiagonal matrix  <I>T</I> with  (-1,2,-1) on the main diagonal.
+Specifically, for the low-pass filter
+it is necessary to solve a tridiagonal set of simultaneous equations like
+<A NAME="eqn:5p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p1">&#160;</A><IMG WIDTH="186" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img52.gif"
+ ALT="\begin{displaymath}
+(\,\alpha\,I\ +\ T\,) \ q\eq \alpha\ p\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+in which  <I>q</I> and  <I>p</I> are column vectors whose
+elements denote different places on the <I>x</I>-axis.
+Previously, this was done while solving the heat-flow equation.
+To make the filter space-variable, the parameter  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img48.gif"
+ ALT="$\alpha$"> can be taken
+to depend on  <I>x</I> so that  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img53.gif"
+ ALT="$\alpha\,I$"> is replaced
+by an arbitrary diagonal matrix.
+It doesn't matter whether  <I>p</I> and  <I>q</I> are represented
+in the  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img54.gif"
+ ALT="$\omega$">-domain or the  <I>t</I>-domain.
+<P><P>
+Turn your attention from narrow-band data
+to data with a somewhat broader spectrum and consider
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1">
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>2|c| </TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TH ALIGN="CENTER" NOWRAP>2|c|<B>Dip Filters for Moderate 
+Bandwidth Data</B> (<IMG WIDTH="24" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img55.gif"
+ ALT="$\triangle\omega$">)</TH>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>2|c| </TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>Low Pass</TD>
+<TD ALIGN="CENTER" NOWRAP>High Pass</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="147" HEIGHT="52" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img56.gif"
+ ALT="$Q \eq {\displaystyle {\strut \alpha}
+ \over\displaystyle \alpha + 
+ {\strut k^2 \over -i\omega}} \ P$"></TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="147" HEIGHT="76" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img57.gif"
+ ALT="$Q \eq {\displaystyle {\strut k^2\over -i\omega}
+ \over\displaystyle \alpha + 
+ {\strut k^2\over -i\omega}} \ P$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+<P>
+Naturally these filters can be applied to data of any bandwidth.
+However the filters are appropriately
+termed ``dip filters'' only over a modest bandwidth.
+<P><P>
+To understand these filters look in the <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img46.gif"
+ ALT="$( \omega , k)$">-plane 
+at contours
+of constant  <IMG WIDTH="38" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img58.gif"
+ ALT="$k^2 / \omega ,$"> i.e.  <IMG WIDTH="46" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img59.gif"
+ ALT="$\omega \approx k^2$">.Such contours, examples of which are shown in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html#fig:dipfil">3</A>,
+are curves of constant attenuation and constant phase shift.
+<P><CENTER>
+<A NAME="fig:dipfil">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/txz/Gif/dipfil.gif">dipfil</A>
+<BR>
+Figure 3</STRONG> 
+        Constant-attenuation contours of dip filters.
+        Over the seismic frequency band these parabolas
+        may be satisfactory approximations to the dashed straight line.
+        Pass/reject zones are indicated for the low-pass filter. (Hale)
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/txz/Gif/dipfil.gif" width=300 ALT = "dipfil"></TD>
+</TABLE>
+ <A HREF="../Gif/dipfil_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+An interesting feature of these dip filters is 
+that the low-pass and the high-pass filters
+constitute a pair of filters which sum to unity.
+So nothing is lost if a dataset is partitioned by them in two. 
+The high-passed part could be added to the low-passed part to
+recover the original dataset.
+Alternately, once the low-pass output is computed,
+it is much easier to compute the high-pass output,
+because it is just the input minus the low-pass.
+The low-pass filter has no phase shift in the pass zone,
+but there is time differentiation in the attenuation zone.
+This is apparent from the defining equation.
+The high-pass filter has no phase shift in the flat pass zone,
+but there is time integration in the attenuating zone.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html196"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html">Recursive-dip-filter implementation</A>
+<B> Up:</B> <A NAME="tex2html197"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

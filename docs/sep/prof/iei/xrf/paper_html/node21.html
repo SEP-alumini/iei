@@ -1,0 +1,136 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Philosophy of inverse problems</TITLE>
+<META NAME="description" CONTENT="Philosophy of inverse problems">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node22.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node22.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node22.html">Mathematical inverse problems</A>
+<B> Up:</B> <A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">Mathematics</A>
+<B> Previous:</B> <A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">Mathematics</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H3><A NAME="SECTION00123100000000000000">
+Philosophy of inverse problems</A>
+</H3>
+<P><P>
+Physical processes are often simulated with computers in much the 
+same way they occur in nature.
+The machine memory is used as a map of physical space,
+and time evolves in the calculation as it does in the simulated world.
+A nice thing about solving problems this way is that there is never any
+question about the uniqueness of the solution.
+Errors of initial data and model discretization do not tend to have a
+catastrophic effect.
+Exploration geophysicists, however, rarely solve problems of this type.
+Instead of having  (<I>x</I>,<I>z</I>)-space in
+the computer memory and letting  <I>t</I> evolve,
+we usually have (<I>x</I>,<I>t</I>)-space
+in memory and extrapolate in depth  <I>z</I>.
+This is our business, taking information (data) at the
+earth's surface and attempting to extrapolate to information at depth.
+Stable time evolution in nature provides no ``existence proof''
+that our extrapolation goals are reasonable, stable, or even possible.
+<P><P>
+The time-evolution problems are often called
+<EM>
+forward problems
+</EM>
+and the depth-extrapolation problems 
+<EM>
+inverse problems.
+</EM>
+In a 
+<EM>
+forward problem,
+</EM>
+such as one with acoustic waves, it is clear what you need and what you can get.
+You need the 
+density  <IMG WIDTH="44" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img61.gif"
+ ALT="$ \rho (x,z) $"> and the 
+incompressibility  <I>K</I>(<I>x</I>,<I>z</I>),  and you
+need to know the initial source of disturbance.
+You can get the wavefield everywhere at later times but you usually only
+want it at the earth's surface for comparison to some data.
+In the
+<EM>
+inverse problem
+</EM>
+you have the waves seen at the surface,
+the source specification, and you
+would like to determine the material properties  <IMG WIDTH="44" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img61.gif"
+ ALT="$ \rho (x,z) $"> and  <I>K</I>(<I>x</I>,<I>z</I>).
+What has been learned from experience is that routine observations do not give
+reasonable estimates of images or maps of  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img27.gif"
+ ALT="$\rho$"> and  <I>K</I>.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html273"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node22.html">Mathematical inverse problems</A>
+<B> Up:</B> <A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">Mathematics</A>
+<B> Previous:</B> <A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node20.html">Mathematics</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

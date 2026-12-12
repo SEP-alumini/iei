@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Recursive-dip-filter implementation</TITLE>
+<META NAME="description" CONTENT="Recursive-dip-filter implementation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">Side boundaries</A>
+<B> Up:</B> <A NAME="tex2html207"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">Definition of a recursive</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+Recursive-dip-filter implementation</A>
+</H2>
+<P><P>
+Implementation of the moderate bandwidth dip filters
+is, again, a straightforward matter.
+For example, clearing fractions, the low-pass filter becomes
+<A NAME="eqn:5p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p2">&#160;</A><IMG WIDTH="267" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img60.gif"
+ ALT="\begin{displaymath}
+( -\, i\, \omega \, \alpha\, I\ +\ T\,)\, {\bf Q} \eq
+-\, i\, \omega \, \alpha\, {\bf P}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+The main trick is to realize that the differentiation
+implied by  <IMG WIDTH="32" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img61.gif"
+ ALT="$- \,i\, \omega$"> is performed in a Crank-Nicolson sense.
+That is, terms not differentiated are averaged over adjacent values.
+<A NAME="eqn:5p3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p3">&#160;</A><IMG WIDTH="471" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img62.gif"
+ ALT="\begin{displaymath}
+I\ {\alpha \over \Delta t}\ \left( \,q_{t+1} \,-\, q_t \righ...
+ ...ver 2 }\ \eq \ 
+{\alpha \over \Delta t} \ ( p_{t+1} \,-\, p_t )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+Gathering the unknowns to the left gives
+<A NAME="eqn:5p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p4">&#160;</A><IMG WIDTH="542" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img63.gif"
+ ALT="\begin{displaymath}
+\left( {\alpha \over \Delta t}\ I\ +\ {1 \over 2 }\ T\, \rig...
+ ...)\, q_t \ \ +\ \ 
+{\alpha \over \Delta t}\ ( p_{t+1} \ -\ p_t )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node13.html#eqn:5p4">24</A>) is a tridiagonal system of simultaneous equations
+for the unknowns  <I>q</I><SUB> <I>t</I> + 1</SUB>.
+The system may be solved recursively for successive values of  <I>t</I>.
+<P><P>
+The parameter  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img48.gif"
+ ALT="$\alpha$"> determines the filter cutoff.
+It can be chosen to be any function of time and space.
+However, if the function is to vary extremely rapidly,
+then it may be necessary to incorporate some of the stability analysis
+that is developed in a later chapter for use with wave equations.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html206"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html208"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html209"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node14.html">Side boundaries</A>
+<B> Up:</B> <A NAME="tex2html207"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Previous:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node12.html">Definition of a recursive</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,20 @@
+#define USRLIBS VPLOTLIB SEPLIB
+#define FIGDIR .
+#include <SEP.defs>
+$#define FIGLIST francis try
+#define FIGLIST try
+default&: tube
+
+clean&: jclean
+
+FIGDIR/francis.v : francis.x
+	francis.x > junk.V
+	Cp junk.V /dev/null out=FIGDIR/francis.v
+
+FIGDIR/try.v : try.x
+	try.x > junk.V
+	Cp junk.V /dev/null out=FIGDIR/try.v
+
+#include <SEP.idoc.rules>
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>

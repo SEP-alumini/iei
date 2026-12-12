@@ -1,0 +1,23 @@
+#define IEI
+#define CHAPTER omk
+#define USRLIBS -lvplot
+#include <SEP.defs>
+#define FIGLIST lineint
+
+default& : tube
+
+FIGDIR/%.v : %.V
+	Cp %.V junk.V out=FIGDIR/%.v
+
+lineint.V :	lineint 
+	lineint nv=1 > lineint.V 
+
+deltavel.V :	lineint 
+	lineint nv=2 > deltavel.V 
+
+clean&: jclean
+	@-/bin/rm -f lineint
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

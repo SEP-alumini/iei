@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Linearity allows postponing statistical estimation</TITLE>
+<META NAME="description" CONTENT="Linearity allows postponing statistical estimation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">Lateral interpolation and extrapolation</A>
+<B> Up:</B> <A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html">NMO equations</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00115000000000000000">
+Linearity allows postponing statistical estimation</A>
+</H2>
+<P><P>
+The linearity of wave-equation data processing 
+allows us to decompose a dataset into parts,
+process the parts separately, then recombine them.
+The result is the same as if they were never separated.
+<P><P>
+For example, suppose a CMP gather is divided into two parts,
+say, inner traces  <I>A</I> and outer traces  <I>B</I>.
+Let  (<I>A</I>,0) denote a CMP gather where the
+<EM>outer</EM>
+traces have been replaced by zeroes.
+Likewise,  (0,<I>B</I>) could be another copy of the gather where the
+<EM>inner</EM>
+traces have been replaced by zeroes.
+We could downward continue  (<I>A</I>,0) and separately downward continue  (0,<I>B</I>).
+After downward continuation,  (<I>A</I>,0) and  (0,<I>B</I>) could be added.
+Alternately, we could pause, do some thinking about statistics,
+and then choose to combine them with some weighting function.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html#fig:decomp">4</A> shows a dataset of three traces decomposed into
+three datasets, one for each trace.
+<P><CENTER>
+<A NAME="fig:decomp">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/decomp.gif" height=97 ALT = "decomp"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/decomp.gif">decomp</A>
+<BR>
+Figure 4</STRONG> 
+	A three-trace CMP gather decomposed by traces.
+	At the left, impulses on the data are interpolated,
+	depicting a hyperbola.
+	At the right, data points are expanded into migration
+	semicircles, each of which goes through
+	zero offset at the apex of the hyperbola.
+<P>
+<BR>
+ <A HREF="../Gif/decomp_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Semicircles depict the separate downward continuation of each trace.
+Each semicircle goes through zero offset,
+giving the appropriately stretched, NMOed trace.
+<P><P>
+The idea of using a weighting function is a drastic
+departure from our previous style of analysis.
+It represents a disturbing recognition that we have been neglecting something
+important in all scientific analysis, namely, statistics!
+What are the ingredients that go into the choice of a weighting function?
+They are many.
+Signal and noise variances play a role.
+Some channels may be noisy or absent.
+When final display is contemplated, it is necessary
+to consider human perception and the need
+to compress the dynamic range,
+so that small values can be perceived.
+Dynamic-range compression must be considered
+not only in the obvious (<I>h</I>,<I>t</I>)-space,
+but also in frequency space, dip space,
+or any other space in which the wavefields may get too far out of balance.
+<P><P>
+There are many ways to decompose a dataset.
+The choice depends on your statistical model
+and your willingness to repeat the processing many times.
+Perhaps the parts of the data gather should be decomposed
+not by their  <I>h</I> values but by their values of  <IMG WIDTH="55" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img4.gif"
+ ALT="$r\,=\,h/t$">.Clearly, there is a lot to think about.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html127"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html133"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html135"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html136"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">Lateral interpolation and extrapolation</A>
+<B> Up:</B> <A NAME="tex2html134"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html128"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node6.html">NMO equations</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

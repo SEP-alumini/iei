@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Solving tridiagonal simultaneous equations</TITLE>
+<META NAME="description" CONTENT="Solving tridiagonal simultaneous equations">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">The xxz derivative</A>
+<B> Up:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">FINITE DIFFERENCING</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html">The Crank-Nicolson method</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00127000000000000000">
+Solving tridiagonal simultaneous equations</A>
+</H2>
+<P><P>
+Much of the world's scientific computing power gets used up solving
+tridiagonal simultaneous equations.
+For reference and completeness the algorithm is included here.
+<P><P>
+Let the simultaneous equations be written as a difference
+equation 
+<A NAME="eqn:2p14">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p14">&#160;</A><IMG WIDTH="270" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img106.gif"
+ ALT="\begin{displaymath}
+a_j \, q_{j+1} \ +\ b_j \, q_j \ +\ c_j \, q_{j-1}
+ \eq d_j\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(39)</TD></TR>
+</TABLE>
+Introduce new unknowns  <I>e</I><SUB><I>j</I></SUB> and  <I>f</I><SUB><I>j</I></SUB>,  
+along with an equation
+<A NAME="eqn:2p15">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p15">&#160;</A><IMG WIDTH="169" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img107.gif"
+ ALT="\begin{displaymath}
+q_j \eq e_j \, q_{j+1} \ +\ f_j\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(40)</TD></TR>
+</TABLE>
+Write (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p15">40</A>) with shifted index:
+<A NAME="eqn:2p16">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p16">&#160;</A><IMG WIDTH="204" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img108.gif"
+ ALT="\begin{displaymath}
+q_{j-1} \eq e_{j-1} \, q_j \ +\ f_{j-1}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(41)</TD></TR>
+</TABLE>
+Insert (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p16">41</A>) into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p14">39</A>):
+<A NAME="eqn:2p17">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p17">&#160;</A><IMG WIDTH="368" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img109.gif"
+ ALT="\begin{displaymath}
+a_j \, q_{j+1} \ +\ b_j \, q_j \ +\ 
+c_j \, ( e_{j-1} \, q_j \ +\ f_{j-1} ) \eq d_j\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(42)</TD></TR>
+</TABLE>
+Now rearrange (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p17">42</A>) to resemble (15):
+<A NAME="eqn:2p18">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p18">&#160;</A><IMG WIDTH="364" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img110.gif"
+ ALT="\begin{displaymath}
+q_j \eq 
+{ - \ a_j \over b_j \ +\ c_j \, e_{j-1} } \ \ q_{j+...
+ ... +\ \ { d_j \ -\ c_j \, f_{j-1} \over b_j \ +\ c_j \, e_{j-1} }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(43)</TD></TR>
+</TABLE>
+Compare (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p18">43</A>) to (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p15">40</A>) to see recursions for
+the new unknowns  <I>e</I><SUB><I>j</I></SUB> and  <I>f</I><SUB><I>j</I></SUB>:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:2p19a">&#160;</A><A NAME="eqn:2p19b">&#160;</A><A NAME="eqn:2p19a">&#160;</A><A NAME="eqn:2p19b">&#160;</A><A NAME="eqn:2p19b">&#160;</A><A NAME="eqn:2p19a">&#160;</A><IMG WIDTH="197" HEIGHT="85" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img111.gif"
+ ALT="\begin{eqnarray}
+e_j \ \ \ & = & \ \ \ { - \ a_j \over b_j \ +\ c_j \, e_{j-1} }...
+ ... \ \ \ 
+ { d_j \ -\ c_j \, f_{j-1} \over b_j \ +\ c_j \, e_{j-1} }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(44)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(45)</TD></TR>
+</TABLE>
+<P><P>
+First a boundary condition for the left-hand side must be given.
+This may involve one or two points.
+The most general possible end condition is a linear relation like
+equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p15">40</A>) at <I>j</I>=0, namely, <IMG WIDTH="107" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img112.gif"
+ ALT="$q_0 \ =\ e_0 q_1 + f_0$">.Thus, the boundary condition must give us both  <I>e<SUB>0</SUB></I> and  <I>f<SUB>0</SUB></I>.
+With  <I>e<SUB>0</SUB></I> and all the  <I>a</I><SUB><I>j</I></SUB> , <I>b</I><SUB><I>j</I></SUB> , <I>c</I><SUB><I>j</I></SUB>,  we
+can use (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p19a">44</A>) to compute all the <I>e</I><SUB><I>j</I></SUB>.
+<P><P>
+On the right-hand boundary we need a boundary condition.
+The general two-point boundary condition is
+<A NAME="eqn:2p20">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p20">&#160;</A><IMG WIDTH="235" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img113.gif"
+ ALT="\begin{displaymath}
+c_{n-1} \, q_{n-1} \ +\ e_{\rm right} \, q_n \eq d_n\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(46)</TD></TR>
+</TABLE>
+Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p20">46</A>) includes as special cases the
+zero-value and zero-slope boundary conditions.
+Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p20">46</A>) can be compared to equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p16">41</A>)
+at its end.
+<A NAME="eqn:2p21">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p21">&#160;</A><IMG WIDTH="211" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img114.gif"
+ ALT="\begin{displaymath}
+q_{n-1} \eq e_{n-1} \, q_n \ +\ f_{n-1}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(47)</TD></TR>
+</TABLE>
+Both  <I>q</I><SUB><I>n</I></SUB> and  <I>q</I><SUB><I>n</I>-1</SUB> are unknown,
+but in equations (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p20">46</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p21">47</A>) we have two equations,
+so the solution is easy.
+The final step is to take the value of  <I>q</I><SUB><I>n</I></SUB> and use it
+in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node20.html#eqn:2p16">41</A>) to compute <IMG WIDTH="121" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img115.gif"
+ ALT="$q_{n-1} , \ q_{n-2} , \ q_{n-3} , \ $"> etc.
+The subroutine <TT>rtris()</TT> solves
+equation&nbsp;(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html#eqn:2p13b">38</A>) for <I>q</I> where
+<TT>n=5</TT>,
+<TT>endl</TT><IMG WIDTH="40" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img116.gif"
+ ALT="$=e_{\rm left}$">,<TT>endr</TT><IMG WIDTH="49" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img117.gif"
+ ALT="$=e_{\rm right}$">,<TT>a=c</TT><IMG WIDTH="37" HEIGHT="8" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img118.gif"
+ ALT="$=-\alpha$">, and
+<TT>b</TT><IMG WIDTH="60" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img119.gif"
+ ALT="$=1-2\alpha$">.<P><P>
+If you wish to squeeze every last ounce of power from your computer,
+note some facts about this algorithm.
+(1) The calculation of  <I>e</I><SUB><I>j</I></SUB> depends
+on the <EM>medium </EM> through <I>a</I><SUB><I>j</I></SUB>, <I>b</I><SUB><I>j</I></SUB>, <I>c</I><SUB><I>j</I></SUB>, but
+it does not depend
+on the 
+<EM>solution</EM>
+<I>q</I><SUB><I>j</I></SUB> (even through <I>d</I><SUB><I>j</I></SUB>).
+This means that it may be possible to save and reuse  <I>e</I><SUB><I>j</I></SUB>.
+(2) In many computers, division is much slower than multiplication.
+Thus, the divisor in (19a,b) can be inverted once
+(and perhaps stored for reuse).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node21.html">The xxz derivative</A>
+<B> Up:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">FINITE DIFFERENCING</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node19.html">The Crank-Nicolson method</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

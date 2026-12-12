@@ -1,0 +1,28 @@
+#define USRLIB PVILIB
+#include <SEP.defs>
+
+
+soft&: assignment.tex
+	texpr -s -v assignment.tex
+
+hard&: assignment.tex
+	texpr -s printer=lw assignment.tex
+
+H10:  
+	Window n1=512 f2=47 n2=1 n3=1 </q2/csp/Hbarents >H10
+	echo " d1=.004 d2=25. d3=0. o1=0. o2=0. o3=0." >>H10
+
+%.x: %.o
+	LD LDOPTS %.o USRLIB SEPLIB FLIB2 SYSLIB -o %.x
+
+clean&:
+	-RM_CMD H10 *.x *.o *.f a.out core *.aux *.log *.dvi *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+
+
+
+
+
+

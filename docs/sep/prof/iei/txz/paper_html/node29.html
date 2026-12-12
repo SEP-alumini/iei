@@ -1,0 +1,204 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>INTRODUCTION TO STABILITY</TITLE>
+<META NAME="description" CONTENT="INTRODUCTION TO STABILITY">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node24.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html368"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html">Stability of the explicit</A>
+<B> Up:</B> <A NAME="tex2html369"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">Splitting and working in</A>
+<B> Previous:</B> <A NAME="tex2html365"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node28.html">(t,x,z)-Space, 45 degree equation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00150000000000000000">
+INTRODUCTION TO STABILITY</A>
+</H1>
+<A NAME="_intro_stability_">&#160;</A>
+<P><P>
+Experience shows that as soon as you undertake an application
+that departs significantly from textbook situations,
+stability becomes a greater concern than accuracy.
+Stability, or its absence, determines whether the goal is
+achievable at all, whereas accuracy merely determines the price
+of achieving it.
+Here we will look at the stability of the heat-flow equation with
+real and with imaginary heat conductivity.
+Since the latter case corresponds to seismic migration, these two
+cases provide a useful background for stability analysis.
+<P><P>
+Most stability analysis is based on Fourier transformation.
+More simply, single sinusoidal or complex exponential
+trial solutions are examined.
+If a method becomes unstable for any frequency,
+then it will be unstable for any realistic case,
+because realistic functions
+are just combinations of all frequencies.
+Begin with the sinusoidal function
+<A NAME="eqn:8p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p1">&#160;</A><IMG WIDTH="149" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img133.gif"
+ ALT="\begin{displaymath}
+P(x) \eq P_0 \ e^{{i\,k\,x}}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(62)</TD></TR>
+</TABLE>
+The second derivative is
+<A NAME="eqn:8p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p2">&#160;</A><IMG WIDTH="140" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img134.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 P \over \partial x^2 } \eq - \, k^2 \, P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(63)</TD></TR>
+</TABLE>
+An expression analogous to the second difference operator defines  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img135.gif"
+ ALT="$\hat k$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8p3a">&#160;</A><A NAME="eqn:8p3b">&#160;</A><A NAME="eqn:8p3a">&#160;</A><A NAME="eqn:8p3b">&#160;</A><A NAME="eqn:8p3b">&#160;</A><A NAME="eqn:8p3a">&#160;</A><IMG WIDTH="420" HEIGHT="63" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img136.gif"
+ ALT="\begin{eqnarray}
+{ \delta^2 P \over \delta x^2 }\ \ \ & =&\ \ \ { P ( x\ +\ \Del...
+ ...-\ \Delta x ) \over \Delta x^2 }
+\\ \ \ \ &=&\ \ \ - \hat k^2 \, P\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(64)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(65)</TD></TR>
+</TABLE>
+Ideally  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img135.gif"
+ ALT="$\hat k$"> should equal  <I>k</I>. 
+Inserting the complex exponential (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html#eqn:8p1">62</A>) into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html#eqn:8p3a">64</A>) gives
+an expression for  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img135.gif"
+ ALT="$\hat k$">:
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:8p4a">&#160;</A><A NAME="eqn:8p4b">&#160;</A><A NAME="eqn:8p4a">&#160;</A><A NAME="eqn:8p4b">&#160;</A><A NAME="eqn:8p4b">&#160;</A><A NAME="eqn:8p4a">&#160;</A><IMG WIDTH="446" HEIGHT="65" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img137.gif"
+ ALT="\begin{eqnarray}
+-\ \hat k^2 \,P \ \ \ &=&\ \ \ { P_0 \over \Delta x^2 } \ 
+\lef...
+ ... k \,\Delta x )^2 \ \ \ &=&\ \ \ 2 \ [ 1\ -\ \cos ( k \Delta x ) ]\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(66)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(67)</TD></TR>
+</TABLE>
+It is a straightforward matter to make plots of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html#eqn:8p4b">67</A>)
+or its square root.
+The square root of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html#eqn:8p4b">67</A>),
+through the half-angle trig identity, is
+<A NAME="eqn:8p4c">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p4c">&#160;</A><IMG WIDTH="176" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img138.gif"
+ ALT="\begin{displaymath}
+\hat k \, \Delta x \eq 2 \ \sin { k \, \Delta x \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(68)</TD></TR>
+</TABLE>
+Series expansion shows
+that  <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img135.gif"
+ ALT="$\hat k$"> matches  <I>k</I> well at low spatial frequencies.
+At the Nyquist frequency, defined by  <IMG WIDTH="60" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img139.gif"
+ ALT="$ k \Delta x = \pi $">,the value of  <IMG WIDTH="58" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img140.gif"
+ ALT="$\hat k \Delta x = 2$"> is a poor approximation to  <IMG WIDTH="9" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img141.gif"
+ ALT="$\pi$">.As with any Fourier transform on the discrete domain, <IMG WIDTH="7" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img135.gif"
+ ALT="$\hat k$"> is a
+periodic function of  <I>k</I> above the Nyquist frequency.
+Although <I>k</I> ranges from minus infinity
+to plus infinity,  <IMG WIDTH="13" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img142.gif"
+ ALT="$ \hat k^2 $"> is compressed into the range zero to four.
+The limits to the range are important since instability often starts
+at one end of the range.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html#SECTION00151000000000000000">
+Stability of the explicit heat-flow equation</A>
+<LI><A NAME="tex2html373"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html#SECTION00152000000000000000">
+Explicit 15 degree migration equation</A>
+<LI><A NAME="tex2html374"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html#SECTION00153000000000000000">
+Implicit equations</A>
+<LI><A NAME="tex2html375"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html#SECTION00154000000000000000">
+Leapfrog equations</A>
+<LI><A NAME="tex2html376"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node34.html#SECTION00155000000000000000">
+Tridiagonal equation solver</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html364"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html368"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html371"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node30.html">Stability of the explicit</A>
+<B> Up:</B> <A NAME="tex2html369"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node1.html">Splitting and working in</A>
+<B> Previous:</B> <A NAME="tex2html365"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node28.html">(t,x,z)-Space, 45 degree equation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

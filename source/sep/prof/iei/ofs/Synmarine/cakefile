@@ -1,0 +1,18 @@
+#define IEI
+#define CHAPTER fff
+#define TIPLOT Wiggle transp=y yreverse=1
+#include <SEP.defs>
+
+synmarine.M: synmarine
+	synmarine - | Byte > synmarine.M
+
+#define SYNMARINE synmarine.o rand01.o
+synmarine: SYNMARINE
+	FC LDOPTS SYNMARINE USRLIBS SEPLIB -o synmarine
+
+clean&: jclean
+	@-/bin/rm *.o *.f *.x junk* *.H
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

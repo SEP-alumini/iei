@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Einstein's special relativity theory</TITLE>
+<META NAME="description" CONTENT="Einstein's special relativity theory">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node22.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node24.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html311"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node24.html">FINITE DIFFERENCING IN (t,</A>
+<B> Up:</B> <A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">RETARDED COORDINATES</A>
+<B> Previous:</B> <A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node22.html">Interpretation of the modulated</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00136000000000000000">
+Einstein's special relativity theory</A>
+</H2>
+<P><P>
+There is no known application of Einstein's
+theory of special relativity to seismic imaging.
+But some of the mathematical methods are related,
+and now is the appropriate time to take a peek at this famous theory.
+<P><P>
+In 1887 the Michelson-Morley interferometer experiment established
+with high accuracy that light travels in all directions at
+the same speed, day and night, winter and summer.
+We have seen that the dispersion relation of the scalar wave
+equation is a circle centered at the origin, meaning that
+waves go the same speed in all directions.
+But if the coordinate system is moving with respect to the medium,
+then the dispersion relation loses directional symmetry.
+For light propagating in the vacuum of outer space,
+there seems to be no natural reference coordinate system.
+If the earth is presumed to be at rest in the summer,
+then by winter, the earth is moving around the sun in the opposite direction.
+The summer coordinates relate to the winter coordinates by something
+like  <IMG WIDTH="120" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img97.gif"
+ ALT="$x' = x\, - \,2 \,v_{\rm earth} t $">.While analysis of the Michelson-Morley experiment shows that such motion
+should have a measurable asymmetry, measurements show
+that the predicted asymmetry is absent.
+Why?
+One theory is the ``ether'' theory.
+Ether is a presumed substance that explains the
+paradox of the Michelson-Morley experiment.
+It is presumed to be of minuscule density and viscosity, 
+allowing us to imagine
+that it is somehow dragged around the earth in such
+a way that earthbound experimenters are always moving at the 
+same speed as it is.
+Other measurements, however, also contradict the presumption of ether.
+Just as wind refracts atmospheric sound waves,
+ether should cause a measurable refraction of starlight,
+but this is not observed.
+<P><P>
+Einstein's explanation of the experiments is based on
+a mathematical fact that you can easily verify.
+Let a coordinate frame be defined by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p14a">&#160;</A><A NAME="eqn:6p14b">&#160;</A><A NAME="eqn:6p14c">&#160;</A><A NAME="eqn:6p14a">&#160;</A><A NAME="eqn:6p14b">&#160;</A><A NAME="eqn:6p14c">&#160;</A><A NAME="eqn:6p14c">&#160;</A><A NAME="eqn:6p14b">&#160;</A><A NAME="eqn:6p14a">&#160;</A><IMG WIDTH="233" HEIGHT="112" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img98.gif"
+ ALT="\begin{eqnarray}
+z' \ \ \ &=& \ \ \ z\ -\ {v\,t \over \sqrt { 1\,-\,v^2 / c^2 } ...
+ ... \ { t \ -\ {v \over c^2 } \ z \over 
+ \sqrt { 1\,-\,v^2 / c^2 } }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(45)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(46)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(47)</TD></TR>
+</TABLE>
+The amazing thing about this transformation,
+which you can easily prove, is that it
+converts the equation  <IMG WIDTH="133" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img99.gif"
+ ALT="$P_{xx} + \, P_{zz} = c^{-2} P_{tt}$"> to
+the equation  <I>P</I><SUB><I>x</I>'   <I>x</I>' </SUB> + <I>P</I><SUB><I>z</I>'   <I>z</I>' </SUB>  = 
+<I>c<SUP>-2</SUP></I> <I>P</I><SUB><I>t</I>'   <I>t</I>' </SUB>.
+The transformed wave equation
+is independent of velocity  <I>v</I> which is
+what led Einstein to his surprising conclusions.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html311"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node24.html">FINITE DIFFERENCING IN (t,</A>
+<B> Up:</B> <A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">RETARDED COORDINATES</A>
+<B> Previous:</B> <A NAME="tex2html305"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node22.html">Interpretation of the modulated</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

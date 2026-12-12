@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Data padding</TITLE>
+<META NAME="description" CONTENT="Data padding">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html">Truncation at cable ends</A>
+<B> Up:</B> <A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">ABSORBING SIDES</A>
+<B> Previous:</B> <A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">ABSORBING SIDES</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00111000000000000000">
+Data padding</A>
+</H2>
+<P><P>
+The crudest assumption is that additional
+zero-valued data may be presumed for the padded area.
+To avoid an edge diffraction artifact
+the data must merge smoothly with the padding.
+So zero padding is a good assumption
+only if the data is already small around the side boundary.
+When data is zero padded,
+it is debatable whether or not it should be tapered (gradually scaled to zero)
+to match up smoothly with the zero padding.
+I prefer to avoid tapering the data.
+That amounts to falsifying it.
+Instead I prefer to pad the data not with zeroes,
+but with something that looks more like the data.
+A simple way is to replicate the last trace,
+scaling it downward with distance from the boundary.
+This works best when the stepout of the data
+matches the stepout of the extension.
+Any theory for optimum data padding has two important ingredients:
+a noise model and a signal model.
+An ideal data extrapolation is rarely, if ever, available in practice.
+My other book <EM></EM> addresses more directly the question of
+extending gathers.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html81"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html89"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html90"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html">Truncation at cable ends</A>
+<B> Up:</B> <A NAME="tex2html88"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">ABSORBING SIDES</A>
+<B> Previous:</B> <A NAME="tex2html82"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">ABSORBING SIDES</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

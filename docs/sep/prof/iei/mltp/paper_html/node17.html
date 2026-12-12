@@ -1,0 +1,228 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The split Backus filter</TITLE>
+<META NAME="description" CONTENT="The split Backus filter">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node18.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node18.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html231"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node18.html">Sea-floor consistent multiple suppression</A>
+<B> Up:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Previous:</B> <A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">Slanted deconvolution and inversion</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00126000000000000000">
+The split Backus filter</A>
+</H2>
+<P><P>
+We are preparing a general strategy,
+<EM>
+impedance replacement,
+</EM>
+for dealing with surface multiple reflections.
+This strategy will require heavy artillery drawn from
+both regression theory and wave-extrapolation theory.
+So as not to lose sight of the goals, we will begin with
+an example drawn from an idealized geometry.
+That reality is not too far from this idealization
+was demonstrated by Larry Morley, whose doctoral dissertation [1982]
+illustrates a successful test of this method and describes the
+impedance-replacement strategy in more detail.
+<P><P>
+Imagine that the sea floor is flat.
+Near the shot the sea-floor reflection coefficient is
+taken as  <I>c</I><SUB><I>s</I></SUB>.
+Near the geophone it is taken to be  <I>c</I><SUB><I>g</I></SUB>.
+Near the geophone the reverberation pattern is
+<A NAME="eqn:6p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p1">&#160;</A><IMG WIDTH="445" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img28.gif"
+ ALT="\begin{displaymath}
+{1 \over 1 \ +\ c_g \, Z } \eq 1 \ -\ c_g Z
+\ +\ c_g^2 Z^2
+\ -\ c_g^3 Z^3
+\ +\ c_g^4 Z^4
++ ...\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+where  <I>Z</I> is the two-way delay operator for travel to the water bottom.
+Near the shot there is a similar reverberation sequence:
+<A NAME="eqn:6p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p2">&#160;</A><IMG WIDTH="443" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img29.gif"
+ ALT="\begin{displaymath}
+{1 \over 1 \ +\ c_s \, Z } \eq 1 \ -\ c_s Z
+\ +\ c_s^2 Z^2
+\ -\ c_s^3 Z^3
+\ +\ c_s^4 Z^4
++ ...\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+Ignoring the difference between  <I>c</I><SUB><I>s</I></SUB> and <I>c</I><SUB><I>g</I></SUB> leads
+to the Backus [1959] reverberation sequence,
+which is the product of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html#eqn:6p1">1</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html#eqn:6p2">2</A>).
+<A NAME="eqn:6p3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p3">&#160;</A><IMG WIDTH="546" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img30.gif"
+ ALT="\begin{displaymath}
+{1 \over 1 \ +\ c \, Z } \ \ 
+{1 \over 1 \ +\ c \, Z }
+ \eq 1 \ -\ 2 c Z
+\ +\ 3 c^2 Z^2
+\ -\ 4 c^3 Z^3
+\ +\ 5 c^4 Z^4
++ ...\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+The denominator in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html#eqn:6p3">3</A>) is the Backus filter.
+Applying this filter should remove the reverberation sequence.
+Morley called the filter which results
+from explicitly including the difference
+at the shot and geophone a 
+<EM>
+split Backus
+</EM>
+filter.
+The depth as well as the reflection coefficient may vary laterally.
+(The effect of dip is second order).
+Thus the split Backus operator can be taken to be
+<A NAME="eqn:6p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p4">&#160;</A><IMG WIDTH="260" HEIGHT="28"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img31.gif"
+ ALT="\begin{displaymath}
+\left( 1 \ +\ c_s \, e^{ i \omega \tau (s) } \right)
+\ \ 
+\left( 1 \ +\ c_g \, e^{ i \omega \tau (g) } \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+Inverting (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html#eqn:6p4">4</A>) into an expression like (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html#eqn:6p3">3</A>),
+you will find that the <IMG WIDTH="20" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img4.gif"
+ ALT="$n^{{\rm th}}$"> term
+splits into  <I>n</I> terms.
+This just means that paths with sea-floor bounces
+near the shot can have different travel times
+than paths with bounces near the geophone.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node17.html#fig:splitpeg">16</A>, taken from Morley's dissertation,
+shows that split pegleg multiples are an observable phenomenon.
+<P><CENTER>
+<A NAME="fig:splitpeg">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/splitpeg.gif" height=450 ALT = "splitpeg"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/mltp/Gif/splitpeg.gif">splitpeg</A>
+<BR>
+Figure 16</STRONG> 
+	Constant-offset section (COS)
+	from the same line as Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node7.html#fig:nearoffset">7</A>.
+	Offset distance is about 46 shotpoints.
+	Notice that the first-order pegleg multiple is now split into two
+	distinct arrivals, <I>PM</I>1<I>s</I> and <I>PM</I>1<I>g</I>. (AMOCO Canada, Morley)
+<P>
+<BR>
+ <A HREF="../Gif/splitpeg_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+His interpretation of the figure follows:
+<BLOCKQUOTE>
+[The figure] is a constant-offset section (COS)
+from the same line for an offset halfway 
+down the cable (a separation of 45 shot points with this geometry).
+The first-order pegleg multiple
+starting at 2.5 seconds on the left and
+running across to 3 seconds on the right
+is ``degenerate'' (unsplit) on the near-trace section
+but is split on the COS due to the sea-floor topography.
+The maximum split is some 200 mils around shot points 180-200.
+This occurs, as one might expect, where the 
+sea floor has maximum dip; i.e., where the difference between sea-floor
+depths at the shot and geophone positions is greatest.
+</BLOCKQUOTE>
+<P><P>
+Most present processing ignores the Backus filter altogether
+and solves for an independent deconvolution filter for each seismic trace.
+This introduces a great number of free parameters.
+By comparison, a split Backus approach should do a better
+job of preserving primaries.
+<P><P>
+In practice we would expect that any method based on the split Backus concept
+would need to include the effect of moveout.
+Luckily, velocity contrast would reduce the emerging angle for peglegs.
+Of course, residual moveout problems would be much more troublesome
+with water-bottom multiples.
+Presumably the process should be applied after normal moveout in that case.
+Let us take a look at the task of estimating a split Backus operator.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html231"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node18.html">Sea-floor consistent multiple suppression</A>
+<B> Up:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Previous:</B> <A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node16.html">Slanted deconvolution and inversion</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

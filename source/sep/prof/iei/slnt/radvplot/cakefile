@@ -1,0 +1,21 @@
+#define IEI
+#define CHAPTER slnt
+#define USRLIBS VPLOTLIB
+#include <SEP.defs>
+#define FIGLIST radial1
+
+default&: tube
+
+FIGDIR/%.v: %
+	%
+	vppen %.v rotate=90 | vppen align=lb > junk.v  
+$ Don't try to eliminate junk.v, it seems vppen is amazing.
+	mv junk.v  FIGDIR/%.v
+
+clean&: jclean
+	@-/bin/rm *.o *.f *.v junk*
+	@-/bin/rm -f radial1
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The migrated time section: an industry kludge</TITLE>
+<META NAME="description" CONTENT="The migrated time section: an industry kludge">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node26.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node28.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html334"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html338"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html340"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html341"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node28.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html339"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">LATERAL VELOCITY IN BIGGER</A>
+<B> Previous:</B> <A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node26.html">First-order effects, the lens</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00138000000000000000">
+The migrated time section: an industry kludge</A>
+</H2>
+<P><P>
+As geology becomes increasingly dramatic,
+reflection data gets more anomalous.
+The first thing noticeable is that the stacking velocity
+becomes unreasonable.
+In practice the available computer processes--based on
+inappropriate assumptions--will be tried anyway.
+<P><P>
+A stacking velocity will be chosen and a stack formed.
+How should the migration be done?
+Most basic migration programs omit the lens term.
+Although it is easy to include the lens term,
+the term is sensitive to lateral variation in velocity.
+Since estimates of lateral variation in velocity
+always have questionable reliability,
+use of a migration program with a lens term is usually
+limited to knowledgeable interpreters.
+The lens term is usually omitted from the basic migration utility program.
+Let us see what this means.
+<P><P>
+The migration equation is valid in some
+``local plane wave'' sense, i.e.
+<A NAME="eqn:7p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p4">&#160;</A><IMG WIDTH="394" HEIGHT="51"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img84.gif"
+ ALT="\begin{displaymath}
+k_z ( y,z) \ \ =\ \ {\omega \over v(y,z)} \ 
+\ \sqrt{ \ 1 \ ...
+ ...\left( \ 
+{ v (y,z) \ k_y ( y,z ) \over \omega }\ \right)^2 \ }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+A
+<EM>
+migrated time section
+</EM>
+is defined by transforming the depth variable <I>z</I> in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node27.html#eqn:7p4">20</A>) to
+a travel-time depth  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img9.gif"
+ ALT="$\tau$">.<A NAME="eqn:7p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:7p5">&#160;</A><IMG WIDTH="337" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img85.gif"
+ ALT="\begin{displaymath}
+k_{\tau} ( y , \tau ) \ \ =\ \ \omega \ \sqrt{
+1 \ -\ \left(
+{v(y, \tau ) \ k_y ( y , \tau ) \over \omega }\ \right)^2 \ }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+<P><P>
+The implementation of equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node27.html#eqn:7p5">21</A>) requires no lens terms,
+so no large sensitivity to lateral velocity variation is expected.
+Unfortunately, there is a pitfall.
+The  (<I>y</I>,<I>z</I>) coordinate system is an orthogonal coordinate system,
+but the  <IMG WIDTH="37" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img86.gif"
+ ALT="$( y, \tau )$"> system is not orthogonal [unless  <I>v</I>(<I>y</I>) =const].
+So equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node27.html#eqn:7p4">20</A>),
+which says that  <IMG WIDTH="132" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img87.gif"
+ ALT="$ \cos \theta = \sqrt { 1 - \sin^2 \theta }$">,is not correctly interpreted by (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node27.html#eqn:7p5">21</A>).
+A hyperbola would migrate to its top when it should be migrating
+toward the low-velocity side.
+<P><P>
+In summary:
+In a production environment a great deal of data gets processed before
+anyone has a clear idea of how much lateral velocity variation is present.
+So the lens term is omitted.
+The results are OK if the lens term happens to commute
+with the diffraction term.
+The terms do commute when the lateral velocity variation is slow enough.
+Otherwise, you should reprocess with the lens term.
+The reprocessing will be sensitive to errors in velocity.
+Be careful!
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html334"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html338"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html340"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html341"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node28.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html339"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">LATERAL VELOCITY IN BIGGER</A>
+<B> Previous:</B> <A NAME="tex2html335"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node26.html">First-order effects, the lens</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,292 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Validity of the splitting and full-separation concepts</TITLE>
+<META NAME="description" CONTENT="Validity of the splitting and full-separation concepts">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Up:</B> <A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">SPLITTING AND FULL SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node9.html">Separability in shot-geophone space</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00118000000000000000">
+Validity of the splitting and full-separation concepts</A>
+</H2>
+<P><P>
+When Fourier transformation is possible,
+extrapolation operators are 
+complex numbers like  <I>e</I><SUP><I>i</I> <I>k</I><SUB><I>z</I></SUB> <I>z</I></SUP>.
+With complex numbers  <I>a</I> and  <I>b</I> there
+is never any question that  <IMG WIDTH="60" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img26.gif"
+ ALT="$ab\ =\ ba$">.Then both splitting and full separation are always valid,
+but the proof will be given only for a more general arrangement.
+<P><P>
+Suppose Fourier transformation has not been done,
+or could not be done because of some spatial
+variation of material properties.
+Then extrapolation operators are built up
+by combinations of the finite-differencing operators
+described in previous sections.
+Let  <I>A</I> and  <I>B</I> denote two such operators.
+For example,  <I>A</I> could be a matrix containing
+the second  <I>x</I> differencing operator.
+Seen as matrices, the boundary conditions of a
+differential operator are incorporated in the corners of the matrix.
+The bottom line is whether  <I>AB</I>= <I>BA</I>,
+so the question clearly involves the boundary
+conditions as well as the differential operators.
+<P><P>
+Extrapolation forward a short distance can be done
+with the operator  <IMG WIDTH="76" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img27.gif"
+ ALT="$( I+ A\, \Delta z )$">.In two-dimensional problems  <I>A</I> was seen to be a four-dimensional matrix.
+For convenience the terms of the four-dimensional matrix can be arranged into
+a super-large, ordinary two-dimensional matrix.
+Implicit finite-differencing calculations gave extrapolation operators
+like  <IMG WIDTH="160" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img28.gif"
+ ALT="$( I+ A\, \Delta z )/( I- A\, \Delta z )$">.Let  <IMG WIDTH="8" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img29.gif"
+ ALT="$ {\bf p}$"> denote a vector where components of
+the vector designate the wavefield at various locations.
+As has been seen, the locations need not be constrained to
+the <I>x</I>-axis but could also be distributed throughout the (<I>x</I>,<I>y</I>)-plane.
+Numerical analysis gives us a matrix operator, say  <I>A</I>,  which
+enables us to project forward, say,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="198" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img30.gif"
+ ALT="\begin{displaymath}
+{\bf p} (z + \, \Delta z) \eq A_1 \ {\bf p} (z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+The subscript on  <I>A</I> denotes the fact that
+the operator may change with  <I>z</I>.
+To get a step further the operator is applied again, say,
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="242" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img31.gif"
+ ALT="\begin{displaymath}
+{\bf p} (z + 2 \, \Delta z) \eq A_2 \ [ A_1 \ {\bf p} (z)]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+From an operational point of view the matrix  <I>A</I> is never squared,
+but from an analytical point of view,
+it really is squared.
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="253" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img32.gif"
+ ALT="\begin{displaymath}
+A_2 \ [ A_1 \ {\bf p} (z)] \eq ( A_2 \ A_1 ) \ {\bf p} (z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+<P><P>
+To march some distance down the <I>z</I>-axis we
+apply the operator many times.
+Take an interval  <IMG WIDTH="57" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img33.gif"
+ ALT="$z_1\ -\ z_0$">,  to be
+divided into  <I>N</I> subintervals.
+Since there are  <I>N</I> intervals,
+an error proportional to  1/<I>N</I> in each subinterval would accumulate to an 
+unacceptable level by the time  <I>z<SUB>1</SUB></I> was reached.
+On the other hand, an error
+proportional to  1 / <I>N<SUP>2</SUP></I> could
+only accumulate to a total error
+proportional to  1/<I>N</I>.
+Such an error would disappear as the
+number of subintervals increased.
+<P><P>
+To prove the validity of splitting, we
+take  <IMG WIDTH="144" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img34.gif"
+ ALT="$\Delta z\ =\ ( z_1\ -\ z_0 ) / N$">.Observe that the operator  <IMG WIDTH="105" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img35.gif"
+ ALT="$I+ ( A+ B) \Delta z$"> differs from the
+operator  <IMG WIDTH="152" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img36.gif"
+ ALT="$( I+ A\, \Delta z)( I+ B\, \Delta z)$"> by
+something in proportion to  <IMG WIDTH="25" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img37.gif"
+ ALT="$\Delta z^2$"> or  1/<I>N<SUP>2</SUP></I>.
+So in the limit of a very large number of
+subintervals, the error disappears.
+<P><P>
+It is much easier to establish the validity of the full-separation concept.
+Commutativity is whether or not  <IMG WIDTH="80" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img38.gif"
+ ALT="$A\, B\, = \, B\, A$">.Commutativity is always true for scalars.
+With finite differencing the question is whether the two matrices commute.
+Taking  <I>A</I> and  <I>B</I> to be differential operators,
+commutativity is defined with the help of
+the family of all possible wavefields  <I>P</I>.
+Then  <I>A</I> and  <I>B</I> are commutative if
+<IMG WIDTH="111" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img39.gif"
+ ALT="$ A\, B\, P \, = \, B\, A\, P$">.<P><P>
+The operator representing  <IMG WIDTH="44" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img40.gif"
+ ALT="$\partial P / \partial z$"> will
+be taken to be  <I>A</I>+ <I>B</I>.
+The simplest numerical
+integration scheme using the splitting method is
+<A NAME="eqn:4p13">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p13">&#160;</A><IMG WIDTH="402" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img41.gif"
+ ALT="\begin{displaymath}
+P( z_0\ +\ \Delta z)\eq ( I\ +\ A\, \Delta z )\ ( I\ +\ B\, \Delta z )
+\ P ( z_0 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+Applying (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node10.html#eqn:4p13">17</A>) in many stages gives a
+product of many operators.
+The operators  <I>A</I> and  <I>B</I> are subscripted with  <I>j</I> to 
+denote the possibility that they change with  <I>z</I>.
+<A NAME="eqn:4p14">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p14">&#160;</A><IMG WIDTH="392" HEIGHT="53"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img42.gif"
+ ALT="\begin{displaymath}
+P ( z_1 ) \eq \prod_{j=1}^N\ 
+[ ( I\ +\ A_j \, \Delta z )
+( I\ +\ B_j \, \Delta z ) ]
+\ P ( z_0 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+As soon as  <I>A</I> and  <I>B</I> are assumed
+to be commutative, the factors in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node10.html#eqn:4p14">18</A>)
+may be rearranged at will.
+For example,
+the  <I>A</I> operator could be
+applied in its entirety before the  <I>B</I> operator
+is applied:
+<A NAME="eqn:4p15">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p15">&#160;</A><IMG WIDTH="461" HEIGHT="55"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img43.gif"
+ ALT="\begin{displaymath}
+P ( z_1 ) \eq \left[ \prod_{j=1}^N\ ( I\ +\ B_j \, \Delta z ...
+ ...left[ \prod_{j=1}^N\ ( I\ +\ A_j \, \Delta z) \right]
+P ( z_0 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+Thus the full-separation concept is
+seen to depend on the commutativity of
+operators.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+With a splitting method, Ma Zaitian (Ma [1981]) showed how very wide-angle
+representations may be implemented with successive applications
+of an equation like a 45<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img3.gif"
+ ALT="$^\circ$"> equation.
+This avoids the band matrix solving inherent in the high-order
+Muir expansion.
+Specifically, one chooses coefficients  <I>a</I><SUB><I>j</I></SUB> and  <I>b</I><SUB><I>j</I></SUB>, in
+the square-root fitting function
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="245" HEIGHT="51"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img44.gif"
+ ALT="\begin{displaymath}
+i \, k_z \ \eq \ \sum_{j=1}^{n-1} \ \ 
+{ k_x^2 \ b_j \over -i \omega \ +\ a_j \, i k_x }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+The general <IMG WIDTH="20" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img45.gif"
+ ALT="$n^{{\rm th}}$">-order case is somewhat complicated,
+so your job is simply to find  <I>a<SUB>1</SUB></I>, <I>a<SUB>2</SUB></I>, <I>b<SUB>1</SUB></I>, and <I>b<SUB>2</SUB></I>,
+to make the fitting function match the 45<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img3.gif"
+ ALT="$^\circ$"> equation.
+<LI>
+Migrate a two dimensional data set with velocity  <I>v<SUB>1</SUB></I>.
+Then migrate the migrated data set with a velocity  <I>v<SUB>2</SUB></I>.
+Rocca pointed out that this double migration
+simulates a migration with a third velocity  <I>v<SUB>3</SUB></I>.
+Using a method of deduction similar to the Jakubowicz deduction
+equations (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node8.html#eqn:4p9">10</A>), (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node8.html#eqn:4p10">11</A>), and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node8.html#eqn:4p11">12</A>)
+find  <I>v<SUB>3</SUB></I> in terms of  <I>v<SUB>1</SUB></I> and  <I>v<SUB>2</SUB></I>.
+<LI>
+Consider migration of zero-offset data  <I>P</I>(<I>x</I>,<I>y</I>,<I>t</I>) recorded
+in an area of the earth's surface plane.
+Assume a computer with a random access memory (RAM)
+large enough to hold several planes (any orientation) from the data volume.
+(The entire volume resides in slow memory devices).
+Define a migration algorithm by means of a program sketch.
+Your method should allow velocity to vary with depth.
+<P></OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html171"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node11.html">RECURSIVE DIP FILTERS</A>
+<B> Up:</B> <A NAME="tex2html172"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node2.html">SPLITTING AND FULL SEPARATION</A>
+<B> Previous:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node9.html">Separability in shot-geophone space</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

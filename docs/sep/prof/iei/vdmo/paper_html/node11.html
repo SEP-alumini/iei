@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Decomposing a gather by velocity</TITLE>
+<META NAME="description" CONTENT="Decomposing a gather by velocity">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html">Reflected head waves on</A>
+<B> Up:</B> <A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">The (z,t)-plane method</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00119000000000000000">
+Decomposing a gather by velocity</A>
+</H2>
+<P><P>
+A process will be defined that can partition a CMP gather,
+<EM>
+both reflections and head waves,
+</EM>
+into one part with RMS velocity greater than
+that of some given model  <IMG WIDTH="27" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img21.gif"
+ ALT="$\bar v ( z)$"> and another
+part with velocity less than  <IMG WIDTH="27" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img21.gif"
+ ALT="$\bar v ( z)$">.<P><P>
+After such a partitioning, the low-velocity noise could be abandoned.
+Or the earth velocity could be found through iteration,
+by making the usual assumption that
+the velocity spectrum has a peak at earth velocity.
+As will be seen later, various data interpolation,
+lateral extrapolation, and other statistical procedures
+are also made possible by the linearity and invertibility
+of the partitioning of the data by velocity.
+<P><P>
+The procedure is simple.
+Begin with a common-midpoint gather, zero the negative offsets,
+and then downward continue according to the velocity model  <IMG WIDTH="27" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img21.gif"
+ ALT="$\bar v ( z)$">.The components of the data with velocity
+less than   <IMG WIDTH="27" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img21.gif"
+ ALT="$\bar v ( z)$"> will overmigrate
+through zero offset to negative offsets.
+The components of the data with velocity greater
+than   <IMG WIDTH="27" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img21.gif"
+ ALT="$\bar v ( z)$"> will undermigrate.
+They will move toward zero offset but they will not go through.
+So the low-velocity part is at negative offset
+and the high-velocity part is at positive offset.
+If you wish, the process can then be reversed to bring the
+two parts back to the space of the original data.
+<P><P>
+Obviously, the process of multiplying data by a step function
+may create some undesirable diffractions, but then, you
+wouldn't expect to find an infinitely sharp velocity cutoff filter.  
+Clearly, the false diffractions could be reduced
+by using a ramp instead of a step.
+An alternative to zeroing negative  <I>h</I> would be
+to go into <IMG WIDTH="46" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img22.gif"
+ ALT="$( k_h , \omega )$">-space
+and zero the two quadrants of sign disagreement
+between  <I>k</I><SUB><I>h</I></SUB> and  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img23.gif"
+ ALT="$\omega$">.<P><P>
+This partitioning method unfortunately does not,
+by itself, provide a velocity spectrum.
+Energy away from  <I>h</I> = 0 is unfocused and not obviously related to velocity.
+The need for a velocity spectrum motivates
+the development of other processes.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html167"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html173"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html176"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node12.html">Reflected head waves on</A>
+<B> Up:</B> <A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html168"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">The (z,t)-plane method</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

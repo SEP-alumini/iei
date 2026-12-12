@@ -1,0 +1,68 @@
+#include <SEP.defs>
+
+#define PROGS fltsyn.x char2bin.x
+#define DATA ..
+
+data1&: in.h DATA/Hsyn1
+
+data&: in.h DATA/Hsyn1 DATA/Hsyn2 DATA/Hsyn3 DATA/Hsyn4
+
+in.h:
+	echo "n1=96 n2=30" >in.h
+
+drychar:
+	/usr/local/bin/banner -w30 \! D R Y \! | tr \  \. > drychar 
+
+oilchar:
+	/usr/local/bin/banner -w30 \! O I L \! | tr \  \. > oilchar 
+
+gaschar:
+	/usr/local/bin/banner -w30 \! G A S \! | tr \  \. > gaschar 
+
+wetchar:
+	/usr/local/bin/banner -w30 \! H 2 O \! | tr \  \. > wetchar 
+/*
+# vel should be changed for next year's class, so don't save data
+# in.h gives the size of the file (n1=96 n2=30)
+# the output file has the dimensions transposed
+*/
+
+/*umask 022*/
+
+DATA/Hsyn1: oilchar char2bin.x fltsyn.x
+	char2bin.x < oilchar > synn 
+	echo "n1=96 n2=30 in=./synn" >in.h
+	< in.h fltsyn.x vel=0.7 out=DATA/syn1 > DATA/Hsyn1
+        echo "d1=0.012  d2=0.008" >> DATA/Hsyn1	
+
+DATA/Hsyn2: drychar char2bin.x fltsyn.x
+	char2bin.x < drychar > synn 
+	echo "n1=96 n2=30 in=./synn" >in.h
+	< in.h fltsyn.x vel=0.8  out=DATA/syn2 > DATA/Hsyn2
+	echo "d2=0.008  d1=0.012" >> DATA/Hsyn2
+
+
+DATA/Hsyn3: gaschar char2bin.x fltsyn.x
+	char2bin.x < gaschar > synn 
+	echo "n1=96 n2=30 in=./synn" >in.h
+	< in.h fltsyn.x vel=1.2 out=DATA/syn3 > DATA/Hsyn3
+	echo "d2=0.008  d1=0.012" >> DATA/Hsyn3
+
+DATA/Hsyn4: wetchar char2bin.x fltsyn.x
+	char2bin.x < wetchar > synn 
+	echo "n1=96 n2=30 in=./synn" >in.h
+	< in.h fltsyn.x vel=0.9 out=DATA/syn4 > DATA/Hsyn4
+	echo "d2=0.008  d1=0.012" >> DATA/Hsyn4
+
+
+%.x: %.o
+	FLINK(%.o,%.x)
+	
+clean&:
+	-RM_CMD  *.o *.x *.h 
+	-RM_CMD fltsyn.x char2bin.x synn gaschar wetchar drychar oilchar junk@
+$	-RM_CMD DATA/H* DATA/s* DATA/ju*
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+

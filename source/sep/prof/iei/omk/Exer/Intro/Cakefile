@@ -1,0 +1,33 @@
+#define USRLIB SEPCLASSLIB
+#include <SEP.defs>
+
+
+soft&: assignment.tex 5.r plot.ps
+	texpr -s -v assignment.tex
+
+hard&: assignment.tex 5.r plot.ps
+	texpr -s assignment.tex
+
+plot.ps: 5.x
+	5.x |Wiggle xinch=6 yinch=8 labelrot=n transp=y yreverse=y out=plot.v >/dev/null
+	pstexpen plot.v plot.ps
+	rm plot.v
+
+final&: assignment.tex 5.r plot.ps
+	texpr -s assignment.tex
+	cake clean
+
+%.x: %.o
+	LD LDOPTS %.o USRLIB SEPLIB FLIB2 SYSLIB -o %.x
+
+clean&:
+	-RM_CMD *.aux *.log *.x *.o *.f a.out core *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+
+
+
+
+
+

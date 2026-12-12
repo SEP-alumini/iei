@@ -1,0 +1,241 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Review of impedance filters</TITLE>
+<META NAME="description" CONTENT="Review of impedance filters">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node16.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html231"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">Causal integration</A>
+<B> Up:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node16.html">Z - transform</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+Review of impedance filters</A>
+</H2>
+<P><P>
+Use  <I>Z</I>-transform notation to 
+define a filter  <I>R</I>(<I>Z</I>),  its input  <I>X</I>(<I>Z</I>),  and its output  <I>Y</I>(<I>Z</I>).
+Then
+<A NAME="eqn:6p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p4">&#160;</A><IMG WIDTH="185" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img102.gif"
+ ALT="\begin{displaymath}
+Y(Z) \eq R(Z) \ X(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+The filter  <I>R</I>(<I>Z</I>) is said to be 
+<EM>causal</EM>
+if the series representation of  <I>R</I>(<I>Z</I>) has no negative powers
+of  <I>Z</I>.
+In other words,  <I>y</I><SUB><I>t</I></SUB> is determined from present and past 
+values of  <I>x</I><SUB><I>t</I></SUB>.
+Additionally,
+the filter  <I>R</I>(<I>Z</I>) is
+<EM>
+minimum phase
+</EM>
+if  1/<I>R</I>(<I>Z</I>) has no negative powers of  <I>Z</I>.
+This means that  <I>x</I><SUB><I>t</I></SUB> can be determined from present and past values
+of  <I>y</I><SUB><I>t</I></SUB> by straightforward polynomial division in
+<A NAME="eqn:6p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p5">&#160;</A><IMG WIDTH="171" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img103.gif"
+ ALT="\begin{displaymath}
+X(Z) \eq {Y(Z) \over R }(Z)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+<P><P>
+Given that  <I>R</I>(<I>Z</I>) is already minimum phase,
+it can in addition be an
+impedance function if positive energy or work is represented by
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=5 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p6a">&#160;</A><A NAME="eqn:6p6b">&#160;</A><A NAME="eqn:6p6c">&#160;</A><A NAME="eqn:6p6d">&#160;</A><A NAME="eqn:6p6">&#160;</A><A NAME="eqn:6p6a">&#160;</A><A NAME="eqn:6p6b">&#160;</A><A NAME="eqn:6p6c">&#160;</A><A NAME="eqn:6p6d">&#160;</A><A NAME="eqn:6p6">&#160;</A><A NAME="eqn:6p6">&#160;</A><A NAME="eqn:6p6d">&#160;</A><A NAME="eqn:6p6c">&#160;</A><A NAME="eqn:6p6b">&#160;</A><A NAME="eqn:6p6a">&#160;</A><IMG WIDTH="531" HEIGHT="220" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img104.gif"
+ ALT="\begin{eqnarray}
+0 \ \le\ \rm{work} \ &=& \ \sum_t \ \ \rm{force} \ \times \ \ \...
+ ... X\ R\ X )\ d \omega \eq 
+\int \ \bar X \ X \ \Re \ (R) \ d \omega\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(23)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(24)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(25)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+Since  <IMG WIDTH="28" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img105.gif"
+ ALT="$ \bar X X $"> could be an impulse function located at any  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$">,it follows
+that  <IMG WIDTH="89" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img106.gif"
+ ALT="$ \Re \ [ R ( \omega ) ] \ge 0 $"> for all real  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$">.In summary:
+<DIV ALIGN="CENTER">
+<TABLE CELLPADDING=3 BORDER="1">
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>2|c|</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>2|c| Definition of an Impedance</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>2|c|</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>causality</TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="50" HEIGHT="13" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img107.gif"
+ ALT="$r_t\ =\ 0\ $"> for <IMG WIDTH="40" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img108.gif"
+ ALT="$\ t\ < 0$">  i.e.
+<IMG WIDTH="96" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img109.gif"
+ ALT="$\mid R(Z)\mid\ <\ \infty\ $"> for 
+<IMG WIDTH="58" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img100.gif"
+ ALT="$\ \mid Z\mid\ \leq 1$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>causal inverse</TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="112" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img110.gif"
+ ALT="$\mid 1/R(Z)\mid\ <\ \infty\ $"> for 
+<IMG WIDTH="58" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img100.gif"
+ ALT="$\ \mid Z\mid\ \leq 1$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>dissipates energy</TD>
+<TD ALIGN="CENTER" NOWRAP>2<IMG WIDTH="125" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img111.gif"
+ ALT="$\Re R(\omega)\ =\ R(Z) +$"><IMG WIDTH="138" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img112.gif"
+ ALT="$\overline{R}(1/Z)\geq 0\quad \rm{real}\ \omega$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+<P><P>
+Adding an impedance to its Fourier conjugate gives a real positive
+function  (the imaginary part of which is zero) like a power spectrum, say,
+
+<P ALIGN="CENTER"><IMG WIDTH="241" HEIGHT="28"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img113.gif"
+ ALT="\begin{displaymath}
+\left(\ r_0 \ +\ r_1 Z \ +\ r_2
+Z^2 \ +\ \cdots \right) \ +\...
+ ...uad \quad
+\quad \quad \quad \quad \quad \quad \quad \quad \quad\end{displaymath}"></P>
+<A NAME="eqn:6p7a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p7a">&#160;</A><IMG WIDTH="400" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img114.gif"
+ ALT="\begin{displaymath}
+\quad \quad
+\ \ \ \ \ \ \ \\  \ \ \ \left( \ \bar r_0 \ +\ \...
+ ... \cdots \right)
+\ \ \ \ge\ \ \ 0 \ \ \ \hbox{for real} \ \omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+<A NAME="eqn:6p7b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p7b">&#160;</A><IMG WIDTH="287" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img115.gif"
+ ALT="\begin{displaymath}
+R(Z)\ +\ \bar R \left( {1 \over Z }\, \right) \ \ \ \ge\ \ \ 0 \ \ \ 
+\hbox{for real} \ \omega\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(28)</TD></TR>
+</TABLE>
+which is the basis for the remarkable fact that every impedance time function
+is one side of an autocorrelation function.
+<P><P>
+Impedances also arise in economic theory when  <I>X</I> and  <I>Y</I> are price and
+sales volume. 
+I suppose that there the positivity of the impedance means that in the
+game of buying and selling you are bound to lose!
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html231"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html">Causal integration</A>
+<B> Up:</B> <A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node16.html">Z - transform</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,100 @@
+\righthead{Computer Assignment 1}
+\lefthead{GP284} 
+
+\title{Computer Assignment 1}
+{\bf Your Name:}
+\ABS{
+Welcome to Geophysics-284 computer problem assignments. You can do the
+assignment either on workstations or on terminals.
+You are looking at a Ratfor (rational Fortran) program 
+which makes synthetic seismograms. Some of the functions/subroutines
+present in this program ({\tt putch, fetch}) are part of the SEPLIB software.
+For some information about Ratfor see section 1.7 p 67 of the text, or
+type {\tt man ratfor} on the computer.
+For more information about SEPLIB input and output of data,
+see your readme file, or do ``man seplib".
+}
+
+In this exercise you will familiarize yourself with some SEPLIB utility
+programs. You compile and run a program within the SEPLIB environment.
+You will be working in the directory {\bf Comp1}, so before you start
+do \hspace{0.6cm} {\tt cd Comp1} \hspace{0.6cm} from your home directory.
+	
+\begin{itemize}
+\item	Compile the program with the command:
+
+		{\tt cake 5.x}
+
+\item	Next run it and plot the output on your terminal with the commands:
+
+		{\tt 5.x | Wiggle | Tube}
+
+\item	You may make a hardcopy plot of the output on the laser writer
+	with the command:
+
+		{\tt 5.x | Wiggle | Pspen}
+
+\item   You can make a hardcopy of this text with the command:
+	
+		{\tt cake hard}
+		
+		The document will be printed in the sparc printer in
+                the terminal room
+\end{itemize}
+	
+\newpage
+\mhead{YOUR TASK}
+   The program generates a synthetic ``zero offset section'' (source
+   and reciever at same location) corresponding
+   to several point diffractors at different depths but same horizontal
+   coordinate.
+   First try to understand the program, and then make the necessary changes
+   to generate a synthetic with the following parameters:
+\begin{itemize}
+\item[]   dt = sample rate of 4 millisec
+\item[]   dx = shot spacing of 50 meters
+\item[]   v  = sound speed in water = 1.5 km/sec
+\item[]   $\Delta$z = depth interval between uniformly spaced, 
+point scatterers = 300 meters
+\item[]   f = dominant frequency of waveform = 30 Hz
+\item[]   q = resonant 'Q' of shot waveform = 10
+\item[]   [ Amplitude = A(t) = A(0) * exp(-pi*f*t/q) ]
+\end{itemize}
+
+\boxit{\noindent 1) After you get your final results, do \hspace{1.0cm}
+{\tt cake final} \hspace{1.0cm}
+to get a hardcopy of this document with your plot and modified program
+included. Hand in this hardcopy in class. \\
+2) Question: In the original program, what are the values 
+of: v, $\Delta$z, f, and q?}
+
+
+
+Some programming hints:
+\begin{itemize}
+\item	[-] Make a copy of 5.r in some other file, like \hspace{1.0cm}
+	{\tt cp  5.r  5.r.old} 
+
+	  so that if you really mess up, you can start over with the original.
+\item	[-] Work out the changes in the printout of 5.r instead trying to 
+        do it directly at the terminal.  When you think
+	that you are ready, make the changes on the terminal.
+	This will reduce the time that you are on the terminal
+	and reduce the amount of computing time that you need.
+\end{itemize}
+
+If you need any help, ask your TAs. TA's offices and email are:
+\begin{itemize}
+\item carlos@sep, \hspace{1.0cm} MB465
+\item mihai@sep, \hspace{1.0cm} MB465
+\item reinaldo@pangea, \hspace{1.0cm} MB457
+\end{itemize}
+
+\newpage
+\mhead{Listing}
+\listing{5.r}
+\newpage
+\def\figdir{.}
+\activeplot{plot}{width=6.in}{.}{Zero-offset synthetic seismogram of point 
+scatters}
+

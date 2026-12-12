@@ -1,0 +1,200 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Noise, surface waves and clip</TITLE>
+<META NAME="description" CONTENT="Noise, surface waves and clip">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node8.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html163"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node8.html">Complex velocity in the</A>
+<B> Up:</B> <A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">COSMETIC ASPECT OF WAVE</A>
+<B> Previous:</B> <A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">t squared</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00112000000000000000">
+Noise, surface waves and clip</A>
+</H2>
+<P><P>
+If seismic data contained nothing but reflections,
+then there would be little trouble plotting it.
+You would simply multiply by  <I>t<SUP>2</SUP></I> and then scale
+so that the largest data values stayed in the available plotting area.
+In reality there are two problems:
+(1) noisy traces and (2) noise propagation modes.
+We have noisy traces because
+the people in the world won't all be quiet while we listen for echoes.
+Noise propagation modes are waves trapped in surface layers.
+So their divergence is in a two-dimensional space rather
+than the three-dimensional space for reflections.
+Water noises are additionally strong because of the homogeneity
+and low absorption of water.
+<P><P>
+Noises are handled by ``clipping'' data values
+at some level lower than the maximum.
+Clipping means that values larger than the clip value
+are replaced by the clip value.
+Since the size of the noise is generally unpredictable,
+the most reliable method is to use quantiles.
+Imagine the data points sorted in numerical order by
+the size of their absolute values.
+The <IMG WIDTH="20" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img13.gif"
+ ALT="$n^{ {\rm th}}$"> quantile is defined as the absolute value
+that is <I>n</I>/100 of the way
+between the smallest and largest absolute value.
+So if data is clipped at the <IMG WIDTH="25" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img14.gif"
+ ALT="$99^{{{\rm }} th}$"> percentile,
+then up to one percent of the data can be infinitely strong noise.
+I find that most field profiles have less than 10% noisy points.
+So I often clip at thrice the <IMG WIDTH="27" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img15.gif"
+ ALT="$90^{ {\rm th}}$"> percentile.
+To find the quantile, it is not necessary to fully sort the data.
+That would be slow.
+Hoare's algorithm is much faster
+(see FGDP or Claerbout and Muir [1973] for full reference
+and more geophysical context).
+<P><P>
+Different plots have different purposes.
+It is often important to preserve linearity during processing,
+but at the last stage--plotting--linearity can be sacrificed
+to enable us to see all events, large and small.
+After all, human perceptions are generally logarithmic.
+In our lab we generally use power laws.
+I find that replacing data points by their signed square roots
+generally compresses all signals into a visible range.
+When plotting field profiles with a very close trace spacing,
+it may be better to use the signed cube roots.
+More generally, we do non-linear gain with
+<A NAME="eqn:1p1">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:1p1">&#160;</A><IMG WIDTH="257" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img16.gif"
+ ALT="\begin{displaymath}
+\hbox{Display} \eq \sgn ( \hbox{Data} ) \ \ \vert \hbox{Data} \vert^{\gamma}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+Gamma is a term in photography to describe nonlinearity of photographic film.
+Most of the data plots in this book use  <IMG WIDTH="37" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img17.gif"
+ ALT="$\gamma =1$">, <I>t<SUP>2</SUP></I> gain,
+and clip at the <IMG WIDTH="25" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img14.gif"
+ ALT="$99^{{{\rm }} th}$"> percentile.
+<P><P>
+The industry standard approach seems to be AGC (Automatic Gain Control).
+AGC means to average the data magnitude in some interval and
+then divide by the magnitude.
+Although AGC is nonlinear,
+it is more linear than using  <IMG WIDTH="9" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img18.gif"
+ ALT="$\gamma$"> so it is presumably better if
+you plan later processing.
+But with AGC, you lose reversibility and the sense of absolute gain.
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node7.html#fig:arctic">2</A> is an interesting example.
+<P><CENTER>
+<A NAME="fig:arctic">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/arctic.gif" width=450 ALT = "arctic"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/arctic.gif">arctic</A>
+<BR>
+Figure 2</STRONG> 
+	Arctic profile from Western Geophysical.
+	Left, with <I>t<SUP>2</SUP></I>.  Center with <I>t<SUP>2</SUP></I> and <IMG WIDTH="50" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img19.gif"
+ ALT="$\gamma =0.4$">.	Right, with Western's AGC.
+<P>
+<BR>
+ <A HREF="../Gif/arctic_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A> <A HREF="../Gif/arctic_burn.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="burn"
+ SRC="http://sepwww.stanford.edu/latex2html/burn.gif"></A> <A HREF="../Gif/arctic_build.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="build"
+ SRC="http://sepwww.stanford.edu/latex2html/build.gif"></A> <A HREF="../Gif/arctic_edit.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="edit"
+ SRC="http://sepwww.stanford.edu/latex2html/edit.gif"></A> <A HREF="../Gif/arctic_restore.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="restore"
+ SRC="http://sepwww.stanford.edu/latex2html/restore.gif"></A>
+</CENTER></P>
+<P>
+Since it is a split spread, you assume it to be land data.
+Ships can't push cables in front of them.
+But the left panel clearly shows marine multiples.
+The reverberation period is uniform,
+and there are no reflections before the water bottom.
+It must be data collected on ice over deep water (375m).
+From the non-linear gain in the center panel we clearly
+see a water wave, and before it a fast wave in the ice.
+There is also weak low-velocity, low-frequency ``ground roll'' on the ice.
+There are also some good reflections.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html163"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node8.html">Complex velocity in the</A>
+<B> Up:</B> <A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node5.html">COSMETIC ASPECT OF WAVE</A>
+<B> Previous:</B> <A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node6.html">t squared</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

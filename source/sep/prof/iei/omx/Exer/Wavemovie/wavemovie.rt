@@ -1,0 +1,32 @@
+subroutine wavemovie( nz,nx,nt, nw, dz,dx, lambda, v, ppp)
+integer it, nt, ix, nx, iz, nz, iw, nw
+real ppp(nz,nx,nt), phase, pi2, dx, dz, v, z0, x0, dt, dw, lambda, w, wov, x
+complex   aa, a, b, c, cshift
+temporary complex cd(nx), pp(nx)
+
+pi2=2.*3.1416;   dw=v*pi2/lambda;   dt=pi2/(nt*dw);  x0 = nx*dx/3;  z0 = nz*dz/3
+do iz= 1,nz { do ix=1,nx { do it=1,nt { ppp(iz,ix,it) = 0. }}}
+
+do iw= 1, nw {		w = iw*dw;     wov = w/v	# frequency / velocity
+	do ix= 1, nx {	x = ix*dx - x0;
+		phase  = -wov * sqrt( z0**2+x**2)  # collapsing spherical wave
+		pp(ix) = cexp( cmplx( 0., phase))
+		}
+	aa = dz/(4.*(0.,-1.)*wov*dx**2)	# tridiagonal matrix coefficients
+	a = -aa;      b = 1.+2.*aa;      c = -aa
+	do iz= 1, nz {			# extrapolation in depth
+		do ix= 2, nx-1		# diffraction term
+			cd(ix) = aa*pp(ix+1) + (1.-2.*aa)*pp(ix) + aa*pp(ix-1)
+		cd(1) = 0.;      cd(nx) = 0.
+		call ctris( nx, -a, a, b, c, -c, cd, pp)
+		cshift = cexp( cmplx( 0., wov*dz))
+		do ix= 1, nx			# shifting term
+			pp(ix) = pp(ix) * cshift
+		do it=1, nt {			# evolution in time
+			cshift = cexp( cmplx( 0.,- w*it*dt))
+			do ix= 1, nx
+				ppp(iz,ix,it) = ppp(iz,ix,it) + pp(ix)*cshift
+			}
+		}
+	}
+return;	end

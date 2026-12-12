@@ -1,0 +1,27 @@
+#define IEI
+#define CHAPTER omk
+#include <SEP.defs>
+$#define CUBE2VPLOT Wiggle transp=y yreverse=1 title=" " fastplot=17
+#define CUBE2VPLOT Taplot pclip=100 | Ta2vplot title=" " xll=1 yll=1 xur=10 yur=10
+#define FIGLIST alias
+
+default& : tube
+
+FIGDIR/alias.v : low.v high.v
+	vp_SideBySideAniso low.v high.v > FIGDIR/alias.v
+$	vppen low.v high.v gridnum=2,1 gridsize=4.125,3.75 xcenter=3.0 ycenter=3.0 scale=3 > FIGDIR/alias.v
+
+low.v: Alias
+	Alias cycles=13 > junk.H
+	<junk.H CUBE2VPLOT > junk1.H out=low.v
+
+high.v: Alias
+	Alias cycles=30 > junk.H
+	<junk.H CUBE2VPLOT > junk1.H out=high.v
+
+clean&: jclean
+	@-/bin/rm -f Alias
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

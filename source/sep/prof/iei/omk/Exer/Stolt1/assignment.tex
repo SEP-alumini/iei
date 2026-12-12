@@ -1,0 +1,164 @@
+\righthead{Stolt migration}
+\lefthead{GP284} 
+
+\title{Stolt migration I}
+\author{Reference only}
+{\bf Your Name:}
+\ABS{
+This exercise serves as a reference for next exercise {\bf Stolt migration II}.
+The solutions are provided to you and the exercise will not be graded.
+However, you may want to try it because it will not take you much time.
+\parab
+Stolt migration is a fast algorithm for migrating data with a constant
+velocity. Because the implementation of this algorithm is in Fourier
+domain, the periodicities of the Discrete Fourier Transform may create 
+artifacts in the output of Stolt migration. In this exercise,
+you will learn the techniques for attenuating these artifacts, and
+use them to migrate synthetic data.
+}
+
+This exercise is in the subdirectory {\tt Stolt1} of your home directory. 
+The main program to be used is {\tt Stoltt.rs}. The subroutines 
+have already been compiled into the libary. The first part of this exercise 
+studies the impulse-response of the Stolt migration operator, and 
+the second part involves the migration of synthetic data.
+
+\mhead{IMPULSE-RESPONSE}
+
+\shead{Identifying the artifacts}
+\begin{itemize}
+
+\item 	After you login, change to subdirectory {\tt Stolt1}.
+
+\item	Generate an impulse with the command:
+
+		{\tt cake impulse.h}
+
+\item	Compile the program with the command:
+
+		{\tt cake Stoltt}
+	
+	Now you can look at the self-documentation of {\tt Stoltt} by typing {\tt Stoltt} and then
+	RETURN.
+
+\item	Next run it with the commands:
+
+		{\tt Stoltt conj=0 vel=2.5 < impulse.h > response.h}
+
+\item 	You can view the impulse and its response on the RasterTech 
+	(in the terminal room) with the command:
+
+		{\tt cake impulse.view}
+
+or
+
+		{\tt cake response.view}
+
+\item	Make a hardcopy plot of the response on the laser writer
+	with the command:
+
+		{\tt cake response.print}
+
+\item	The ideal impulse-response of the migration operator should be a
+	semi-circle. However, the response you obtain contains other branches
+	of semi-circles that are computational artifacts (see page 34-35 of
+	the text book for more explanations).
+
+\end{itemize}
+
+\boxit{Identify the computational artifacts on your plot.}
+
+\shead{Attenuating the artifacts}
+These artifacts can be attenuated by padding zeros to the input data and 
+truncating the output after migration (see page 34-35 of the text book 
+for more explanations).  You can use {\tt Pad} to pad zeros to data 
+(see {\tt man Pad}) and use {\tt Window} to truncate data (see {\tt man
+Window}).
+
+\begin{itemize}
+
+\item Padding zeros with correct {\tt n1} and {\tt n2}
+
+		{\tt Pad n1=? n2=? < impulse.h > impulsepad.h}
+
+	You can check the sizes of data with {\tt In}. For example,
+
+		{\tt In impulse.h}
+
+\item Run Stolt migration on the padded data
+
+		{\tt Stoltt conj=0 vel=2.5 < impulsepad.h >  responsepad.h}
+
+\item Truncating the output with correct {\tt n1} and {\tt n2}
+
+		{\tt Window n1=? n2=? < responsepad.h > newresponse.h}
+
+\item 	You can view the new response on the RasterTech 
+	(in the terminal room) with the command:
+
+		{\tt cake newresponse.view}
+
+\item	Make a hardcopy plot of the new response on the laser writer
+	with the command:
+
+		{\tt cake newresponse.print}
+\end{itemize}
+
+\boxit{Hand in a plot of the new response.}
+
+\mhead{MIGRATING SYNTHETIC DATA}
+In this part of the exercise, you are given a synthetic zero-offset section.
+Your job is to migrate this section following the procedure used in 
+the last section.
+
+\begin{itemize}
+
+\item Generate a synthetic zero-offset section with the command
+
+		{\tt cake syndata.h}
+
+\item 	Now migrate this data with three velocities: 2.0 (km/s), 2.5 (km/s)
+and 3.0 (km/s) (be sure to use proper zero-padding) and save the best result
+in {\tt synimage.h}. 
+
+\item 	You can view the input data and output image  on the RasterTech 
+	(in the terminal room) with the command:
+
+		{\tt cake syndata.view}
+
+	or	
+
+		{\tt cake synimage.view}
+	
+\item	Make hardcopy plots on the laser writer with the command:
+
+		{\tt cake syndata.print}
+
+	or
+
+		{\tt cake synimage.print}
+
+\end{itemize}
+
+\boxit{Hand in the plots of the synthetic data and the best image you get.
+Which velocity do you use to obtain this image? Why?}
+
+\shead{Note}
+Be sure to run 
+
+{\tt cake clean}
+
+before you logout.
+
+\mhead{SOLUTIONS}
+
+\activeplot{top}{height=3.5in,width=6.in}{.}
+{Impulse-responses.}
+
+\activeplot{bottom}{height=3.5in,width=6.in}{.}
+{Synthetic examples.}
+
+
+%\mhead{Listing}
+%\listing{Stoltt.rs}
+

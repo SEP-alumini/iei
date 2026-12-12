@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Historical notes on a mysterious scale factor</TITLE>
+<META NAME="description" CONTENT="Historical notes on a mysterious scale factor">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node25.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html307"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node25.html">PREDICTIONS FOR THE NEXT</A>
+<B> Up:</B> <A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">PROFILE IMAGING</A>
+<B> Previous:</B> <A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html">Moveout/radial coordinates in geophone</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00134000000000000000">
+Historical notes on a mysterious scale factor</A>
+</H2>
+<P><P>
+My first migrations of reflection seismic data with the wave equation
+were based on the  <I>U</I>/<I>D</I> concept.
+The first wave-equation migration program was in the frequency domain
+and worked on synthetic profiles.
+Since people generally ignored such work I resolved to
+complete a realistic test on field data.
+Frequency-domain methods were deemed ``academic.''
+I found
+I could use the bilinear transformation of <I>Z</I>-transform analysis
+to convert the 15<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img57.gif"
+ ALT="$^\circ$"> wave equation to the time domain.
+As a practical matter,
+it was apparent that a profile migration program could be used on a section.
+But the theoretical justification was not easy.
+At that time I thought of the exploding-reflector concept as a curious
+analogy, not as a foundation for the derivation.
+<P><P>
+The actual procedure by which the first zero-offset section
+was migrated with finite differences was more circuitous and
+complicated than the procedure
+later introduced by Sherwood (Loewenthal et al [1976])
+and adopted generally.
+The equation for profile migration in moveout-corrected coordinates
+has many terms.
+Neglecting all those with offset as a coefficient
+(since you are trying to migrate a zero-offset section),
+you are left with an equation that resembles the retarded,
+15<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img57.gif"
+ ALT="$^\circ$"> extrapolation equation.
+But there is one difference.
+The  <IMG WIDTH="29" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img58.gif"
+ ALT="$v\, \partial_{gg}$"> term is scaled by a mysterious
+coefficient,  <IMG WIDTH="89" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img59.gif"
+ ALT="$[ t' /( 2t' - \tau )]^2$">.This is the equation I used.
+As the travel-time depth  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img49.gif"
+ ALT="$\tau$"> increases from zero
+to the stopping depth  <I>t</I>',
+the mystery coefficient increases slowly from 1/4 to 1.
+<P><P>
+Unfortunately my derivation was so complicated that few people followed it.
+(You notice that I do not fully include it here).
+My 1972 paper includes the derivation but by way of introduction
+it takes you through a conceptually simpler case, namely,
+the seismic section that results from a downgoing plane-wave source.
+This simpler case brings you quickly to the migration equation.
+But the mystery coefficient is absent.
+Averaged over depth
+the mystery coefficient averages to a half.
+(The coefficient multiplies the second x-derivative and
+arises from  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/img60.gif"
+ ALT="$\Delta x$"> decreasing as geophones
+descend along a coordinate ray path toward the shot).
+Sherwood telephoned me one day and challenged me to explain
+why the coefficient could not be replaced by its average value, 1/2.
+I could give no practical reason, nor can I today.
+So he abandoned my convoluted derivation and adopted
+the exploding-reflector model as an assumption,
+thereby easily obtaining the required 1/2.
+I felt more comfortable about the mystery coefficient later
+when the survey-sinking concept emerged from my work with
+Doherty, Muir, and Clayton.
+<P><P>
+My first book, FGDP,
+describes how  the  <I>U</I>/<I>D</I> concept can be used to deal
+with the three problems of migration,
+velocity analysis, and multiple suppression.
+In only one of these three applications, namely,
+zero-offset migration (really CDP-stack migration),
+has the wave-equation methodology become a part of routine practice.
+None-the-less, the  <I>U</I>/<I>D</I> concept has been generally forgotten
+and replaced by Sherwood's exploding-reflector concept.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html303"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html307"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html309"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node25.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html310"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node25.html">PREDICTIONS FOR THE NEXT</A>
+<B> Up:</B> <A NAME="tex2html308"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node20.html">PROFILE IMAGING</A>
+<B> Previous:</B> <A NAME="tex2html304"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node23.html">Moveout/radial coordinates in geophone</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

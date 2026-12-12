@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Derivation of group velocity equation</TITLE>
+<META NAME="description" CONTENT="Derivation of group velocity equation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node26.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node24.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node21.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node26.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html338"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html344"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html346"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html347"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node26.html">Derivation of energy migration</A>
+<B> Up:</B> <A NAME="tex2html345"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node21.html">ANISOTROPY DISPERSION IN MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html339"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node24.html">Analyzing errors of migration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Derivation of group velocity equation</A>
+</H2>
+<P><P>
+An impulse function at the origin in  (<I>x</I>,<I>z</I>)-space
+is a superposition of Fourier components:
+<A NAME="eqn:2p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p4">&#160;</A><IMG WIDTH="205" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img81.gif"
+ ALT="\begin{displaymath}
+\int \int \ e^{ +\,i\,k_x x \ +\ i\,k_z z }
+\ dk_x \ dk_z\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+</TABLE>
+Physics (and perhaps numerical analysis) leads to a dispersion relation
+that is a functional relation
+between  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>, and <I>k</I><SUB><I>z</I></SUB>,
+say,  <IMG WIDTH="61" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img82.gif"
+ ALT="$ \omega ( k_x , k_z )$">.  
+The most common example of such a dispersion relation
+is the scalar wave
+equation  <IMG WIDTH="130" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img83.gif"
+ ALT="$ \omega^2 = v^2 \, ( k_x^2 \ +\ k_z^2 )$">.The solution to the equation is
+<A NAME="eqn:2p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p5">&#160;</A><IMG WIDTH="141" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img84.gif"
+ ALT="\begin{displaymath}
+e^{ -\,i\, \omega t \ +\ i\, k_x x \ +\ i\, k_z z }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+Integrating (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node25.html#eqn:2p5">23</A>) over (<I>k</I><SUB><I>x</I></SUB> , <I>k</I><SUB><I>z</I></SUB> ) produces a monochromatic
+time function that at  <I>t</I> = 0 is an impulse at  (<I>x</I>,<I>z</I>) = (0,0).
+This expression at some very large time  <I>t</I> is
+<A NAME="eqn:2p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p6">&#160;</A><IMG WIDTH="323" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img85.gif"
+ ALT="\begin{displaymath}
+\int \int \ e^{ -\,i\,t\, [ \omega (k_x , k_z ) \ -\ k_x
+ \ x / t \ -\ k_z \ z / t ] } \ dk_x \ dk_z\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(24)</TD></TR>
+</TABLE>
+At  <I>t</I> very large, the integrand is a
+very rapidly oscillating function
+of unit magnitude.
+Thus the integral will be nearly zero unless the quantity
+in square brackets is found to be
+nearly independent of  <I>k</I><SUB><I>x</I></SUB> and  <I>k</I><SUB><I>z</I></SUB> for some sizable area
+in  (<I>k</I><SUB><I>x</I></SUB> , <I>k</I><SUB><I>z</I></SUB> )-space.  
+Such a flat spot can be found in the same way that the maximum
+or minimum of any two dimensional function is found,
+by setting derivatives equal to zero.
+This analytical approach is known as the stationary phase method.
+It gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:2p7a">&#160;</A><A NAME="eqn:2p7b">&#160;</A><A NAME="eqn:2p7a">&#160;</A><A NAME="eqn:2p7b">&#160;</A><A NAME="eqn:2p7b">&#160;</A><A NAME="eqn:2p7a">&#160;</A><IMG WIDTH="329" HEIGHT="84" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img86.gif"
+ ALT="\begin{eqnarray}
+0 \ \ \ \ &=&\ \ \ \ { \partial \ \ \over \partial k_x } \ [\ \...
+ ...\ \eq \ { \partial \omega \ \over \partial k_z } \ -\ {z \over t }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(25)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(26)</TD></TR>
+</TABLE>
+So, in conclusion, at time  <I>t</I> the disturbances will be located at
+<A NAME="eqn:2p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2p8">&#160;</A><IMG WIDTH="230" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img87.gif"
+ ALT="\begin{displaymath}
+(x,z) \ \eq \ t \ \left( { \partial \omega \ \over \partial k_x } \ ,\ 
+{ \partial \omega \ \over \partial k_z } \, \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(27)</TD></TR>
+</TABLE>
+which justifies the definition of group velocity.
+<P><P>
+Now let us see how the left side of 
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node22.html#fig:anisoxz">8</A> was calculated.
+The 15<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img20.gif"
+ ALT="$^\circ$"> dispersion relation was solved for  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> and
+inserted into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node25.html#eqn:2p8">27</A>).
+The resulting  (<I>x</I>,<I>z</I>) turned out to be a function of  <IMG WIDTH="33" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img73.gif"
+ ALT="$ k_x / \omega $">.Trying all possible values of  <IMG WIDTH="33" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img73.gif"
+ ALT="$ k_x / \omega $"> gave the curve.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html338"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node24.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html344"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html346"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html347"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node26.html">Derivation of energy migration</A>
+<B> Up:</B> <A NAME="tex2html345"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node21.html">ANISOTROPY DISPERSION IN MIGRATION</A>
+<B> Previous:</B> <A NAME="tex2html339"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node24.html">Analyzing errors of migration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

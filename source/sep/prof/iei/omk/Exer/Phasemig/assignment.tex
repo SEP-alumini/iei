@@ -1,0 +1,124 @@
+\righthead{Computer Assignment 6}
+\lefthead{GP284} 
+
+\title{Phase shift migration}
+
+{\bf Due April, 29th}
+
+{\bf Your Name:}
+
+\ABS{
+Here we migrate a marine real data set using a the phase shift method. 
+\parab
+Subtle changes in the data are often easier visible on raster plots. 
+You can plot rasters by using:
+{\tt Taplot <Hspikes |Ta2vplot |Tube}.
+}
+
+
+\mhead{YOUR JOB:}
+
+\begin{itemize}
+\item[1.] Compile and execute the program {\tt phase.x} as given, using 
+	a velocity of {\tt vel=3} and {\tt Hspikes} as input. 
+	Run it first in modeling mode {\tt conj=1},
+        save the output into a file {\tt Hmod}. 
+	Run the program again, this time
+        with the option {\tt conj=0} and {\tt Hmod} as the input. 
+	Hand in a hardcopy of the input, modeled
+	output and migrated output. Comment on  artifacts. Does it recover
+	the original input {\tt Hspikes}, explain why or why not.
+
+\item[2.] Migrate the real data set {\tt Hfowler} with constant velocity.
+	  Use water velocity. Hand in a plot. Is the data over or under 
+          migrated. Try a few velocities to get a better image. Hand in your
+	  final choice, along with the original data. 
+	  Is it better to use different velocities for different
+	  depths?
+	  (Hint: Find a hyperbolic event in the data and see at what velocity
+	   it collapses.)
+
+\item[3.] The data set {\tt Hfowler} is a marine data set. The upper part of the 
+	data is eventless due to a water layer. The first reflection from the
+	sea floor is nearly horizontal. Computation time can be saved by 
+	migrating through the water layer in one step.
+
+	Change the program, so that it migrates through the water
+	layer in on step using the water velocity. Make it possible to give 
+	the water depth and water velocity as parameters on the command line. 
+        After that first
+        step the program continues to image the subsurface with the original
+	algorithm (constant velocity).
+	To test your program, specify water velocity, water depth and
+	migration velocity. Apply it to the real data {\tt Hfowler}.  
+	Hand in a listing of the modified program and a plot of the migrated 
+	data.
+
+\item[4.] If you were not satisfied with the speed of the migration
+	  program for constant velocity, could you reduce computation
+	  time?  Could you reduce it for depth-variable velocity?
+	  Can you use the fact that the input data consists of real numbers 
+	  for speed up?
+          Explain how.  (You may try to code it, if you like).
+
+
+\end{itemize}
+
+\mhead{PROGRAM}
+
+The main program {\tt Phase.rs}, written in ratfor-saw, 
+handles all the in/output of
+parameters and data. It calls the subroutines {\tt phasemod} and
+{\tt phasemig}. In this exercise you will work on the subroutine 
+{\tt phasemig}.
+
+\shead{Listing of {\tt phasemig}}
+
+% \listing{../../../../iei/Lib/phasemig.rt}
+\listing{phasemig.rt}
+
+
+\mhead{COMMANDS:}
+
+\begin{itemize}
+\item	Compile the program with the command:
+
+		{\tt cake phase.x}
+
+\item   Generate synthetic input data:
+
+		{\tt cake Hspikes}
+
+\item   Generate real input data:
+
+		{\tt cake Hfowler}
+
+
+\item	Run it and plot the output on your terminal with the commands:
+
+		{\tt phase.x <Hspikes vel=3. conj=1 >Hmod}
+
+		{\tt Taplot <Hmod | Ta2vplot |Tube}
+
+		or 
+        
+             	{\tt Wiggle <Hmod | Tube}
+
+\end{itemize}
+	
+
+%\def\figdir{.}
+
+\passiveplot{unmig}{width=6.in}{.}{The unmigrated marine data set.}
+
+
+
+
+
+
+
+
+
+
+
+

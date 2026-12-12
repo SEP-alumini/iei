@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Gazdag's v(x) method</TITLE>
+<META NAME="description" CONTENT="Gazdag's v(x) method">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Up:</B> <A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html185"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">Stolt stretch</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00125000000000000000">
+Gazdag's v(x) method</A>
+</H2>
+<P><P>
+The phase-shift method of migration is attractive because
+it allows for arbitrary depth variation in velocity and
+arbitrary angles of propagation up to 90<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img15.gif"
+ ALT="$^\circ$">.Unfortunately, lateral variation in velocity is not permitted
+because of the Fourier transformation over the <I>x</I>-axis.
+To alleviate this difficulty, Gazdag and Sguazzero [1984]
+proposed an interpolation method.
+Recall from chapter <A HREF="#omk_paper:omk"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A> that the phase-shift method
+2-D Fourier transforms the data  <I>p</I>(<I>x</I>,<I>t</I>) to  <IMG WIDTH="58" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img84.gif"
+ ALT="$P ( k_x , \omega )$">.Then  <IMG WIDTH="58" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img84.gif"
+ ALT="$P ( k_x , \omega )$"> is downward continued
+in steps of depth by multiplication
+with  <IMG WIDTH="121" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img85.gif"
+ ALT="$\exp [ i k_z ( \omega , k_x )\,\Delta z ] $">.Gazdag proposed several reference velocities, say,  <I>v<SUB>1</SUB></I>,
+<I>v<SUB>2</SUB></I>,
+<I>v<SUB>3</SUB></I>,
+and
+<I>v<SUB>4</SUB></I>.
+He downward continued one depth step with each of the velocities,
+obtaining several reference copies of the downward-continued data, say,
+<I>P<SUB>1</SUB></I>,
+<I>P<SUB>2</SUB></I>,
+<I>P<SUB>3</SUB></I>,
+and
+<I>P<SUB>4</SUB></I>.
+Then he inverse Fourier transformed
+each of the  <I>P</I><SUB><I>j</I></SUB> 
+over  <I>k</I><SUB><I>x</I></SUB> to  <IMG WIDTH="53" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img86.gif"
+ ALT="$p_j ( x , \omega )$">.At each  <I>x</I>, he interpolated the reference waves of nearest velocity
+to get a final value, say,  <IMG WIDTH="47" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img87.gif"
+ ALT="$p(x, \omega )$"> which
+he retransformed to  <IMG WIDTH="58" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img84.gif"
+ ALT="$P ( k_x , \omega )$"> ready for another step.
+This appears to be an inefficient method since it duplicates the usual
+migration computation for each velocity.
+Surprisingly, the method seems to be successful,
+perhaps because of the peculiar nature
+of computation using an array processor.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+To obtain a sharp cutoff in time  <I>t</I><SUB><I>c</I></SUB> requires
+a broad bandwidth in the spectral domain.
+Given that Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html#fig:hyptrunc">4</A>
+is expressed on a 1000<IMG WIDTH="8" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img88.gif"
+ ALT="$\,\times\,$">1000 mesh,
+deduce the uncertainty in the cutoff  <I>t</I><SUB><I>c</I></SUB>.
+<LI>
+The phase-shift method tends to produce a migration that is periodic
+with  <I>z</I> because of the periodicity of the Fourier transform over  <I>t</I>.
+Ordinarily, this is not troublesome because we do not look at large  <I>z</I>.
+The upcoming wave at great depth should be zero <IMG WIDTH="40" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img89.gif"
+ ALT="$\ \it\hbox{before}$"> <I>t</I>=0.
+Kjartansson pointed out that periodicity in  <I>z</I> could be
+avoided if the wave at  <I>t</I>=0 is
+subtracted from the wavefield before
+the computation descends further.
+Thus, information could never get to negative time and ``wrap around.''
+Indicate how the program should be changed.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html184"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html188"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html190"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html191"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Up:</B> <A NAME="tex2html189"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html185"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html">Stolt stretch</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

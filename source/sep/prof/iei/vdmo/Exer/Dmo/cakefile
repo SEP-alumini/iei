@@ -1,0 +1,66 @@
+#define USRLIBS -lsepclass
+#include <SEP.defs>
+
+wave.h : wave.P
+	Wavelet par=wave.P > wave.h
+
+$ generate synthetic data
+
+synth.h : Synth synth.P
+	Spike n1=256 | Synth par=synth.P >synth.h
+	echo d2=.08 >>synth.h
+
+$ NMO correction
+
+nmo.h : synth.h
+	NMO < synth.h vel=4 > nmo.h
+
+$ DMO correction
+
+dmo.h	:nmo.h
+	Transp <nmo.h plane=23 |Pad n2=128 |Hdmo >temp2.h
+	<temp2.h Window n2=64 |Transp plane=23 >dmo.h
+
+$ stack after NMO
+
+nmostack.h: nmo.h
+	Stack <nmo.h > nmostack.h
+
+$ stack after DMO
+
+dmostack.h: dmo.h
+	Stack <dmo.h > dmostack.h
+
+$ one cmp gather
+
+cmp.h	: synth.h
+	Window <synth.h >cmp.h n3=1 f3=10
+
+$ velocity analysis on the cmp gather
+
+vel.h	: cmp.h velan.P
+	Velan <cmp.h >vel.h par=velan.P
+
+$ one cmp gather after DMO
+
+dmocmp.h:dmo.h
+	Window < dmo.h > temp.h n3=1 f3=10
+	<temp.h NMO vel=4. conj=1 > dmocmp.h
+
+$ velocity analysis after DMO
+
+dmovel.h: dmocmp.h velan.P
+	Velan < dmocmp.h > dmovel.h par=velan.P
+
+clean:
+
+Synth.x: Synth.o
+	FLINK (Synth.o,Synth.x)
+
+clean&: 
+	-RM_CMD *.o Synmarine.x
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>
+

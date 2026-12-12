@@ -1,0 +1,19 @@
+#define USRLIBS -lsepclass
+#include <SEP.defs>
+#define RASTER Byte tpow=1 | Ta2vplot xll=4. yll=1 xur=9 yur=9 title=" " label1=" " label2=" "
+
+synmarine.H: Synmarine.x
+	Synmarine.x - > synmarine.H
+
+synmarine.M: synmarine.H
+	Taplot pclip=100 < synmarine.H > synmarine.M
+
+Synmarine.x: Synmarine.o
+	FLINK (Synmarine.o,Synmarine.x)
+
+clean&: 
+	-RM_CMD *.o Synmarine.x
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

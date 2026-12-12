@@ -1,0 +1,91 @@
+\righthead{Computer Assignment 9}
+\lefthead{GP284} 
+
+\title{Time domain 15 degree migration}
+
+{\bf Due May, 27th}
+
+{\bf Your Name:}
+
+\ABS{
+Here we migrate synthetic data sets using the 15 degree finite difference
+method in space and time. 
+}
+
+
+\mhead{YOUR JOB:}
+
+\begin{itemize}
+\item[1.] Compile and execute the program {\tt txzmod.x} as given, using 
+	a velocity of {\tt vel=0.5} and {\tt Hspike} as input. 
+	Hand in a harcopy of the output. Comment on  artifacts. 
+
+\item[2.] Modify the program, so that it performs migration instead of 
+        modeling. The comments in the program tell you, 
+	what parts need changing. 
+	Hand in your program and the last movie frame of migrating {\tt Hpikes}.
+
+\item[3.] 
+	Apply your program to the more complicated synthetics  Hsyn1, Hsyn2
+	Hsyn3 and Hsyn4.
+	Note that the default velocity is set to vel = 1.0
+	The output will be either undermigrated or overmigrated.
+	Is it over or undermigrated at vel=1.0, why?
+
+	Find the velocities that will migrate the data correctly:
+	{\tt vel} should contain only 2 significant digits, ie.{\tt vel = x.x}
+	Do not expect to get the same velocity as your neighbor.
+
+	Hand last movie frame of migrating Hsyn[1,2,3,4].
+
+	Can you recover the data perfectly?
+	What is going wrong with the imaging near the bottom
+	of the pictures?
+
+\end{itemize}
+
+\newpage
+
+\mhead{PROGRAM}
+
+\shead{Listing of {\tt txzmod}}
+
+\listing{txzmod.rs}
+
+
+\mhead{USEFUL COMMANDS:}
+
+\begin{itemize}
+\item	Compile the program with the command:
+
+		{\tt cake txzmod.x}
+
+		{\tt cake txzmig.x}
+
+\item   Generate synthetic input data:
+
+		{\tt cake Hspike}
+
+		{\tt cake data}
+
+
+\item	Run it and create plot file:
+
+		{\tt txzmig.x <Hsyn1 | Taplot >Hsyn1.T}
+
+       		
+\item Watch a movie:
+
+	on Rastertek
+		{\tt <Hsyn1.T Movie} 
+
+	on workstations:
+		{\tt <Hsyn1.T Animator}
+
+\item Plot first frame of the movie
+	{\tt Window <Hsyn1.T f3=0 n3=1 |Ta2vplot |Rpen}
+
+      Plot the last frame of the movie:
+	{\tt Window <Hsyn1.T f3=48 n3=1 |Ta2vplot |Rpen}
+
+\end{itemize}

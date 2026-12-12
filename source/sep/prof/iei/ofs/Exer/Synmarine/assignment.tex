@@ -1,0 +1,83 @@
+\righthead{Synthetic marine data}
+\lefthead{GP284} 
+
+\title{Synthetic marine data}
+\author{Due May }
+{\bf Your Name:}
+\ABS{
+A new algorithm is often experimented with synthetic data because the answer for 
+the synthetic data is usually known. In this exercise, you learn how to
+generate synthetic marine data.
+}
+
+This exercise is in the subdirectory {\tt Synmarine} of your home directory. 
+The main program to be used is {\tt Synmarine.rs}.
+In the first part of the exercise, you are asked to run
+the given initial program which generates shot gathers. In the second part,
+You need to modify the program to generate common midpoint gathers.
+
+\mhead{COMMON SHOT GATHER}
+
+\begin{itemize}
+
+\item 	After you login, change to subdirectory {\tt Synmarine}.
+
+\item	Compile the program with the command:
+
+		{\tt cake Synmarine.x}
+	
+	Now you can look at the self-documentation of {\tt Synmarine.x} by 
+	typing {\tt Synmarine.x} and then RETURN.
+
+\item	Run it with the command:
+
+		{\tt cake synmarine.H}
+
+\item	Next, prepare the movie file with the command:
+
+		{\tt cake synmarine.M}
+
+\item 	Now you can see a movie by typing
+
+		{\tt Movie < synmarine.M}
+
+	The movie will be shown on RasterTech in the terminal room.
+	Each frame shows one common shot gather (shot profile).
+\end{itemize}
+
+\boxit{Hand in the first frame of this movie (Use {\tt Window, Ta2vplot}).}
+
+\mhead{COMMON MIDPOINT GATHER}
+
+\begin{itemize}
+
+\item 	Modify this program so that it generates common midpoint gathers 
+	that would be recorded from the same earth.
+
+\item	Compile and run the program, generate and run the movie as before.
+\end{itemize}
+
+\boxit{Hand in the modified program and the first frame of this movie. 
+	Should this result be identical to the one in the last section?
+	Explain your reason.}
+
+\mhead{MORE REALISTIC DATA}
+
+\begin{itemize}
+
+\item 	Modify this program so that it generates common midpoint gathers 
+	with random shot amplitudes and random geophone time delays.
+	Try to adjust anomaly strengths so that both left-moving and 
+	right-moving patterns are visible (reference program 2 on 
+	page 151 of iei).
+
+\item	Compile and run the program, generate and run the movie as before.
+\end{itemize}
+
+\boxit{Hand in the modified program and the first frame of this movie.} 
+
+\shead{Note}
+
+Before you logout, run {\tt cake clean}.
+
+\listing{Synmarine.rs}

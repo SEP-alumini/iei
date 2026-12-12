@@ -1,0 +1,147 @@
+\righthead{Stolt migration}
+\lefthead{GP284} 
+
+\title{Stolt migration II}
+\author{Due May 10}
+{\bf Your Name:}
+\ABS{
+Stolt migration is a fast algorithm for migrating data with a constant
+velocity. One can use this algorithm to determine the migration velocities
+by migrating data with many constant velocities and selecting the velocity
+that gives the best image. In this exercise, you will learn the concept of 
+time-migration and residual migration, and will process real data.
+}
+
+This exercise is in the subdirectory {\tt Stolt2} of your home directory. 
+The main program to be used is {\tt Stoltscan.rs} that calls the subroutine
+{\tt stoltmig.rt}. In the first part of the exercise, you will migrate data with
+a velocity-scan. The second part studies residual migration.
+
+\mhead{Migration velocity}
+
+One way to determine the migration velocity is to migrate data with a
+range of velocities and then select the velocity that gives the ``best'' image.
+The ``best'' image usually has the following properties: Diffraction hyperbolas 
+are well focused; the images of reflectors become strong; and events have good 
+continuity etc. 
+
+\shead{Time-migration}
+
+\begin{itemize}
+
+\item 	After you login, change to subdirectory {\tt Stolt1}. The subroutine 
+	{\tt stoltmig.rt} implements the Stolt depth-migration with
+	the dispersion relation as follows:
+
+\begin{equation}
+k^2_x+k^2_z={\omega^2 \over v^2}.
+\end{equation}
+
+	Modify this subroutine so that it implements the Stolt time-migration
+	with the dispersion relation as follows:
+
+\begin{equation}
+k^2_x+{k^2_\tau \over v^2} = {\omega^2 \over v^2}.
+\label{disp}
+\end{equation}
+
+\item	Compile the program with the command:
+
+		{\tt cake Stoltscan.x}
+	
+	Now you can look at the self-documentation of {\tt Stoltscan.x} by 
+	typing {\tt Stoltscan.x} and then RETURN.
+
+\shead{Velocity-scan}
+
+\item	Prepare input data with the command:
+
+		{\tt cake fiedata.h}
+
+\item	Next pad data to avoid the artifacts of Stolt migration:
+
+		{\tt Pad n1=512 < fiedata.h > fiedatapad.h}
+
+\item 	Run the program on the padded data with the commands:
+
+		{\tt Stoltscan.x  conj=0 vel0=1.4 dvel=0.2 nvel=8 < fiedatapad.h > scanimgpad.h}
+
+\item	Window out the padded data:
+
+		{\tt Window n1=512 < scanimgpad.h > scanimg.h}
+
+\item 	Now you can view a movie on the RasterTech with the command:
+
+		{\tt Taplot gpow=0.6 pclip=100 < scanimg.h > H.a}
+
+		{\tt Movie < H.a}
+
+	(see {\tt man Taplot} and {\tt man Movie} for documentation)
+	Select the ``best'' frame and record the velocity
+
+		{\tt Window n3=1 f3=framenumber < scanimg.h > image.h}
+\end{itemize}
+
+\boxit{Hand in the modified subroutine {\tt stoltmod.rt} and your ``best''
+image. Briefly Explain why you select this image. What is your migration 
+velocity?}
+
+\mhead{RESIDUAL MIGRATION}
+
+\shead{Theory}
+Suppose you already have an image migrated with velocity $v_1$ and 
+you would like to have a new image migrated with velocity $v_2$. 
+You don't need to migrate the original data with velocity $v_2$. 
+You can start with the image you have and apply residual migration to it.
+The velocity to be used in residual migration is 
+\begin{equation}
+v_r = \sqrt{v^2_2-v^2_1}
+\end{equation}
+for $v_2 > v_1$.
+
+\boxit{Derive this equation using the dispersion relation (\ref{disp}).}
+
+\shead{Experiment}
+
+\begin{enumerate}
+
+\item 	First, migrate {\tt fiedata.h} with velocity $v_1=1.6 (km/s)$ 
+	and save it in {\tt imageold.h}.
+
+\item 	Next, migrate {\tt imageold.h} with velocity $v_r=1.2 (km/s)$.
+
+\item 	Finally, migrate {\tt fiedata.h} with velocity $v_2=2. (km/s)$
+
+\end{enumerate}
+
+\boxit{Hand in the plots of the results of these three steps. What conclusions
+you can draw from the results of step 1 and step 2?}
+ 
+\shead{Hints}
+
+\begin{itemize}
+
+\item 	To migrate {\tt fiedata.h} with velocity $v$, you can run
+	{\tt Stoltscan} with {\tt vel0=v} and {\tt nvel=1}.
+
+\item 	Use correct zero-padding before migration and truncating the image
+	after migration.
+
+\item 	You can view any file {\tt name.h} on the RasterTech (in the terminal room) 
+	with the command:
+
+		{\tt cake name.view}
+
+
+	Make a hardcopy plot of it on the laser writer
+	with the command:
+
+		{\tt cake name.print}
+
+\shead{Note}
+
+Before you logout, run {\tt cake clean}.
+
+\end{itemize}
+
+\listing{stoltmig.rt}

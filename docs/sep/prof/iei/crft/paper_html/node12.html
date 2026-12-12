@@ -1,0 +1,284 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Stolt stretch</TITLE>
+<META NAME="description" CONTENT="Stolt stretch">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node11.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">Gazdag's v(x) method</A>
+<B> Up:</B> <A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node11.html">Controlling Stolt migration wraparound</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Stolt stretch</A>
+</H2>
+<P><P>
+The great strength and the great weakness of the Stolt migration method
+is that it uses Fourier transformation over depth.
+This is a strength because it makes his method much faster
+than all other methods.
+And it is a weakness because it requires a velocity that is
+a constant function of depth.
+The earth velocity typically ranges over a factor of two
+within the seismic section, and the effect of velocity on migration
+tends to go as its square.
+To ameliorate this difficulty, Stolt suggested stretching the time axis
+to make the data look more like it had come from a constant-velocity earth.
+Stolt proposed the stretching function
+<A NAME="eqn:5p1a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p1a">&#160;</A><IMG WIDTH="273" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img62.gif"
+ ALT="\begin{displaymath}
+\tau (t) \eq \sqrt{
+{2 \over v_0^2 } \ \ \int_0^t \ \ {t\ v_{\rm RMS}^2 (t) } \ dt
+\ }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+where
+<A NAME="eqn:5p1b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p1b">&#160;</A><IMG WIDTH="225" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img63.gif"
+ ALT="\begin{displaymath}
+v_{\rm RMS}^2 (t) \eq {1 \over t }\ \int_0^t \ v^2 (t) \ dt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+</TABLE>
+At late times, which are associated with high velocities,
+Stolt's stretch implies that  <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img64.gif"
+ ALT="$\tau$"> grows faster than  <I>t</I>.
+The <IMG WIDTH="8" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img64.gif"
+ ALT="$\tau$">-axis is uniformly sampled to allow
+the fast Fourier transform.
+Thus at late time the samples are increasingly dense on the <I>t</I>-axis.
+This is the opposite of what earth  <I>Q</I> and the sampling theorem suggest,
+but most people consider this a fair price.
+<P><P>
+The most straightforward derivation of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p1a">6</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p1b">7</A>) is
+based on the idea of matching the
+curvature of ideal hyperbola tops to the curvature on the stretched data.
+The equation of an ideal hyperbola in <IMG WIDTH="37" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img65.gif"
+ ALT="$(x, \tau )$">-space is
+<A NAME="eqn:5p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p2">&#160;</A><IMG WIDTH="158" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img66.gif"
+ ALT="\begin{displaymath}
+v_0^2 \, \tau^2 \eq x^2 \ +\ z^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+Simple differentiation shows that the curvature at the hyperbola top is
+<A NAME="eqn:5p3">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p3">&#160;</A><IMG WIDTH="153" HEIGHT="52"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img67.gif"
+ ALT="\begin{displaymath}
+\left. {d^2 \tau \over dx^2} \right\vert _{x=0}
+ \eq {1 \over \tau \ v_0^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+It can be shown that in a stratified medium,
+equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p3">9</A>) applies,
+except that the velocity must be replaced by the RMS velocity:
+<A NAME="eqn:5p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p4">&#160;</A><IMG WIDTH="172" HEIGHT="52"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img68.gif"
+ ALT="\begin{displaymath}
+\left. {d^2 t \over dx^2} \right\vert _{x=0}
+ \eq {1 \over t \ v_{\rm RMS}^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+We seek a stretched time  <IMG WIDTH="27" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img69.gif"
+ ALT="$\tau (t)$">.We would like to match the curves  <I>t</I> (<I>x</I>) and  <IMG WIDTH="30" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img70.gif"
+ ALT="$\tau (x)$"> for all <I>x</I>.
+But that would overdetermine the problem.
+Instead we could just match the derivatives at the hyperbola top,
+i.e.,
+the second derivative of  <IMG WIDTH="43" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img71.gif"
+ ALT="$\tau [t(x)]$"> with respect to  <I>x</I> at  <I>x</I>=0.
+With the substitutions (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p3">9</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p4">10</A>),
+this would give an expression for  <IMG WIDTH="49" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img72.gif"
+ ALT="$\tau\,d \tau /dt$"> which, after integrating
+and taking its square root, yields (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p1a">6</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p1b">7</A>).
+<P><P>
+A different derivation of the stretch gives
+a more accurate result at steeper angles.
+Instead of matching hyperbola curvature at the top,
+we go some distance out on the flank and
+match the slope and value.
+It is the flanks of the hyperbola that actually migrate,
+not the tops, so this result is more accurate.
+Algebraically the derivation is also easier,  because only
+<EM>first</EM>
+derivatives are needed.
+Differentiating equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p2">8</A>) with respect to <I>x</I> for
+a reflector at any depth  <I>z</I><SUB><I>j</I></SUB> gives
+<A NAME="eqn:5p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p5">&#160;</A><IMG WIDTH="114" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img73.gif"
+ ALT="\begin{displaymath}
+{d \tau \over dx } \eq {x \over \tau \ v_0^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+There is an analogous expression in a stratified medium.
+To obtain it,
+solve  <IMG WIDTH="121" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img74.gif"
+ ALT="$x = \int \, v\, \sin\theta \,dt =$"> <IMG WIDTH="51" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img75.gif"
+ ALT="$ p \int v^2 dt$">for  <I>p</I> = <I>dt</I>/<I>dx</I>:  
+<A NAME="eqn:5p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p6">&#160;</A><IMG WIDTH="181" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img76.gif"
+ ALT="\begin{displaymath}
+{dt \over dx } \eq {x \over \int_0^t \ v^2 (p,t) \ dt }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+Expressions (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p5">11</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p6">12</A>)
+play the same role as (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p3">9</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p4">10</A>),
+but (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p5">11</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p6">12</A>) are valid everywhere,
+not just at the hyperbola top.
+Differentiating  <IMG WIDTH="27" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img69.gif"
+ ALT="$\tau (t)$"> gives
+<A NAME="eqn:5p7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p7">&#160;</A><IMG WIDTH="130" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img77.gif"
+ ALT="\begin{displaymath}
+{d \tau \over dx } \eq {d \tau \over dt }\ {dt \over dx }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+Inserting (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p5">11</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p6">12</A>) into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p7">13</A>) gives
+<A NAME="eqn:5p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p8">&#160;</A><IMG WIDTH="223" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img78.gif"
+ ALT="\begin{displaymath}
+{x \over \tau \ v_0^2 }
+ \eq {d \tau \over dt }\ 
+ {x \over \int_0^t \ v^2 (p,t) \ dt }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+<A NAME="eqn:5p9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p9">&#160;</A><IMG WIDTH="287" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img79.gif"
+ ALT="\begin{displaymath}
+\tau \ d \tau \eq \left[ \ 
+{1 \over v_0^2} \ 
+\int_0^t \ v^2 (p,t ' ) \ dt ' 
+\ \right] \ dt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Integrating (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p9">15</A>) gives <IMG WIDTH="31" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img80.gif"
+ ALT="$\tau^2 /2$"> on the left.
+Then,
+taking the square root gives (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#eqn:5p1a">6</A>) but with a new definition for
+RMS velocity:
+<A NAME="eqn:5p1c">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p1c">&#160;</A><IMG WIDTH="241" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img81.gif"
+ ALT="\begin{displaymath}
+v_{\rm RMS}^2 (t) \eq {1 \over t }\ \int_0^t \ v^2 (p,t) \ dt\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+<P><P>
+The thing that is new is the presence of the Snell parameter  <I>p</I>.
+In a stratified medium characterized by some velocity,
+say,  <I>v</I> '  (<I>z</I>),
+the velocity  <I>v</I>(<I>p</I>,<I>t</I>) is defined for the tip of the ray
+that left the surface at an angle with a stepout <I>p</I>.
+In practice, what value of  <I>p</I> should be used?
+The best procedure is to look at the data and measure the  <IMG WIDTH="73" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img82.gif"
+ ALT="$p\,=\,dt/dx$"> of
+those events that you wish to migrate well.
+A default value is
+<IMG WIDTH="72" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img83.gif"
+ ALT="$p \ =\ 2(\sin$"> 30<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img15.gif"
+ ALT="$^\circ$">)/(2.5 km/sec) = .4 millisec/meter.
+The factor of 2 is from the exploding-reflector model.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html174"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html180"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html182"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html183"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html">Gazdag's v(x) method</A>
+<B> Up:</B> <A NAME="tex2html181"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html175"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node11.html">Controlling Stolt migration wraparound</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

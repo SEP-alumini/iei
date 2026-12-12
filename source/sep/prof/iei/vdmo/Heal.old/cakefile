@@ -1,0 +1,29 @@
+#define DEBUG
+#define CHAPTER vdmo
+#include <SEP.defs>
+#define FIGLIST heal
+
+notdone: heal.H
+	<heal.H Wiggle > junk1.H out=FIGDIR/heal.v
+
+default& : tube
+
+heal.H:	heal
+	heal n3=50 > junk.H
+	<junk.H Transp >heal.H
+
+$ I need to make a bunch of frames and append them.
+$ wavlet looks real dumb and simplifyabile.
+$ should use the main program that will be in listing.
+
+#define FIVE heal.o wavlet.o
+heal: FIVE
+	FC LDOPTS FIVE  -lsep -o heal
+
+clean&:
+	-/bin/rm *.o *.f *.x heal
+	-/bin/rm *.H *.T *.W *.A
+
+#include <SEP.idoc.rules>
+$#include <SEP.prog.rules>
+#include <SEP.obj.rules>

@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Implicit equations</TITLE>
+<META NAME="description" CONTENT="Implicit equations">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html397"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html403"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html405"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html406"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html">Leapfrog equations</A>
+<B> Up:</B> <A NAME="tex2html404"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<B> Previous:</B> <A NAME="tex2html398"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">Explicit 15 degree migration</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00153000000000000000">
+Implicit equations</A>
+</H2>
+<P><P>
+Recall that the inflation-of-money equation
+<A NAME="eqn:8p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p8">&#160;</A><IMG WIDTH="161" HEIGHT="13"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img151.gif"
+ ALT="\begin{displaymath}
+q_{t+1} \ -\ q_t \eq r \ q_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(73)</TD></TR>
+</TABLE>
+is a simple explicit finite differencing
+of the differential equation  <IMG WIDTH="76" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img152.gif"
+ ALT="$ dq / dt \ \approx \ q $">.And recall that a better approximation to the differential equation
+is given by the Crank-Nicolson form
+<A NAME="eqn:8p9a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p9a">&#160;</A><IMG WIDTH="228" HEIGHT="36"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img153.gif"
+ ALT="\begin{displaymath}
+q_{t+1} \ -\ q_t \eq r\ { q_{t+1} \ +\ q_t \over 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(74)</TD></TR>
+</TABLE>
+that may be rearranged to
+<A NAME="eqn:8p9b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p9b">&#160;</A><IMG WIDTH="272" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img154.gif"
+ ALT="\begin{displaymath}
+\left( 1 \ - \ {r \over 2 }\ \right) q_{t+1} \eq 
+\left( 1 \ + \ {r \over 2 }\ \right) q_t\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(75)</TD></TR>
+</TABLE>
+or
+<A NAME="eqn:8p9c">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p9c">&#160;</A><IMG WIDTH="161" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img155.gif"
+ ALT="\begin{displaymath}
+{ q_{t+1} \over q_t } \eq { 1\ +\ r / 2 \over 1\ -\ r / 2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(76)</TD></TR>
+</TABLE>
+The amplification factor (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html#eqn:8p9c">76</A>) has magnitude less than unity for all
+negative  <I>r</I> values, even  <I>r</I> equal to minus infinity.
+Recall that the heat-flow equation corresponds to
+<A NAME="eqn:8p10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:8p10">&#160;</A><IMG WIDTH="145" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img156.gif"
+ ALT="\begin{displaymath}
+r \eq - \ { \sigma \, \Delta t \over c }\ k^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(77)</TD></TR>
+</TABLE>
+where  <I>k</I> is the spatial frequency.
+Since (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html#eqn:8p9c">76</A>) is good for all negative <I>r</I>, the heat-flow equation,
+implicitly time-differenced, is
+good for all spatial frequencies  <I>k</I>.
+The heat-flow equation
+is stable whether or not the space axis
+is discretized (then  <IMG WIDTH="51" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img157.gif"
+ ALT="$ k \ \rightarrow \ \hat k $">) and
+regardless of the sizes of  <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img11.gif"
+ ALT="$ \Delta t $"> and  <IMG WIDTH="20" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img158.gif"
+ ALT="$\Delta x$">.Furthermore, the 15<IMG WIDTH="4" HEIGHT="6" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img3.gif"
+ ALT="$^\circ$"> wave-extrapolation equation is also 
+unconditionally stable.
+This follows from letting  <I>r</I> in
+(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html#eqn:8p9c">76</A>) be purely imaginary: the
+amplification factor (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html#eqn:8p9c">76</A>) then takes the form of
+some complex number  1 + <I>r</I>/2 divided by its complex conjugate.
+Expressing the complex number in polar form, it becomes clear that such
+a number has a magnitude exactly equal to unity.
+Again there is unconditional stability.
+<P><P>
+At this point it seems right to add a historical footnote.
+When finite-difference migration was first introduced many objections
+were raised on the basis that the theoretical assumptions
+were unfamiliar.
+Despite these objections finite-difference
+migration quickly became popular.
+I think the reason for its popularity
+was that, compared to other methods of the time, it was
+a gentle operation on the data.
+More specifically,
+since (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node32.html#eqn:8p9c">76</A>) is of exactly unit magnitude,
+the output has the same  <IMG WIDTH="39" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img46.gif"
+ ALT="$( \omega , k)$">-spectrum as the input.
+There may be a wider lesson to be learned from this experience:
+any process acting on data should do as little to the data as possible.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html397"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html403"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html405"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html406"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node33.html">Leapfrog equations</A>
+<B> Up:</B> <A NAME="tex2html404"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node29.html">INTRODUCTION TO STABILITY</A>
+<B> Previous:</B> <A NAME="tex2html398"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node31.html">Explicit 15 degree migration</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

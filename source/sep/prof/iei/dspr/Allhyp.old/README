@@ -1,0 +1,27 @@
+allhyp.r and allfigs.rs are nearly the same.
+
+allhyp.r	is making the current figures.
+allfigs.rs 	is included in the book.  Its comments are latex
+
+I plan to merge them.
+-------------------------------------------------
+
+Ready to test with rpen, then install all of these
+	4.1-4 hyp15
+	4.1-5 hyp45
+	4.2.4 aniso45
+	4.6.2 cxfreq
+	4.7.1 bigdz
+
+-------------------------------------------------
+Alternate thoughts:  Maybe build Allhyp as a globally available program.
+Probably write it in saw.
+Also change frequency intervals from -pi to +pi, and use
+ft1axis and ft2axis and output real numbers.
+About an hour's work.
+Disadvantages:  would need multiple distributed directories
+to make the various figures, maybe one for each chapter/section
+with an allhyp figure, i.e. 8 directories.
+Having 8 directories is not appealing, but they'd be simple
+and it is the only way the figures will be "active".
+

@@ -1,0 +1,22 @@
+#define IEI
+#define CHAPTER omx
+#define USRLIBS -liei
+#include <SEP.defs>
+#define FIGLIST kjartjac
+
+default& : tube
+
+$#define TIPLOT Wiggle transp=y yreverse=1 wanttitle=0
+#define TIPLOT Byte | Ta2vplot label1="travel-time depth tau" label2=horizontal title=" " xll=2 yll=2 xur=9 yur=9
+FIGDIR/kjartjac.v: kjartjac
+	kjartjac - > junk.H
+	<junk.H Transp > junk1.H
+	<junk1.H TIPLOT > kjartjac.V  out=FIGDIR/kjartjac.v
+
+clean&: jclean
+	@-/bin/rm *.o *.f *.v *.V *.H junk* core
+	@-/bin/rm -f kjartjac
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

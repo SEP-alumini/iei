@@ -1,0 +1,144 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Why deconvolution fails in deep water</TITLE>
+<META NAME="description" CONTENT="Why deconvolution fails in deep water">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node9.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Up:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">MULTIPLE REFLECTION, CURRENT PRACTICE</A>
+<B> Previous:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node9.html">Examples of shallow-water multiples</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00118000000000000000">
+Why deconvolution fails in deep water</A>
+</H2>
+<P><P>
+It has been widely observed that deconvolution generally fails in deep water.
+A possible reason for this is that
+deep water is not the mathematical limit at which
+the multiple-reflection problem is equivalent to the shot-waveform problem.
+But that is not all.
+Theory predicts that under ordinary circumstances
+multiples should alternate in polarity.
+The examples of Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node3.html#fig:multiple">1</A>
+and Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node4.html#fig:gsidecon">2</A> confirm it.
+You will have trouble,
+however, if you look for alternating polarity on CDP stacks.
+The reason for the trouble also indicates why deconvolution
+tends to fail to remove deep multiples from CDP stacks.
+<P><P>
+Recall the timing relationships for multiples at zero offset.
+The
+<EM>reverberation</EM>
+<EM>period</EM>
+is a constant function of time.
+Because of moveout, this is not the case at any other offset.
+Normal-moveout correction will succeed in restoring zero-offset timing
+relationships in a constant-velocity earth,
+but when the velocity increases with depth, the multiples
+will have a slower RMS velocity than the primaries.
+So the question is what velocity to use, and whether,
+in typical land and marine survey situations,
+the residual time shifts are greater than a half-wavelength.
+No equations are needed to answer this question.
+All that is needed is the general observation
+that conventional common-midpoint stacking suppresses
+multiples because they have lower velocities than primaries.
+This observation implies that normal moveout
+routinely time shifts multiple reflections a half-wavelength
+or more out of their natural zero-offset relationships.
+<P><P>
+To make matters worse, the amplitude relationships that we
+expect at zero offset are messed up.
+Reflection coefficient is a function of angle.
+But on a seismogram from some particular offset,
+each multiple reflection will have reflected at a different angle.
+<P><P>
+Vertical incidence timing relationships are
+<EM>approximately</EM>
+displayed on CDP stacks.
+The practical difficulty
+is that the CDP stack does not mimic the vertical-incidence situation
+well enough to enable satisfactory prediction of multiples from primaries.
+<P><P>
+Before stack, on marine data, moveout could be done with water velocity,
+but then any peglegs would not fit the normal-incidence timing relationship.
+Since peglegs are often the worst part of the multiple-reflection problem,
+moveout should perhaps be done with pegleg velocity.
+No matter how you look at it,  all the timing
+relationships for deep multiple reflections cannot be properly adjusted
+by moveout correction.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+On some land data it was noticed that a deep multiple reflection arrived
+a short time earlier than predicted by theory.
+What could be the explanation?
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html159"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html161"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html162"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node11.html">MULTIPLE REFLECTION PROSPECTS</A>
+<B> Up:</B> <A NAME="tex2html160"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node2.html">MULTIPLE REFLECTION, CURRENT PRACTICE</A>
+<B> Previous:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/mltp/paper_html/node9.html">Examples of shallow-water multiples</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

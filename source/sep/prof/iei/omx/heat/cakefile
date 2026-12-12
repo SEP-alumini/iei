@@ -1,0 +1,18 @@
+#define IEI
+#define CHAPTER omx
+#include <SEP.defs>
+
+printout&: heatex.2tex heatim.2tex
+
+heatex.2tex heatim.2tex: heatex heatim 
+	heatex - > heatex.2tex
+	heatim - > heatim.2tex
+	cat heatex.2tex
+	cat heatim.2tex
+
+clean&: jclean
+	@-/bin/rm heatex heatim
+
+#include <SEP.idoc.rules>
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>

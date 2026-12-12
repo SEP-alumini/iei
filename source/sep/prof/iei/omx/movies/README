@@ -1,0 +1,16 @@
+
+
+Suggested new names for figures (since there will be twice as many)
+mv 2a.r Mfocus15.r
+mv 2b.r Mdipplane.r
+mv 3a.r Mexpandsphere.r
+mv 3b.r Mzeroslope.r
+mv 4a.r Mfortyfive.r
+mv 4b.r Mlateralvel.r
+mv 5a.r Mcompart.r
+mv 5b.r Mabsorbside.r
+
+6a,6b  Msixthtrick	Logically these two should NOT be split up.
+			Maybe they can be merged with vppen.
+
+

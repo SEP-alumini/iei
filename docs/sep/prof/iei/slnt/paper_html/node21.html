@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Muting and data recording</TITLE>
+<META NAME="description" CONTENT="Muting and data recording">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node20.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html">Synthesizing the Snell wave</A>
+<B> Up:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">SNELL WAVES AND SKEWED</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node20.html">Snell wave information in</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00132000000000000000">
+Muting and data recording</A>
+</H2>
+<P><P>
+The basic goal of muting is to remove horizontally moving energy.
+Such energy is unrelated to a deeper image.
+Typically muting is 
+a weighting function zeroes data generally beyond some value of  (<I>g</I>-<I>s</I>)/<I>t</I>.
+There is no question that muting removes much horizontally moving energy,
+but more can be done.
+Because of back-scattering,
+horizontally moving energy can often be found inside the mute zone.
+The way to get rid of it is to use a dip filter instead of a weighting function.
+Before modern high-density recording, slow moving
+noises were often aliased on the geophone cable,
+so dip filtering wasn't feasible.
+If the emergent angle isn't close enough to vertical,
+that is, if  <I>dt</I>/<I>dg</I> isn't small enough,
+then the waves can't have come from the exploration target.
+On explosion data, filtering is not so easily applied in shot space
+as it is in geophone space
+because data is not very densely recorded in shot space.
+Don't fall into the trap of thinking that this
+dip filtering can be done on a common-<I>mid</I>point gather.
+Back-scattered ground roll
+has no moveout on a common-midpoint gather.
+<P><P>
+Marine water-bottom scatter is frequently so strong
+that it is poorly suppressed by conventional processing.
+Earlier
+we saw the reason: point scatterers imply hyperbolic arrivals,
+which have steep dip, hence they have the stacking velocities
+of sediment rather than water.
+What is needed are two dip filters--one
+to reject waves leaving the shots at nonpenetrating angles,
+and the other to reject waves arriving at
+the geophones at nonpenetrating angles.
+<P><P>
+Present-day field arrays filter on the basis of spatial frequency  <I>k</I><SUB><I>x</I></SUB>.
+More high-frequency energy would be left in the data
+if the recording equipment used dip <IMG WIDTH="40" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/img68.gif"
+ ALT="$(k/ \omega )$"> filters
+instead of spatial-frequency <I>k</I> filters.
+The causal dip filters described earlier might work nicely.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html276"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html284"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html285"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node22.html">Synthesizing the Snell wave</A>
+<B> Up:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node19.html">SNELL WAVES AND SKEWED</A>
+<B> Previous:</B> <A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/slnt/paper_html/node20.html">Snell wave information in</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

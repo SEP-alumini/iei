@@ -1,0 +1,32 @@
+#define DEBUG
+#define USRLIBS -lsepclass
+#include <SEP.defs>
+
+
+#define DATA ./Data
+
+
+view&: 
+	texpr -s -2 -v assignment.tex
+
+print&: 
+	texpr -s -2 assignment.tex
+
+data&:
+	! pushd ./Generate ; cake data>&/dev/null ; cake clean>&/dev/null ; popd
+
+
+Hspike:
+	Spike d1=0.008 d2=0.012 nsp=1 n1=96 n2=30  k1=40 k2=15 |Transp plane=12 >Hspike
+
+%.x: %.o
+	FLINK(%.o,%.x)
+	
+clean&:
+	-RM_CMD  *.x *.o a.out *.f *.h
+	-RM_CMD  syn*
+	! pushd ./Generate ; cake clean >&/dev/null ; popd
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+

@@ -1,0 +1,370 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Ottolini's radial trace dip moveout</TITLE>
+<META NAME="description" CONTENT="Ottolini's radial trace dip moveout">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node18.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node16.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node18.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html230"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node18.html">Anti-alias characteristic of dip</A>
+<B> Up:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">MIGRATION WITH VELOCITY ESTIMATION</A>
+<B> Previous:</B> <A NAME="tex2html231"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node16.html">Hale's constant-offset dip moveout</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00124000000000000000">
+Ottolini's radial trace dip moveout</A>
+</H2>
+<P><P>
+Ordinarily we regard a common-midpoint gather as a collection of seismic traces,
+that is, a collection of time functions,
+each one for some particular offset  <I>h</I>.
+But this  (<I>h</I>,<I>t</I>) data space could be represented
+in a different coordinate system.
+A system with some nice attributes is the radial-trace
+system introduced by Turhan Taner.
+In this system the traces are not taken at constant  <I>h</I>,
+but at constant angle.
+The idea is illustrated in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html#fig:otto">17</A>.
+<P><CENTER>
+<A NAME="fig:otto">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/otto.gif">otto</A>
+<BR>
+Figure 17</STRONG> 
+	Inside the data volume of a reflection seismic traverse
+	are planes called <EM>radial-trace sections.</EM>
+	A point scatterer inside the earth puts a hyperbola on a
+	radial-trace section.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/otto.gif" height=187 ALT = "otto"></TD>
+</TABLE>
+ <A HREF="../Gif/otto_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Besides having some theoretical advantages, which will become apparent,
+this system also has some practical advantages, notably:
+(1) the traces neatly fill the space where data is nonzero;
+(2) the traces are close together at early times where wavelengths are short,
+and wider apart where wavelengths are long; and
+(3) the energy on a given trace tends to represent
+wave propagation at a fixed angle.
+The last characteristic is especially important
+with multiple reflections.
+But for our purposes the best attribute of radial traces is still 
+another one.
+<P><P>
+Richard Ottolini noticed that a point scatterer in the earth
+appears on a radial-trace section as an
+<EM>exact</EM>
+hyperbola, not a flat-topped hyperboloid.
+The travel-time curve for a point scatterer, Cheops' pyramid,
+can be written as a ``string length'' equation,
+or a stretched-circle equation.
+Making the definition
+<A NAME="eqn:6p7">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p7">&#160;</A><IMG WIDTH="120" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img54.gif"
+ ALT="\begin{displaymath}
+\sin \, \psi \eq { 2\,h \over v\,t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+and substituting into
+equation (<A HREF="#ofs_eqn:2p13"><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/cross_ref_motif.gif"></A>)
+yields
+<A NAME="eqn:6p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p8">&#160;</A><IMG WIDTH="268" HEIGHT="49"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img55.gif"
+ ALT="\begin{displaymath}
+v\,t \eq 
+2\ \sqrt{ { z^2 \over \cos^2 \psi } \ +\ (y\ -\ y_0 )^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Scaling the <I>z</I>-axis by  <IMG WIDTH="37" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img56.gif"
+ ALT="$ \cos \, \psi $"> gives the circle and
+hyperbola case all over again!
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html#fig:ottohyp">18</A> shows a three-dimensional sketch
+of the hidden hyperbola.
+<P><CENTER>
+<A NAME="fig:ottohyp">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/ottohyp.gif" height=210 ALT = "ottohyp"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/ottohyp.gif">ottohyp</A>
+<BR>
+Figure 18</STRONG> 
+	An unexpected hyperbola in Cheops' pyramid is the
+	diffraction hyperbola on a radial-trace section.
+	(Harlan)
+<P>
+<BR>
+ <A HREF="../Gif/ottohyp_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+We will see that the radial hyperbola of Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html#fig:ottohyp">18</A>
+is easier to handle than
+the flat-topped hyperboloid that is seen at constant  <I>h</I>.
+Refer to the equations in Table&nbsp;7.2.
+<BR>
+<DIV ALIGN="CENTER">
+<A NAME="267">&#160;</A>
+<TABLE CELLPADDING=3 BORDER="1" ALIGN="CENTER">
+<CAPTION><STRONG>Table 2:</STRONG>
+Equations defining dip moveout
+and ordinary moveout
+in radial trace coordinates.</CAPTION>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>migration</TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="49" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img57.gif"
+ ALT="$\omega \rightarrow k_z$"></TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="163" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img58.gif"
+ ALT="$k_y^2 + k_z^2\cos^2\psi = 4\omega^2/v^2$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>zero-offset diff.</TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="55" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img59.gif"
+ ALT="$k_z\rightarrow\omega_0$"></TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="118" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img60.gif"
+ ALT="$k_y^2 + k_z^2 = 4\omega_0^2/v^2$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>DMO+NMO</TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="51" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img61.gif"
+ ALT="$\omega\rightarrow\omega_0$"></TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="211" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img62.gif"
+ ALT="$.25v^2 k_y^2\sin^2\psi + \omega_0^2\cos^2\psi = 
+ \omega^2$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>radial DMO</TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="50" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img63.gif"
+ ALT="$\omega\rightarrow\omega_s$"></TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="167" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img64.gif"
+ ALT="$.25v^2 k_y^2\sin^2\psi + \omega_s^2 = 
+ \omega^2$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>radial NMO</TD>
+<TD ALIGN="LEFT" NOWRAP><IMG WIDTH="57" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img65.gif"
+ ALT="$\omega_s\rightarrow\omega_0$"></TD>
+<TD ALIGN="CENTER" NOWRAP><IMG WIDTH="91" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img66.gif"
+ ALT="$\omega_0\cos\psi = \omega_s$"></TD>
+</TR>
+<TR VALIGN="TOP"><TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+<TD ALIGN="LEFT" NOWRAP>&nbsp;</TD>
+<TD ALIGN="CENTER" NOWRAP>&nbsp;</TD>
+</TR>
+</TABLE></DIV>
+<BR>
+<P><P>
+The second equation in Table&nbsp;7.2 is the usual exploding reflector
+equation for zero-offset migration.
+It may also be obtained from the DSR by setting  <IMG WIDTH="47" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img67.gif"
+ ALT="$H\,=\,0$">.As written it contains the earth velocity,
+not the half velocity.
+Equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html#eqn:6p8">14</A>) says that hyperbolas of differing <IMG WIDTH="10" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img68.gif"
+ ALT="$\psi$"> values
+are related to one another by scaling the <I>z</I>-axis by  <IMG WIDTH="37" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img56.gif"
+ ALT="$ \cos \, \psi $">.According to Fourier transform theory,
+scaling  <I>z</I> by a  <IMG WIDTH="37" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img56.gif"
+ ALT="$ \cos \, \psi $"> divisor will
+scale  <I>k</I><SUB><I>z</I></SUB> by a  <IMG WIDTH="37" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img56.gif"
+ ALT="$ \cos \, \psi $"> multiplier.
+This means the first equation in Table 7.2 can be used for migrating
+and diffracting hyperbolas on radial-trace sections.
+Eliminating  <I>k</I><SUB><I>z</I></SUB> from
+the first and second equations yields
+the middle equation  <IMG WIDTH="51" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img69.gif"
+ ALT="$\omega \to \omega_0$"> in Table 7.2.
+This middle equation combines the operation of migrating all
+offsets (really any radial angle) and then diffracting out to zero offset.
+Thus the total effect is that of <EM>offset continuation</EM> ,
+i.e. NMO and DMO.
+The last two equations in Table 7.2 are a decomposition of the middle
+equation  <IMG WIDTH="51" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img69.gif"
+ ALT="$\omega \to \omega_0$"> into two sequential
+processes, <IMG WIDTH="50" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img70.gif"
+ ALT="$\omega \to \omega_s$"> and  <IMG WIDTH="57" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img71.gif"
+ ALT="$\omega_s \to \omega_0$">.These two processes are like DMO and NMO, but the operations
+occur in radial space.
+Radial NMO is a simple time-invariant <EM>s</EM> tretch; hence
+the notation  <IMG WIDTH="15" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img72.gif"
+ ALT="$\omega_s$">.<P><P>
+Unlike the constant-offset case,
+dip moveout is now done
+<EM>before</EM>
+the stretching, velocity-estimating step.
+Let us confirm that
+the dip moveout is truly velocity-independent.
+Substitute (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html#eqn:6p7">13</A>)
+into the radial DMO transformation in Table 7.2
+to get the equation for transformation
+from time to stretched time:
+<A NAME="eqn:6p9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p9">&#160;</A><IMG WIDTH="181" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img73.gif"
+ ALT="\begin{displaymath}
+{h^2 \over t^2} \ k_y^2
+\ \ +\ \ \omega_s^2 \eq \omega^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+We observe that the velocity <I>v</I> has dropped out of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html#eqn:6p9">15</A>).
+Thus dip moveout in radial coordinates doesn't depend on velocity.
+Dip-moveout processing  <IMG WIDTH="50" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img70.gif"
+ ALT="$\omega \to \omega_s$">does not require velocity knowledge.
+Radial coordinates offer the advantage that
+this comparatively costly process is done
+<EM>before</EM>
+the velocity is estimated  <IMG WIDTH="57" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img71.gif"
+ ALT="$\omega_s \to \omega_0$">.<P><P>
+The dip-moveout process,  <IMG WIDTH="50" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img70.gif"
+ ALT="$\omega \to \omega_s$">,can be conveniently implemented
+with a Stolt-type algorithm using (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html#eqn:6p9">15</A>).
+<P><P>
+The foregoing analysis has assumed a constant velocity.
+A useful practical approximation might be
+to revert to a  <I>v</I>(<I>z</I>) analysis after the dip moveout,
+just before conventional velocity analysis,
+stack, and zero-offset migration.
+<P><P>
+Both the radial-trace method
+and Hale's constant-offset method
+handle all angles exactly in a constant-velocity medium,
+but neither method treats velocity stratification exactly
+nor is it clear that this can be done--since
+neither method is rooted in the DSR.
+Yilmaz [1979] rooted his DMO work in the DSR, so
+his method can be expected to be exact for velocity stratification,
+but Yilmaz could not avoid angle-dependent approximations.
+So there remains theoretical work to be done.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html230"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html236"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html238"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node18.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html239"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node18.html">Anti-alias characteristic of dip</A>
+<B> Up:</B> <A NAME="tex2html237"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">MIGRATION WITH VELOCITY ESTIMATION</A>
+<B> Previous:</B> <A NAME="tex2html231"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node16.html">Hale's constant-offset dip moveout</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

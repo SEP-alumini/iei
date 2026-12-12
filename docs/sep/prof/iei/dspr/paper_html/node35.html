@@ -1,0 +1,152 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Viscosity and causality</TITLE>
+<META NAME="description" CONTENT="Viscosity and causality">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html443"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html449"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html451"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html452"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html">Retarded Muir recurrence</A>
+<B> Up:</B> <A NAME="tex2html450"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Previous:</B> <A NAME="tex2html444"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">Lateral derivatives</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00142000000000000000">
+Viscosity and causality</A>
+</H2>
+<P><P>
+The frequency  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> will range over  <IMG WIDTH="47" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img137.gif"
+ ALT="$\pm \pi / \Delta t$">.If the <I>t</I>-axis is going to be handled by finite differencing
+then we will need the  <I>Z</I>-transform variable equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node35.html#eqn:6p2">50</A>)
+<A NAME="eqn:6p2">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p2">&#160;</A><IMG WIDTH="113" HEIGHT="17"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img138.gif"
+ ALT="\begin{displaymath}
+Z \eq e^{{i} \, \omega \, \Delta t}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(50)</TD></TR>
+</TABLE>
+and the causal derivative (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html#eqn:6p29">52</A>)
+<A NAME="eqn:6p29">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p29">&#160;</A><IMG WIDTH="395" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img139.gif"
+ ALT="\begin{displaymath}
+- \, i \hat \omega \eq 
+{ {2 \over \Delta t } \ { 1 \ -\ \rh...
+ ... +\ \rho Z } }
+\ \ \ \ \ \ \ \ \ \ \ \ \ -1 \ << \ \rho \ < \ 1\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(51)</TD></TR>
+</TABLE>
+The data can be subsampled or supersampled before processing,
+so  <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img129.gif"
+ ALT="$ \Delta t $"> is an adjustable parameter.
+The causality parameter  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img140.gif"
+ ALT="$\rho$"> should be
+a small amount less than unity,
+say  <IMG WIDTH="63" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img141.gif"
+ ALT="$\rho=1-\epsilon$"> where  <IMG WIDTH="34" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img142.gif"
+ ALT="$\epsilon \gt 0$"> is an adjustable parameter.
+You may want to introduce  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img140.gif"
+ ALT="$\rho$"> even if you are migrating
+in the frequency domain because it reduces wraparound
+in the time domain--it is a kind of viscosity.
+The  <IMG WIDTH="5" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img37.gif"
+ ALT="$\epsilon$"> should be about inverse to the data length,
+say  1 / <I>N</I><SUB><I>t</I></SUB> where  <I>N</I><SUB><I>t</I></SUB> is the number of points on the time axis.
+(Because I made many plots of synthetic hyperbolas with square root gain,
+<IMG WIDTH="53" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img143.gif"
+ ALT="$\gamma =1/2$">, time wraparounds were larger than life.
+So I had the program default to  <IMG WIDTH="5" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img37.gif"
+ ALT="$\epsilon$"> four times larger).
+If you like to adjust free parameters,
+you could separately adjust numerator and denominator values of  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img140.gif"
+ ALT="$\rho$">.Subsequently, I'll distinguish between  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> and  <IMG WIDTH="10" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img128.gif"
+ ALT="$ \hat \omega$">,but you can take  <IMG WIDTH="10" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img128.gif"
+ ALT="$ \hat \omega$"> to be  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/img1.gif"
+ ALT="$\omega$"> if you don't care to
+introduce causality.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html443"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html449"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html451"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html452"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node36.html">Retarded Muir recurrence</A>
+<B> Up:</B> <A NAME="tex2html450"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">ACCURACY THE CONTRACTOR'S VIEW</A>
+<B> Previous:</B> <A NAME="tex2html444"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node34.html">Lateral derivatives</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

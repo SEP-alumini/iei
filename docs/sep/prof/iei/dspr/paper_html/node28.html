@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FREQUENCY DISPERSION IN WAVE-MIGRATION</TITLE>
+<META NAME="description" CONTENT="FREQUENCY DISPERSION IN WAVE-MIGRATION">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node33.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node21.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html366"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html374"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html375"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">Spatial aliasing various space</A>
+<B> Up:</B> <A NAME="tex2html373"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html367"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node27.html">Extrapolation equations are not</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00130000000000000000">
+FREQUENCY DISPERSION IN WAVE-MIGRATION</A>
+</H1>
+<P><P>
+Frequency dispersion results from different frequencies propagating
+at different speeds.
+The physical phenomenon of frequency dispersion is rarely heard in daily life,
+although many readers may have heard it while ice skating on lakes and rivers.
+Elastic waves caused by cracking ice propagate dispersively,
+causing pops to change into percussive notes.
+Frequency dispersion is generally observable on seismic waves that propagate
+along the earth's surface
+but frequency dispersion is hardly ever perceptible
+on internally reflected waves.
+In seismic data processing,
+frequency dispersion is a nuisance and an embarrassment to process designers.
+It arises mainly with the finite differencing method
+because differential operators and difference operators
+do not coincide at high frequencies.
+Frequency dispersion can always be suppressed by sampling more densely,
+and it is the job of the production analyst to see that this is done.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html#fig:freqdisp">17</A> depicts some dispersed pulses.
+<P><CENTER>
+<A NAME="fig:freqdisp">&#160;</A>
+<TABLE BORDER=0>
+<TR>
+<TD WIDTH="40%">
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/freqdisp.gif">freqdisp</A>
+<BR>
+Figure 17</STRONG> 
+	(a) A pulse. (b) A pulse slightly dispersed as by the physical
+	dissipation of high frequencies.
+	(c) A pulse with a substantial amount of frequency dispersion,
+	such as could result from careless data processing.
+<P><TD>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/freqdisp.gif" height=120 ALT = "freqdisp"></TD>
+</TABLE>
+ <A HREF="../Gif/freqdisp_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Frequency dispersion caused by data processing can be a useful warning
+that the data is in danger of being aliased.
+Frequency-domain methods do not depend on difference operators, so
+they have the advantage of not showing dispersion.
+The penalties that go along with this advantage are
+(1) limitation to constant material properties,
+(2) wraparound, and
+(3) the occurrence of spatial aliasing without the warning of dispersion.
+<P><CENTER>
+<A NAME="fig:taner">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/taner.gif" height=637 ALT = "taner"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/dspr/Gif/taner.gif">taner</A>
+<BR>
+Figure 18</STRONG> 
+	Conquering frequency dispersion.
+	(Taner and Koehler, distributed by Seiscom Delta Inc.)
+<P>
+<BR>
+ <A HREF="../Gif/taner_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node28.html#fig:taner">18</A> shows an example
+of frequency dispersion in migrated data.
+At the top of the figure is a CDP stack.
+In the middle is the data after processing with no
+attempt to control frequency dispersion.
+The worst dispersion is near shot point 200 at 4 seconds.
+The bottom shows the data after reprocessing
+with greater attention to dispersion.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html376"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html#SECTION00131000000000000000">
+Spatial aliasing various space axes</A>
+<LI><A NAME="tex2html377"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node30.html#SECTION00132000000000000000">
+Second space derivatives</A>
+<LI><A NAME="tex2html378"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node31.html#SECTION00133000000000000000">
+The 1/6 trick</A>
+<LI><A NAME="tex2html379"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node32.html#SECTION00134000000000000000">
+Time and depth derivatives--the bilinear transform</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html366"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node27.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html372"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html374"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html375"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node29.html">Spatial aliasing various space</A>
+<B> Up:</B> <A NAME="tex2html373"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node1.html">Dispersion relations</A>
+<B> Previous:</B> <A NAME="tex2html367"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/dspr/paper_html/node27.html">Extrapolation equations are not</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

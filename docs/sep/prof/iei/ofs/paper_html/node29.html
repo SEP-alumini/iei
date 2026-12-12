@@ -1,0 +1,202 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Conventional processing--separable approximation</TITLE>
+<META NAME="description" CONTENT="Conventional processing--separable approximation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node30.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node28.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node30.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html361"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html367"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html369"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node30.html">Various meanings of H</A>
+<B> Up:</B> <A NAME="tex2html368"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">THE MEANING OF THE</A>
+<B> Previous:</B> <A NAME="tex2html362"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node28.html">Zero-dip stacking (Y =</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00143000000000000000">
+Conventional processing--separable approximation</A>
+</H2>
+<P><P>
+The DSR operator is now defined as the
+parenthesized operator in equation (1b):
+<A NAME="eqn:4p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p4">&#160;</A><IMG WIDTH="437" HEIGHT="29"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img79.gif"
+ ALT="\begin{displaymath}
+\hbox{DSR} (Y,H) \eq 
+\sqrt { 1 \ -\ (Y - H)^2 } \ +\ \sqrt { 1 \ -\ (Y + H )^2 }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(58)</TD></TR>
+</TABLE>
+In Fourier space, downward continuation is done with the
+operator  <IMG WIDTH="69" HEIGHT="19" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img80.gif"
+ ALT="$\exp ( i \omega v^{-1} \ $">DSR<IMG WIDTH="14" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img81.gif"
+ ALT="$ \, z)$">.<P><P>
+There is a serious problem with this operator:
+it is
+<EM>
+not separable
+</EM>
+into a sum of an offset operator and a midpoint operator.
+<EM>Nonseparable</EM>
+means that a Taylor series for (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p4">58</A>)
+contains terms like <IMG WIDTH="40" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img82.gif"
+ ALT="$ Y^2 \, H^2 $">.Such terms cannot be expressed as a function of  <I>Y</I> plus a function of  <I>H</I>.
+Nonseparability is a data-processing disaster.
+It implies that migration and stacking must be done simultaneously,
+not sequentially.
+The only way to recover pure separability would be
+to return to the space of  <I>S</I> and  <I>G</I>.
+(That is a drastic alternative, far from conventional processing.
+We will return to it later).
+<P><P>
+Let us review the general issue of separability.
+The obvious way to get a separable approximation
+of the operator  <IMG WIDTH="111" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img83.gif"
+ ALT="$\sqrt{1 \,-\, X^2 \,-\, Y^2}$"> is
+to form a Taylor series expansion,
+and then drop all the cross terms.
+A more clever approximation is  <IMG WIDTH="83" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img84.gif"
+ ALT="$\sqrt{1\,-\,X^2}\ +$"><IMG WIDTH="102" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img85.gif"
+ ALT="$\sqrt{1\,-\, Y^2 }\ -\ 1$">,which fits
+all  <I>Y</I> exactly when  <IMG WIDTH="48" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img86.gif"
+ ALT="$X\,=\,0$"> and
+all  <I>X</I> exactly when  <IMG WIDTH="45" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img87.gif"
+ ALT="$Y\,=\,0$">.Applying this idea (though not the same equation)
+to the  DSR  operator gives
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:4p5a">&#160;</A><A NAME="eqn:4p5b">&#160;</A><A NAME="eqn:4p5a">&#160;</A><A NAME="eqn:4p5b">&#160;</A><A NAME="eqn:4p5b">&#160;</A><A NAME="eqn:4p5a">&#160;</A><IMG WIDTH="494" HEIGHT="49" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img88.gif"
+ ALT="\begin{eqnarray}
+\hbox{SEP}(Y,H) &=& 2 \ +\ [\hbox{DSR}(Y,0) \ -\ 2] \ +\ 
+[\hbo...
+ ...rt { 1 \ -\ Y^2 } \ -\ 1 ) \ +\ 
+( \sqrt { 1 \ -\ H^2 } \ -\ 1 ) ]\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(59)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(60)</TD></TR>
+</TABLE>
+Notice that at <I>H</I>  = 0 (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5a">59</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5b">60</A>)
+become equal to the DSR operator.
+At <I>Y</I> = 0 (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5a">59</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5b">60</A>)
+also become equal to the DSR operator.
+Only when both   <I>H</I> and  <I>Y</I> are nonzero does  SEP  depart from  DSR.
+<P><P>
+The splitting of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5a">59</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5b">60</A>)
+into a sum of three operators offers an advantage
+like the one offered by the
+2-D Fourier kernel  <IMG WIDTH="125" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img89.gif"
+ ALT="$\exp (ik_y y \ +\ ik_h h )$">,which has a phase that is the sum of two parts.
+It means that Fourier integrals may have either  <I>y</I> or  <I>h</I> nested
+on the inside.
+So downward continuation with SEP could be
+done in  (<I>k</I><SUB><I>h</I></SUB> , <I>k</I><SUB><I>y</I></SUB>)-space
+as implied by (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html#eqn:4p1b">55</A>),
+or we could choose to Fourier transform to  (<I>h</I>, <I>k</I><SUB><I>y</I></SUB> ),
+(<I>k</I><SUB><I>h</I></SUB> , <I>y</I> ),  or  (<I>y</I>,<I>h</I>) by appropriate nesting operations.
+<P><P>
+It is convenient to give familiar names to the three terms in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5b">60</A>).
+The first is associated with time-to-depth conversion,
+the second with migration,
+and the third with normal moveout.
+<A NAME="eqn:4p5c">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p5c">&#160;</A><IMG WIDTH="366" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/img90.gif"
+ ALT="\begin{displaymath}
+\hbox{SEP}(Y,H) \eq \hbox{TD} \ +\ \hbox{MIG}(Y) \ +\ \hbox{NMO}(H)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(61)</TD></TR>
+</TABLE>
+<P><P>
+The approximation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5a">59</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5b">60</A>)
+can be interpreted as ``standard processing.''
+The first stage in standard processing is NMO correction.
+In (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5a">59</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node29.html#eqn:4p5b">60</A>)
+the NMO operator downward continues all offsets
+at the earth's surface, to all offsets at depth.
+Selecting zero offset is no more than abandoning all other offsets.
+Like stacking over offset,
+selecting zero offset reduces the amount of data under consideration.
+<P><P>
+Ordinarily the abandoned offsets are not migrated.
+(Alternately, a clever procedure for changing stacking velocities
+after migration involves migrating several offsets near zero offset).
+<P><P>
+Since all terms in the  SEP  operator are interchangeable,
+it would seem wasteful
+to use it to migrate all offsets before stack.
+The result of doing so should be identical to after-stack migration.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html361"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node28.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html367"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html369"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node30.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html370"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node30.html">Various meanings of H</A>
+<B> Up:</B> <A NAME="tex2html368"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node26.html">THE MEANING OF THE</A>
+<B> Previous:</B> <A NAME="tex2html362"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/ofs/paper_html/node28.html">Zero-dip stacking (Y =</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

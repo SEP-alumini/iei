@@ -1,0 +1,60 @@
+/*#define DEBUG*/
+#define USRLIBS IEILIB PVILIB
+#define BINDIR .
+#include <SEP.defs>
+#define SCRCLASS /scr/class
+
+
+default&: view
+
+getprogs&:
+	cp ~prof/iei/1/progs/Phase.rs Phase.rs
+	cp ~prof/iei/Lib/phasemig.rt phasemig.rt
+	cp ~prof/iei/Lib/phasemod.rt phasemod.rt
+
+view&:
+	texpr -s -2 -v assignment.tex
+
+print&:
+	texpr -s -2 printer=lw assignment.tex
+
+Hmod: phase.x Hbarrier 
+	phase.x vel=5. conj=1 <Hbarrier >Hmod
+
+Hmig: Hmod
+	phase.x vel=5. conj=0 <Hmod >Hmig
+
+#define PHASE Phase.o phasemig.o phasemod.o 
+
+phase.x: PHASE 
+	FLINK (PHASE,phase.x)
+
+Hbarrier:
+       Spike n1=64 n2=64 nsp=39 k1=30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30 k2=1,2,3,4,12,13,14,15,24,25,26,27,34,35,36,37,41,42,43,44,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64 d1=.010 d2=.025 | Triconv rect=3 >Hbarrier
+
+
+Hfowler:
+        Window n1=512 n2=256 </q2/cos/fowler.h >junk
+        Triconv rect1=4 rect2=2 <junk >junk2
+	Window j1=4 j2=2 <junk2 >Hfowler
+	echo "title='Original Data' " >>Hfowler
+
+
+unmig.v: Hfowler
+	Taplot <Hfowler pclip=95. |Ta2vplot out=unmig.v >/dev/null
+
+%.ps: %.v
+	pstexpen SCRCLASS/USER/%.v SCRCLASS/USER/%.ps
+
+
+clean&:
+	-RM_CMD *trace *.x *.o  a.out core j* H* *.f *.T *.h  *.ps *.v
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+
+
+
+
+
+

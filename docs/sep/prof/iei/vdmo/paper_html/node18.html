@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Anti-alias characteristic of dip moveout</TITLE>
+<META NAME="description" CONTENT="Anti-alias characteristic of dip moveout">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">LATERAL VELOCITY IN BIGGER</A>
+<B> Up:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">MIGRATION WITH VELOCITY ESTIMATION</A>
+<B> Previous:</B> <A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html">Ottolini's radial trace dip</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00125000000000000000">
+Anti-alias characteristic of dip moveout</A>
+</H2>
+<P><P>
+You might think that if (<I>y</I>,<I>h</I>,<I>t</I>)-space is sampled
+along the <I>y</I>-axis at a sample interval  <IMG WIDTH="20" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img74.gif"
+ ALT="$\Delta y$">,then any final migrated section  <I>P</I>(<I>y</I>,<I>z</I>) would
+have a spatial resolution no better than  <IMG WIDTH="20" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img74.gif"
+ ALT="$\Delta y$">.This is not the case.
+<P><P>
+The basic principle 
+at work here has been known since 
+the time of Shannon.
+If a time function and its derivative are sampled
+at a time interval <IMG WIDTH="25" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img75.gif"
+ ALT="$2 \Delta t$">,they can both be fully reconstructed provided that
+the original bandwidth of the signal is lower than  <IMG WIDTH="54" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img76.gif"
+ ALT="$1/(2 \Delta t)$">.More generally, if a signal is filtered with  <I>m</I> independent filters,
+and these  <I>m</I> signals are sampled at an interval  <IMG WIDTH="31" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img77.gif"
+ ALT="$m \Delta t$">,then the signal can be recovered.
+<P><P>
+Here is how this concept applies to seismic data.
+The basic signal is the earth model.
+The various filtered versions of it are the constant-offset sections.
+Recall that the CDP reflection point moves up dip as the offset is increased.
+Further details can be found in a paper by
+Bolondi, Loinger, and Rocca [1982],
+who first pointed out the anti-alias properties of dip moveout.
+At a time of increasing interest in 3-D seismic data,
+special attention should be paid to the anti-alias character of dip moveout.
+<P><H2 align=left>EXERCISES:</H2>
+<OL>
+<LI>
+Describe the effect of the Jacobian in Hale's
+dip moveout process.
+</OL><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html240"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html244"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html246"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html247"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node19.html">LATERAL VELOCITY IN BIGGER</A>
+<B> Up:</B> <A NAME="tex2html245"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node13.html">MIGRATION WITH VELOCITY ESTIMATION</A>
+<B> Previous:</B> <A NAME="tex2html241"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node17.html">Ottolini's radial trace dip</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

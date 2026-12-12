@@ -1,0 +1,306 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Derivation of the acoustic wave equation</TITLE>
+<META NAME="description" CONTENT="Derivation of the acoustic wave equation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node14.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node14.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node14.html">Reflections and the high-frequency</A>
+<B> Up:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">Physics</A>
+<B> Previous:</B> <A NAME="tex2html193"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">Physics</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H3><A NAME="SECTION00121100000000000000">
+Derivation of the acoustic wave equation</A>
+</H3>
+<P><P>
+The acoustic wave equation describes sound waves in a liquid or gas.
+Another more complicated set of equations describes elastic waves in solids.
+Begin with the acoustic case.
+Define
+<P>
+<PRE><TT>
+<IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img27.gif"
+ ALT="$\rho$">  =  mass per unit volume of the fluid             
+<I>u</I>  		 = 		 velocity flow of fluid in the <I>x</I>-direction                   
+<I>w</I>  		 =  		 velocity flow of fluid in the <I>z</I>-direction      
+<I>P</I>  		 =  		 pressure in the fluid
+</TT></PRE>
+
+<P>
+Newton's law of momentum conservation says that a small volume within a
+gas will accelerate if there is an applied force.
+The force arises from pressure differences at opposite sides of
+the small volume.
+Newton's law says
+
+<P ALIGN="CENTER"><IMG WIDTH="438" HEIGHT="19"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img28.gif"
+ ALT="\begin{displaymath}
+\ \rm{mass} \ \times \ \rm{acceleration}\ \ =\ \ 
+ \rm{force}\ \ =\ \ -\ \rm{pressure\ gradient}\end{displaymath}"></P>
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:4p3a">&#160;</A><A NAME="eqn:4p3b">&#160;</A><A NAME="eqn:4p3a">&#160;</A><A NAME="eqn:4p3b">&#160;</A><A NAME="eqn:4p3b">&#160;</A><A NAME="eqn:4p3a">&#160;</A><IMG WIDTH="169" HEIGHT="79" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img29.gif"
+ ALT="\begin{eqnarray}
+\rho\ {\partial u \over \partial t } \ \ \ &=&\ \ \ 
+ - \ { \pa...
+ ...r \partial t } \ \ \ &=&\ \ \ 
+ -\ { \partial P \over \partial z }\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+<P><P>
+The second physical process is energy storage by compression and volume change.
+If the velocity vector  <I>u</I> at  <IMG WIDTH="60" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img30.gif"
+ ALT="$ x \ +\ \Delta x $">exceeds that at  <I>x</I>,  then
+the flow is said to be diverging.
+In other words, the
+small volume between  <I>x</I> and  <IMG WIDTH="60" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img30.gif"
+ ALT="$ x \ +\ \Delta x $"> is expanding.
+This expansion must lead to a pressure drop.
+The amount of the pressure drop is in proportion to a property of the fluid
+called its 
+<EM>incompressibility</EM>  
+<I>K</I>.
+In one dimension the equation is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="513" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img31.gif"
+ ALT="\begin{displaymath}
+\ \rm{pressure\ drop} \ \ =\ \ \ \rm{(incompressibility)} \ \times \ 
+ \ \rm{(divergence\ of\ velocity)}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+<A NAME="eqn:4p4a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p4a">&#160;</A><IMG WIDTH="149" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img32.gif"
+ ALT="\begin{displaymath}
+-\ {\partial P \over \partial t } \ \ \ = \ \ \ 
+ K \ { \partial u \over \partial x }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+In two dimensions it is
+<A NAME="eqn:4p4b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p4b">&#160;</A><IMG WIDTH="234" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img33.gif"
+ ALT="\begin{displaymath}
+-\ { \partial P \over \partial t } \eq
+K \ \left( { \partial...
+ ...ver \partial x } \ +\ 
+{ \partial w \over \partial z }
+ \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+</TABLE>
+To arrive at the one-dimensional wave equation from
+(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p3a">9</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p4a">12</A>),
+first divide (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p3a">9</A>) by <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img27.gif"
+ ALT="$\rho$"> and
+take its  <I>x</I>-derivative:
+<A NAME="eqn:4p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p5">&#160;</A><IMG WIDTH="211" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img34.gif"
+ ALT="\begin{displaymath}
+{\partial\ \over \partial x }\ {\partial \ \over \partial t ...
+ ...\partial x }
+\ {1 \over \rho }\ { \partial P \over \partial x }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+Second, take the time-derivatives of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p4a">12</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p4b">13</A>).
+In the  solid-earth sciences we are fortunate
+that the material in question does not change during our experiments.
+This means that  <I>K</I> is a constant function of time:
+<A NAME="eqn:4p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p6">&#160;</A><IMG WIDTH="197" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img35.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 P \over \partial t^2 } \eq
+-\ K\ { \partial \ \over \partial t } \ { \partial \ 
+\over \partial x } \ u\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+</TABLE>
+Inserting (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p5">14</A>) into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p6">15</A>),
+the one-dimensional scalar wave equation appears.
+<A NAME="eqn:4p7a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p7a">&#160;</A><IMG WIDTH="189" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img36.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 P \over \partial t^2 } \eq K \ 
+{ \partial \ \o...
+ ...partial x } \ 
+{1 \over \rho }\ { \partial P \over \partial x }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+In two space dimensions, the exact, acoustic scalar wave equation is
+<A NAME="eqn:4p7b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p7b">&#160;</A><IMG WIDTH="338" HEIGHT="43"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img37.gif"
+ ALT="\begin{displaymath}
+{ \partial^2 P \over \partial t^2 } \eq
+K \ \left( { \partia...
+ ...\ {1 \over \rho }\ 
+{ \partial \ \over \partial z } \ \right) P\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(17)</TD></TR>
+</TABLE>
+You will often see the scalar wave equation in a simplified form,
+in which it is assumed that  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img27.gif"
+ ALT="$\rho$"> is
+not a function of  <I>x</I> and  <I>z</I>.
+Two reasons are often given for this approximation.
+First, observations are generally unable to determine density,
+so density may as well be taken as constant.
+Second, we will soon see that
+Fourier methods of solution do not work for space variable coefficients.
+Before examining the validity of this approximation,
+its consequences will be examined.
+It immediately reduces (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p7b">17</A>) to the usual form
+of the scalar wave equation:
+<A NAME="eqn:4p8">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p8">&#160;</A><IMG WIDTH="260" HEIGHT="91"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img38.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{\vert c\vert} \hline
+\\  $ \displaystyle {\...
+ ...ver\partial z^2}
+\right)\ P $\space \\  \\  \hline\end{tabular}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(18)</TD></TR>
+</TABLE>
+<P><P>
+To see that this equation is a restatement of
+the geometrical concepts of previous sections,
+insert the trial solution
+<A NAME="eqn:4p9">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p9">&#160;</A><IMG WIDTH="288" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img39.gif"
+ ALT="\begin{displaymath}
+P \eq \exp ( -\,i \omega t \ +\ i\,k_x x \ +\ i\,k_z z )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(19)</TD></TR>
+</TABLE>
+What is obtained is the
+<EM>
+dispersion relation of the two-dimensional scalar wave equation:
+</EM>
+<A NAME="eqn:4p10">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p10">&#160;</A><IMG WIDTH="159" HEIGHT="44"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img40.gif"
+ ALT="\begin{displaymath}
+{ \omega^2 \over K / \rho } \eq k_x^2 \ +\ k_z^2\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(20)</TD></TR>
+</TABLE>
+Later
+an equation like (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p10">20</A>) will be developed by
+considering only the geometrical behavior of waves.
+In that development the wave velocity squared is found
+where <IMG WIDTH="27" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img41.gif"
+ ALT="$ K / \rho $"> stands in equation (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p10">20</A>).
+Thus physics and geometry will be reconciled by the association
+<A NAME="eqn:4p11">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:4p11">&#160;</A><IMG WIDTH="92" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img42.gif"
+ ALT="\begin{displaymath}
+v^2 \eq {K \over \rho }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(21)</TD></TR>
+</TABLE>
+<P><P>
+Last, let us see why Fourier methods fail when the velocity is
+space variable.
+Assume that  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img43.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>,  and  <I>k</I><SUB><I>z</I></SUB> are constant functions
+of space.
+Substitute (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p9">19</A>) into (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p8">18</A>)
+and you get the contradiction that
+<IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/img43.gif"
+ ALT="$\omega$">, <I>k</I><SUB><I>x</I></SUB>,  and  <I>k</I><SUB><I>z</I></SUB> must be space variable
+if the velocity is space variable.
+Try again assuming space variability,
+and the resulting equation is still a differential equation,
+not an algebraic equation like (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node13.html#eqn:4p10">20</A>).
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html192"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html198"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html200"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html201"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node14.html">Reflections and the high-frequency</A>
+<B> Up:</B> <A NAME="tex2html199"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">Physics</A>
+<B> Previous:</B> <A NAME="tex2html193"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/xrf/paper_html/node12.html">Physics</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

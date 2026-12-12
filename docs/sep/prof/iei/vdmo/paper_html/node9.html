@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>In and out of velocity space</TITLE>
+<META NAME="description" CONTENT="In and out of velocity space">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">The (z,t)-plane method</A>
+<B> Up:</B> <A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">Lateral interpolation and extrapolation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00117000000000000000">
+In and out of velocity space</A>
+</H2>
+<P><P>
+Summing a common-midpoint gather on a hyperbolic trajectory over offset 
+yields a stack called a
+<EM>
+constant-velocity
+</EM>
+or a
+<EM>CV</EM>
+stack.
+A velocity space may be defined as a family of CV stacks,
+one stack for each of many velocities.
+CV stacking is a transformation from
+<EM>offset</EM>
+space to
+<EM>velocity</EM>
+space.
+CV stacking creates a (<I>t</I>,<I>v</I>)-space velocity panel
+from a (<I>t</I>,<I>h</I>)-space common-midpoint gather.
+Conventional industrial velocity estimation
+amounts to CV stacking supplemented by squaring and normalizing.
+Linear transformations such as CV stack are generally
+<EM>invertible,</EM>
+but the transformation to velocity space is of very high dimension.
+Forty-eight channels and 1000 time points make 
+the transformation 48,000-dimensional.
+With present computer technology,
+matrices this large cannot be inverted by algebraic means.
+However, there are some excellent approximate means of inversion.
+<P><P>
+For unitary matrices, the transpose matrix equals the inverse matrix.
+In wave-propagation theory, a
+<EM>transpose</EM>
+operator is often a good approximation to an
+<EM>inverse</EM>
+operator.
+Thorson [1984] pointed out
+that the transpose operation to CV stacking is
+just about the same thing as CV stacking itself.
+To do the operation transposed to CV stacking,
+begin with a velocity panel, that is, a panel in (<I>t</I>,<I>v</I>)-space.
+To create some given offset  <I>h</I>,
+each trace in the (<I>t</I>,<I>v</I>)-panel must be first compressed to undo the
+original NMO stretch.
+That is, events must be pushed from the zero-offset time
+that they have in the  (<I>t</I>,<I>v</I>)-panel to the time appropriate for the given  <I>h</I>.
+Then stack the (<I>t</I>,<I>v</I>)-panel over  <I>v</I> to produce the
+seismogram for the given  <I>h</I>.
+Repeat the process for all desired values of  <I>h</I>.
+The program for transpose CV stack is like the program
+for CV stack itself, except that the stretch formula
+is changed to a compensating compression.
+<P><P>
+The inversion of a CV stack is analogous
+to inversion of slant stack or Radon transformation.
+That is, 
+the CV stack is almost its own inverse,
+but you need to change a sign, and at the end,
+a filtering operation, like rho filtering,
+is also needed to touch up the spectrum, thereby finishing the job.
+It is the rho filtering that distinguishes
+<EM>inverse</EM>
+CV stack
+from the
+<EM>transpose</EM>
+of CV stack.
+<P><P>
+The word
+<EM>transpose</EM>
+refers to
+<EM>matrix</EM>
+<EM>transpose.</EM>
+It is difficult to visualize why the word transpose is appropriate
+in this case because we are discussing data spaces that are two-dimensional
+and operators that are four-dimensional.
+But if you will map these two- and four-dimensional objects
+to familiar one- and two-dimensional objects
+by a transformation
+then you will see that
+the word 
+<EM>
+transpose
+</EM>
+is entirely appropriate.
+The rho-type filtering required for CV stacks is slightly more complicated
+than ordinary rho filtering--refer to Thorson [1984].
+<P><P>
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html#fig:thor">7</A> shows an example of Thorson's velocity space inversion.
+Panel D is the original common-midpoint gather.
+<P><CENTER>
+<A NAME="fig:thor">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/thor.gif" height=247 ALT = "thor"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/thor.gif">thor</A>
+<BR>
+Figure 7</STRONG> 
+	Panel D at the left is a CMP gather from the Gulf of Mexico
+	(Western Geophysical).
+	The second panel (LU) is reconstructed data
+	obtained from the third panel (U)
+	by inverse NMO and stack.
+	The last panel (LTD) is a CV stack of the first panel. (Thorson)
+<P>
+<BR>
+ <A HREF="../Gif/thor_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Next is panel LU, the approximate reconstruction of D from velocity space.
+The hyperbolic events are reconstructed much better than the random noise.
+The random noise was not reconstructed so well because
+the range of velocities in the CV stack was limited between water velocity
+and 3.5 km/sec.
+The next two panels (U) and (LTD) are theoretically related by
+the ``rho'' filtering.
+LTD is the CV stack of D.
+LU is the transpose CV stack of U.
+<P><P>
+It is worth noting that there is a substantial amount of work
+in computing a velocity panel.
+A stack must be computed for each velocity.
+Velocity discrimination by
+wave-equation methods will be described next.
+The wave-equation methods are generally cheaper,
+though not fully comparable in effect.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html147"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html155"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html156"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node10.html">The (z,t)-plane method</A>
+<B> Up:</B> <A NAME="tex2html154"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html148"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html">Lateral interpolation and extrapolation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

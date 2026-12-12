@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The chain rule and the high frequency limit</TITLE>
+<META NAME="description" CONTENT="The chain rule and the high frequency limit">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node21.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node19.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node21.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node21.html">Fourier transforms in retarded</A>
+<B> Up:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">RETARDED COORDINATES</A>
+<B> Previous:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node19.html">Definition of dependent variables</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00133000000000000000">
+The chain rule and the high frequency limit</A>
+</H2>
+<P><P>
+The familiar partial-differential equations of
+physics come to us in (<I>t</I>,<I>x</I>,<I>z</I>)-space.
+The chain rule for partial differentiation will
+convert the partial derivatives
+to (<I>t</I>'  ,<I>x</I>'  ,<I>z</I>'  )-space.
+For example, differentiating (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node19.html#eqn:6p2">30</A>) with respect to <I>z</I> gives
+<A NAME="eqn:6p3a">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p3a">&#160;</A><IMG WIDTH="345" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img78.gif"
+ ALT="\begin{displaymath}
+{\partial P \over \partial z} \eq
+{\partial P' \over \partia...
+ ...artial P' \over \partial z' }\ {\partial z' \over \partial z\,}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(31)</TD></TR>
+</TABLE>
+Using (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node18.html#eqn:6p1a">27</A>), (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node18.html#eqn:6p1b">28</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node18.html#eqn:6p1c">29</A>) to evaluate the
+coordinate derivatives gives
+<A NAME="eqn:6p3b">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p3b">&#160;</A><IMG WIDTH="229" HEIGHT="39"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img79.gif"
+ ALT="\begin{displaymath}
+{\partial P \over \partial z} \eq -\ {1 \over \bar v}\ 
+{\pa...
+ ...' \over \partial t' }\ \ +\ \ 
+{\partial P' \over \partial z' }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(32)</TD></TR>
+</TABLE>
+There is nothing special about the variable <I>P</I> in (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node20.html#eqn:6p3a">31</A>)
+and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node20.html#eqn:6p3b">32</A>).
+We could as well write
+<A NAME="eqn:6p4">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p4">&#160;</A><IMG WIDTH="202" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img80.gif"
+ ALT="\begin{displaymath}
+{\partial\ \over \partial z} \eq -\ {1 \over \bar v }\ 
+{\partial\ \ \over \partial t' }\ +\ {\partial\ \ \over \partial z' }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(33)</TD></TR>
+</TABLE>
+where the left side is for operation on
+functions that depend on  (<I>t</I>,<I>x</I>,<I>z</I>) and the right
+side is for functions of (<I>t</I>'  ,<I>x</I>'  ,<I>z</I>'  ).
+Differentiating twice gives
+<A NAME="eqn:6p5">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p5">&#160;</A><IMG WIDTH="387" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img81.gif"
+ ALT="\begin{displaymath}
+{\partial^2\ \over \partial z^2} \eq 
+\left( {- 1 \over \bar...
+ ... \partial t' } \ +\ 
+{\partial\ \ \over \partial z' } \ \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(34)</TD></TR>
+</TABLE>
+Using the fact that the velocity is always time-independent results in
+<A NAME="eqn:6p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p6">&#160;</A><IMG WIDTH="434" HEIGHT="41"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/img82.gif"
+ ALT="\begin{displaymath}
+{\partial^2\ \over \partial z^2} \eq 
+{1 \over \bar v^2 }\ 
+...
+ ... 
+{d \bar v \, \over d z' }
+\ {\partial\ \ 
+\over \partial t' }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(35)</TD></TR>
+</TABLE>
+Except for the rightmost term with the square brackets it could be said that
+``squaring'' the operator (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node20.html#eqn:6p4">33</A>) gives the second derivative.
+This last term is almost always neglected in data processing.
+The reason is that its effect is similar
+to the effect of other first-derivative
+terms with material gradients for coefficients.
+Such terms,
+cause amplitudes
+to be more carefully computed.
+that all such terms should be included, from the beginning.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html274"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node19.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html282"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node21.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html283"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node21.html">Fourier transforms in retarded</A>
+<B> Up:</B> <A NAME="tex2html281"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node17.html">RETARDED COORDINATES</A>
+<B> Previous:</B> <A NAME="tex2html275"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/txz/paper_html/node19.html">Definition of dependent variables</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Lateral interpolation and extrapolation of a CMP gather</TITLE>
+<META NAME="description" CONTENT="Lateral interpolation and extrapolation of a CMP gather">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html">In and out of</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">Linearity allows postponing statistical</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00116000000000000000">
+Lateral interpolation and extrapolation of a CMP gather</A>
+</H2>
+<P><P>
+Practical problems dealing with common-midpoint gathers
+arise because of an insufficient number of traces.
+<EM>Truncation</EM>
+problems are those that arise because the geophone
+cable has a fixed length that is not as long as the distance
+over which seismic energy propagates.
+Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html#fig:nmotrunc">5</A> shows why cable truncations are a problem for
+conventional, ray-trace, stacking methods as well
+as for wave-equation methods.  
+<P><CENTER>
+<A NAME="fig:nmotrunc">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/nmotrunc.gif" height=262 ALT = "nmotrunc"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/nmotrunc.gif">nmotrunc</A>
+<BR>
+Figure 5</STRONG> 
+	Normal moveout at the earth velocity brings the cable 
+	truncations on good events to a good place, causing no problems.
+	The cable truncations of
+	diffractions and multiples, however, move to  <I>a</I>' and  <I>c</I>',   
+	where they could be objectionable.
+	Such corruption could make folly
+	of sophisticated time-series analysis
+	of the waveform found on a CDP stack.
+<P>
+<BR>
+ <A HREF="../Gif/nmotrunc_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><EM>Aliasing</EM>
+problems are those that arise because shots and geophones
+are not close enough together.
+Spatial aliasing of data on the offset axis
+seems to be a more serious problem for wave-equation methods
+than it is for ray-trace methods.
+The reason is that normal-moveout correction reduces
+the spatial frequencies.
+<EM>Gaps</EM>
+in the data, resulting from practical problems
+with the geophones, cable, and access to the terrain,
+are also frequently a snag.
+<P><P>
+Here these problems will all be attacked together
+with a systematic approach to estimating missing traces.
+The technique to be described is the simplest 
+member of a more general family of
+<EM>
+missing data
+</EM>
+estimation procedures currently being developed at
+the Stanford Exploration Project.
+<P><P>
+First do normal-moveout correction, that is,
+stretch the time axis to flatten hyperbolas.
+The initial question is what velocity to use for the normal-moveout correction.
+For trace interpolation the appropriate moveout velocity
+turns out to be that of the
+<EM>
+dominating energy on the gather.
+</EM>
+On a given dataset
+this velocity could be primary velocity at some times
+and multiple velocity at other times.
+The reason for such a nonphysical velocity is this:
+the strong events must be handled well, in order to save the weak ones.
+Truncations of weak events can be ignored as a ``second-order'' problem.
+The practical problem is usually to suppress strong water-velocity
+events in the presence of weak sedimentary reflections, particularly
+at high frequencies.
+In principle, we might be seeking weak  <I>P</I>-<I>SV</I> waves in the presence
+of strong  <I>P</I>-<I>P</I> waves.
+<P><P>
+After NMO, the residual energy should have little dip,
+except of course where missing data, now replaced by zeroes,
+forces the existing data to be broad-banded in spatial frequency.
+In order to improve our view of this badly behaved energy,
+we pass the data through a ``badpass'' filter,
+such as the high-pass recursive dip filter.
+<A NAME="eqn:5p6">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:5p6">&#160;</A><IMG WIDTH="87" HEIGHT="53"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/img17.gif"
+ ALT="\begin{displaymath}
+{{k^2 \over -\,i \omega } \over \alpha \ \ +\ \ {k^2 \over -\,i \omega } }\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+Notice that this filter greatly weakens the energy with small  <I>k</I>,
+that is, the energy that was properly moveout corrected.
+On the other hand, near the missing traces, 
+notice that the spectrum should
+be broad-band with  <I>k</I> and that such energy passes through
+the filter with almost unit gain.
+<P><P>
+The output from the ``badpass'' filter is now ready to be
+subtracted from the data.
+The subtraction is done selectively.
+Where recorded data exists, nothing is subtracted.
+This completes the first iteration.
+Next the steps are repeated, and iterated.
+Convergence is finally achieved when nothing
+comes out of the badpass filter at the locations
+where data was not recorded.
+An example of this process can be found in Figure&nbsp;<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node8.html#fig:missfil">6</A>.
+<P><CENTER>
+<A NAME="fig:missfil">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/missfil.gif" height=292 ALT = "missfil"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/Gif/missfil.gif">missfil</A>
+<BR>
+Figure 6</STRONG> 
+	Field profile from Alaska with missing channels
+	on the left (Western Geophysical),
+	restored by iterative spatial filtering on the right. (Harlan)
+<P>
+<BR>
+ <A HREF="../Gif/missfil_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+The above procedure has ignored the possibility of
+dip in the midpoint direction.
+<P><P>
+This procedure is also limited because it ignores
+the possibility that several velocities may
+be simultaneously present on a dataset.
+To really do a good job of extending such a dataset may
+require a parsimonious model and
+a velocity spectral concept such as the ones developed later.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html137"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html143"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html146"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node9.html">In and out of</A>
+<B> Up:</B> <A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node2.html">STACKING AND VELOCITY ANALYSIS</A>
+<B> Previous:</B> <A NAME="tex2html138"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/vdmo/paper_html/node7.html">Linearity allows postponing statistical</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

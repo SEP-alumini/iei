@@ -1,0 +1,281 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Functional analysis</TITLE>
+<META NAME="description" CONTENT="Functional analysis">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html">Wide-angle wave extrapolation</A>
+<B> Up:</B> <A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">Impedance defined from reflectance</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00137000000000000000">
+Functional analysis</A>
+</H2>
+<P><P>
+We will establish the following theorems about
+exponentials, logarithms, and powers of Fourier transforms of filters:
+<DL COMPACT>
+<DT>
+<DD><DT><DD>
+The exponential of a causal filter is causal.
+<DT><DD>
+The exponential of a causal filter is a minimum-phase filter.
+<DT><DD>
+The logarithm of a minimum-phase filter is causal.
+<DT><DD>
+The Fourier domain representation of a minimum-phase filter is a curve
+that does not enclose the origin of the complex plane.
+<DT><DD>
+Any power of a minimum-phase filter is minimum phase.
+<DT><DD>
+Any real fractional power  <IMG WIDTH="93" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img156.gif"
+ ALT="$ -1 \le \ \rho\ \le\ 1 $"> of an impedance function
+is an impedance function.
+</DL>
+<P>
+To establish theorem 1, define the <I>Z</I>-transform of an arbitrary
+causal function
+<A NAME="eqn:6p23">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p23">&#160;</A><IMG WIDTH="315" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img157.gif"
+ ALT="\begin{displaymath}
+U (Z) \ \ \ =\ \ \ u_0\ +\ u_1\ Z\ +\ u_2\ Z^2 \ +\ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(51)</TD></TR>
+</TABLE>
+and substitute it into the familiar power series for the exponential
+function:
+<A NAME="eqn:6p24">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p24">&#160;</A><IMG WIDTH="534" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img158.gif"
+ ALT="\begin{displaymath}
+B (Z) \ \ \ =\ \ \ e^U \eq 1\ +\ U\ +\ { U^2 \over 2 !}\ +\ ...
+ ...r 3 !}\ + \cdots \ \ \ \ \ \ \ \ ( \vert U \vert \ < \ \infty )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(52)</TD></TR>
+</TABLE>
+No negative powers of <I>Z</I> can be found in the right side of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html#eqn:6p24">52</A>),
+so <I>B</I>(<I>Z</I>) will have no negative powers of  <I>Z</I>.
+Also, the factorials in the denominator assure us that (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html#eqn:6p24">52</A>)
+always converges, so  <I>b</I><SUB><I>t</I></SUB> is always causal.
+<P><P>
+To establish theorem 2, that the exponential is not just causal but
+also minimum phase, consider 
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p25a">&#160;</A><A NAME="eqn:6p25b">&#160;</A><A NAME="eqn:6p25a">&#160;</A><A NAME="eqn:6p25b">&#160;</A><A NAME="eqn:6p25b">&#160;</A><A NAME="eqn:6p25a">&#160;</A><IMG WIDTH="132" HEIGHT="43" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img159.gif"
+ ALT="\begin{eqnarray}
+B_+ \ \ \ &=&\ \ \ e^{{+U}}
+\\ B_- \ \ \ &=&\ \ \ e^{{-U}}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(53)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(54)</TD></TR>
+</TABLE>
+Clearly both  <I>B<SUB>+</SUB></I> and  <I>B<SUB>-</SUB></I> are causal, and they are 
+inverses of one another.
+A minimum-phase filter is defined to be causal with a causal inverse.
+So  <I>B<SUB>+</SUB></I> and  <I>B<SUB>-</SUB></I> are minimum phase.
+<P><P>
+Now we will establish the converse of theorem 2--namely, theorem 3--which
+states that the logarithm of a minimum-phase filter is causal.
+Take the logarithm of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html#eqn:6p24">52</A>) and form the <I>Z</I>-derivative:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p26a">&#160;</A><A NAME="eqn:6p26b">&#160;</A><A NAME="eqn:6p26c">&#160;</A><A NAME="eqn:6p26a">&#160;</A><A NAME="eqn:6p26b">&#160;</A><A NAME="eqn:6p26c">&#160;</A><A NAME="eqn:6p26c">&#160;</A><A NAME="eqn:6p26b">&#160;</A><A NAME="eqn:6p26a">&#160;</A><IMG WIDTH="329" HEIGHT="98" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img160.gif"
+ ALT="\begin{eqnarray}
+U \ \ \ &=&\ \ \ \ln \ B
+\\ {dU \over dZ} \ \ \ &=&\ \ \ u_1\ +...
+ ...\cdots
+\\ {dU \over dZ} \ \ \ &=&\ \ \ {1 \over B }\ {dB \over dZ}\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(55)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(56)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(57)</TD></TR>
+</TABLE>
+Since  <I>B</I> was assumed to be minimum phase, both  1/<I>B</I> and  <I>dB</I>/<I>dZ</I> 
+on the right of (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html#eqn:6p26c">57</A>) are causal.
+Since the product of two causals is causal,  <I>dU</I>/<I>dZ</I> is causal.
+But <I>dU</I>/<I>dZ</I> cannot be causal unless  <I>U</I> is causal.
+That proves theorem 3,
+disregarding the remote danger that  <I>B</I> might converge 
+while  <I>dB</I>/<I>dZ</I> diverges.
+<P><P>
+Theorem 4 refers to the Fourier domain representation
+of the minimum-phase filter.
+In the complex plane, the filter gives parametric equations
+for a curve,
+say  <IMG WIDTH="219" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img161.gif"
+ ALT="$[x( \omega ) , y ( \omega ) ] = [\Re\, B(Z),\,\Im\,B(Z)] $">.The phase angle  <IMG WIDTH="31" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img162.gif"
+ ALT="$\phi ( \omega )$"> is defined by the arctangent of the
+ratio  <I>y</I>/<I>x</I>.
+For example, the causal, non-minimum-phase
+filter  <IMG WIDTH="108" HEIGHT="21" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img163.gif"
+ ALT="$U(Z) = Z = e^{{i} \omega}$"> gives the parametric
+equations  <IMG WIDTH="64" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img164.gif"
+ ALT="$x=\cos\omega$"> and  <IMG WIDTH="61" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img165.gif"
+ ALT="$y=\sin\omega$"> which define
+a circle surrounding the origin.
+Notice that the phase
+of  <IMG WIDTH="50" HEIGHT="16" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img166.gif"
+ ALT="$Z=e^{{i} \omega}$"> is  <IMG WIDTH="63" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img167.gif"
+ ALT="$\phi ( \omega ) = \omega$">,  which
+is a monotonically increasing function of  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$">.In the minimum phase case,
+<IMG WIDTH="153" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img168.gif"
+ ALT="$\phi ( \omega =0 ) = \phi ( \omega = 2 \pi )$">.In the non-minimum-phase case,
+the curve loops the origin,
+so  <IMG WIDTH="194" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img169.gif"
+ ALT="$\phi ( \omega =0 ) \ =\phi ( \omega = 2 \pi )+ 2 \pi$">.Theorem 3 allows us to say that
+a general formula for minimum-phase filters is
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:6p27a">&#160;</A><A NAME="eqn:6p27b">&#160;</A><A NAME="eqn:6p27a">&#160;</A><A NAME="eqn:6p27b">&#160;</A><A NAME="eqn:6p27b">&#160;</A><A NAME="eqn:6p27a">&#160;</A><IMG WIDTH="526" HEIGHT="77" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img170.gif"
+ ALT="\begin{eqnarray}
+\ \ \ B \eq e^{U(Z)} \ \ \ &=&\ \ \ 
+\exp \left( \ 
+\sum_{{k=0}...
+ ...\right)
+\\  \ &=&\ \ \ \exp [r( \omega ) \ +\ i \ \phi ( \omega )]\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(58)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(59)</TD></TR>
+</TABLE>
+The phase  <IMG WIDTH="31" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img162.gif"
+ ALT="$\phi ( \omega )$">,  being a sum of periodic functions,
+is itself a periodic function of  <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img6.gif"
+ ALT="$\omega$">,which means that in
+the plane of  <IMG WIDTH="79" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img171.gif"
+ ALT="$( \Re\,B,\ \Im\,B)$"> the curve
+representing  <IMG WIDTH="35" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img172.gif"
+ ALT="$ B ( \omega ) $"> does not
+enclose the origin.
+<P><P>
+On to theorem 5, which says that any power of a minimum-phase
+function is minimum phase.
+Consider
+<A NAME="eqn:6p28">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:6p28">&#160;</A><IMG WIDTH="256" HEIGHT="29"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img173.gif"
+ ALT="\begin{displaymath}
+B^r \eq \left( e^{ \ln \ B } \right)^r \eq e^{{r}\ \ln\ B}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(60)</TD></TR>
+</TABLE>
+Since  <I>B</I> is assumed to be
+minimum phase, by theorem 3,  <IMG WIDTH="31" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img174.gif"
+ ALT="$ \ln \, B$"> will be causal.
+Scaling by a real or complex constant  <I>r</I> does not change causality.
+Exponentiating shows, by theorem 2,
+that  <I>B</I><SUP><I>r</I></SUP> is minimum phase.
+<P><P>
+Finally the proof of theorem 6, that an impedance function can be 
+raised to any real fractional power <IMG WIDTH="110" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img175.gif"
+ ALT="$-1\ \le\ \rho\ \le\ + 1$"> and the result 
+will still be an impedance function.
+An impedance function is defined to be a minimum-phase function
+with the additional property that the real part of its Fourier transform
+is positive.
+This means that the phase angle  <IMG WIDTH="8" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img176.gif"
+ ALT="$\phi$"> lies in the range
+<IMG WIDTH="147" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img177.gif"
+ ALT="$- \pi / 2\ < \ \phi\ < \ + \pi / 2$">.Raising the impedance function to the  <IMG WIDTH="7" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img132.gif"
+ ALT="$\rho$"> power will compress
+the range to  <IMG WIDTH="151" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img178.gif"
+ ALT="$ - \pi \rho / 2 \ < \ \phi \ < \ \pi \rho / 2 $">.This will keep the real part
+of the impedance function positive.
+Theorem 5 states that any power
+of a minimum-phase function is causal,
+which is more than we need to be certain that a 
+<EM>fractional</EM>
+real power of an impedance function will be causal.
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html271"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html277"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html279"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html280"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html">Wide-angle wave extrapolation</A>
+<B> Up:</B> <A NAME="tex2html278"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html">IMPEDANCE</A>
+<B> Previous:</B> <A NAME="tex2html272"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html">Impedance defined from reflectance</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

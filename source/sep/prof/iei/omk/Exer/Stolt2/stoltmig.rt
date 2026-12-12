@@ -1,0 +1,28 @@
+subroutine stoltmig( nt,nz,nx, dt,dz,dx, vel, cftdata, cftimage)
+integer it,iz,ix, nt,nz,nx, iw,ikz,ikx, nw,nkz,nkx
+real	dt,dz,dx, w0,kz0,kx0, dw,dkz,dkx, pi, vel,vhalf, w,kz,kx, signum
+complex	ckzkx, cftdata(nt,nx), cftimage(nz,nx)
+pi = 3.1415926
+nw  = nt;	w0  = -pi/dt;	dw  = 2.*pi/(nt*dt);
+nkz = nz;	kz0 = -pi/dz;	dkz = 2.*pi/(nz*dz);
+nkx = nx;	kx0 = -pi/dx;	dkx = 2.*pi/(nx*dx);
+do ikz= 1, nkz {	cftimage( ikz,   1) = (0.,0.) }	# zero the Nyquist.
+do ikx= 1, nkx {	cftimage(   1, ikx) = (0.,0.) }	# zero the Nyquist.
+vhalf = 0.5 * vel
+do ikx = 2, nkx {	kx = kx0 + dkx * (ikx-1)
+do ikz = 2, nkz {	kz = kz0 + dkz * (ikz-1)
+
+# modify the following line for time migration
+
+	w = - signum( kz) * vhalf * sqrt( kx*kx + kz*kz)
+
+# end of modification
+
+	call interp1( w, nw,w0,dw, cftdata(1,ikx), ckzkx)
+	if( w != 0.)
+		cftimage(ikz,ikx) = ckzkx * abs( kz / w)
+	else
+		cftimage(ikz,ikx) = 0.
+	}}
+return; 	end
+

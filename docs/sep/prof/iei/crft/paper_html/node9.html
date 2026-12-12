@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Dips greater than 90 degrees</TITLE>
+<META NAME="description" CONTENT="Dips greater than 90 degrees">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">Stopping phase-shift migration wraparound</A>
+<B> Up:</B> <A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00121000000000000000">
+Dips greater than 90 degrees</A>
+</H2>
+Migration of dips greater than <IMG WIDTH="20" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img16.gif"
+ ALT="$90^\circ$"> requires careful
+handling of evanescent energy.
+As this is being written,
+most migration-by-depth-extrapolation programs
+ignore or set to zero the energy that turns evanescent.
+The proper thing to do with energy becoming evanescent at depth  <I>z</I> is
+to save it for a second pass <EM>upward</EM> .
+The upward pass begins from the bottom of the section
+with a zero downgoing wave.
+As the downgoing wave is extrapolated upward,
+the saved evanescent energy is reintroduced.
+As usual, the images are withdrawn from the wave at time  <I>t</I> = 0.
+<P><P>
+To illustrate the concept,
+a program will be sketched that makes two images,
+first the usual image of the top side of the reflector,
+and second the image of the under side.
+The images may be viewed separately or summed.
+<P><P>
+The program makes the simplifying restriction on the velocity
+that  <IMG WIDTH="68" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img17.gif"
+ ALT="$dv/dz \ge 0$">.Because of this assumption,
+evanescent energy can be stored ``in place'' and ignored
+until the return pass.
+It is worth noting that the second pass is cheaper than the first pass
+because the region in which evanescence never
+occurred,  <IMG WIDTH="116" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img18.gif"
+ ALT="$\vert k\vert < \vert \omega \vert / v( \tau_{\rm max} )$">, need not be
+processed.
+<P>
+<DIV ALIGN="CENTER">
+<PRE><TT>
+# first pass of conventional phase-shift migration. 
+<IMG WIDTH="78" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img19.gif"
+ ALT="$P(\omega, k_x)\ =\ $">FT[<I>u</I>(<I>t</I>,<I>x</I>)] 
+For <IMG WIDTH="52" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img20.gif"
+ ALT="$\ \tau =\triangle\tau$">, <IMG WIDTH="29" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img21.gif"
+ ALT="$\ 2\triangle\tau$">,                                 ..., <IMG WIDTH="29" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img22.gif"
+ ALT="$\tau_{\rm max}$"> {
+		 For all <I>k</I><SUB><I>x</I></SUB> {
+		 		 Uimage<IMG WIDTH="83" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img23.gif"
+ ALT="$(k_x, \tau)\ =\ 0$">.		 		 For all <IMG WIDTH="93" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img24.gif"
+ ALT="$\omega \gt \mid k\mid\ u(\tau)$"> {
+		 		 		 <IMG WIDTH="32" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img25.gif"
+ ALT="$C\ =\ $"> exp<IMG WIDTH="56" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img26.gif"
+ ALT="$(-i\omega\triangle\tau$">                     <IMG WIDTH="119" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img27.gif"
+ ALT="$\sqrt{1-v(\tau)^2k_x^2/\omega^2}$"> 
+		 		 		 <IMG WIDTH="185" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img28.gif"
+ ALT="$P(\omega, k_x)\ =\ P(\omega, k_x) \ \ast\ C$"> 
+		 		 		 Uimage<IMG WIDTH="65" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img29.gif"
+ ALT="$(k_x,\tau)\ =\ $">Uimage<IMG WIDTH="132" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img30.gif"
+ ALT="$(k_x,\tau)\ +\ P(\omega,k_x)$">		 		 		 }
+		 		 }
+		 uimage<IMG WIDTH="58" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img31.gif"
+ ALT="$(x, \tau)\ =\ $">FT[Uimage<IMG WIDTH="47" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img32.gif"
+ ALT="$(k_x, \tau)]$"> 
+		 }  
+&nbsp;
+</TT></PRE></DIV>
+
+<P>
+<DIV ALIGN="CENTER">
+<PRE><TT>
+# Second pass for underside image. 
+For <IMG WIDTH="59" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img33.gif"
+ ALT="$\ \tau =\tau_{\rm max}$">, <IMG WIDTH="72" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img34.gif"
+ ALT="$\ \tau_{\rm max} - \triangle\tau$">,<IMG WIDTH="80" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img35.gif"
+ ALT="$\ \tau_{\rm max} - 2\triangle\tau$">,  ..., 0 {
+		 For all <I>k</I><SUB><I>x</I></SUB> {
+		 		 Dimage<IMG WIDTH="83" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img23.gif"
+ ALT="$(k_x, \tau)\ =\ 0$">.		 		 For all <IMG WIDTH="52" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img36.gif"
+ ALT="$\omega = \mid k\mid\ $">              <IMG WIDTH="29" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img37.gif"
+ ALT="$v(\tau)\ $"> to <IMG WIDTH="52" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img36.gif"
+ ALT="$\omega = \mid k\mid\ $">              <IMG WIDTH="43" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img38.gif"
+ ALT="$v(\tau_{\rm max}$"> {
+		 		 		 # The wave changes direction but so                        does <IMG WIDTH="22" HEIGHT="12" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img39.gif"
+ ALT="$\triangle\tau$"> 
+		 		 		 <IMG WIDTH="124" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img40.gif"
+ ALT="$C\ =\ \exp(-i\omega\triangle\tau$">                     <IMG WIDTH="119" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img27.gif"
+ ALT="$\sqrt{1-v(\tau)^2k_x^2/\omega^2}$"> 
+		 		 		 <IMG WIDTH="185" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img28.gif"
+ ALT="$P(\omega, k_x)\ =\ P(\omega, k_x) \ \ast\ C$"> 
+		 		 		 Dimage<IMG WIDTH="65" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img29.gif"
+ ALT="$(k_x,\tau)\ =\ $">Dimage<IMG WIDTH="132" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img30.gif"
+ ALT="$(k_x,\tau)\ +\ P(\omega,k_x)$">		 		 		 }
+		 		 }
+		 dimage<IMG WIDTH="58" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img31.gif"
+ ALT="$(x, \tau)\ =\ $">FT[Dimage<IMG WIDTH="47" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/img32.gif"
+ ALT="$(k_x, \tau)]$"> 
+		 }  
+</TT></PRE></DIV>
+
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html144"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html150"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html152"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html153"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html">Stopping phase-shift migration wraparound</A>
+<B> Up:</B> <A NAME="tex2html151"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<B> Previous:</B> <A NAME="tex2html145"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html">TUNING UP FOURIER MIGRATIONS</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

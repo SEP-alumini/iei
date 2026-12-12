@@ -1,0 +1,19 @@
+#define IEI
+#define CHAPTER mltp
+#define USRLIBS VPLOTLIB
+#include <SEP.defs>
+#define FIGLIST intvel2
+
+default & : tube
+
+FIGDIR/intvel2.v: intvel2
+	intvel2
+	vppen intvel2.v rotate=90 | vppen align=lb > FIGDIR/intvel2.v
+
+clean&: jclean
+	@-/bin/rm \*.f \*.o core junk\* a.out \*.v \*.vr
+	@-/bin/rm -f intvel2
+
+#include <SEP.obj.rules>
+#include <SEP.prog.rules>
+#include <SEP.idoc.rules>

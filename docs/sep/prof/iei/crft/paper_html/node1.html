@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The craft of wavefield extrapolation</TITLE>
+<META NAME="description" CONTENT="The craft of wavefield extrapolation">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node28.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel--><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif"> 
+<A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html39"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html">ABSORBING SIDES</A>
+<B> Up:</B> <A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1 ALIGN=LEFT>The craft of wavefield extrapolation</H1>
+<A NAME="paper:crft">&#160;</A>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html40"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node2.html#SECTION00110000000000000000">
+ABSORBING SIDES</A>
+<UL>
+<LI><A NAME="tex2html41"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node3.html#SECTION00111000000000000000">
+Data padding</A>
+<LI><A NAME="tex2html42"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node4.html#SECTION00112000000000000000">
+Truncation at cable ends and at survey ends</A>
+<LI><A NAME="tex2html43"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node5.html#SECTION00113000000000000000">
+Engquist boundaries for the scalar wave equation</A>
+<LI><A NAME="tex2html44"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node6.html#SECTION00114000000000000000">
+Engquist sides for the extrapolation equation</A>
+<LI><A NAME="tex2html45"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node7.html#SECTION00115000000000000000">
+Size of the reflection coefficient</A>
+</UL>
+<LI><A NAME="tex2html46"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node8.html#SECTION00120000000000000000">
+TUNING UP FOURIER MIGRATIONS</A>
+<UL>
+<LI><A NAME="tex2html47"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node9.html#SECTION00121000000000000000">
+Dips greater than 90 degrees</A>
+<LI><A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node10.html#SECTION00122000000000000000">
+Stopping phase-shift migration wraparound (S. Levin)</A>
+<LI><A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node11.html#SECTION00123000000000000000">
+Controlling Stolt migration wraparound</A>
+<LI><A NAME="tex2html50"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node12.html#SECTION00124000000000000000">
+Stolt stretch</A>
+<LI><A NAME="tex2html51"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node13.html#SECTION00125000000000000000">
+Gazdag's v(x) method</A>
+</UL>
+<LI><A NAME="tex2html52"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node14.html#SECTION00130000000000000000">
+IMPEDANCE</A>
+<UL>
+<LI><A NAME="tex2html53"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node15.html#SECTION00131000000000000000">
+Beware of infinity!</A>
+<LI><A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node16.html#SECTION00132000000000000000">
+Z - transform</A>
+<LI><A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node17.html#SECTION00133000000000000000">
+Review of impedance filters</A>
+<LI><A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node18.html#SECTION00134000000000000000">
+Causal integration</A>
+<LI><A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node19.html#SECTION00135000000000000000">
+Muir's rules for combining impedances</A>
+<LI><A NAME="tex2html58"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node20.html#SECTION00136000000000000000">
+Impedance defined from reflectance</A>
+<LI><A NAME="tex2html59"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node21.html#SECTION00137000000000000000">
+Functional analysis</A>
+<LI><A NAME="tex2html60"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node22.html#SECTION00138000000000000000">
+Wide-angle wave extrapolation</A>
+<LI><A NAME="tex2html61"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node23.html#SECTION00139000000000000000">
+Fractional integration and constant  Q</A>
+</UL>
+<LI><A NAME="tex2html62"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node24.html#SECTION00140000000000000000">
+THE BULLETPROOFING OF MUIR AND GODFREY</A>
+<UL>
+<LI><A NAME="tex2html63"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node25.html#SECTION00141000000000000000">
+Stability of the differential equation</A>
+<LI><A NAME="tex2html64"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node26.html#SECTION00142000000000000000">
+Stability of the difference equation</A>
+<LI><A NAME="tex2html65"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/crft/paper_html/node27.html#SECTION00143000000000000000">
+Application to 45 degree wavefield extrapolation</A>
+</UL></UL>
+<!--End of Table of Child-Links-->
+<BR><HR>
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>

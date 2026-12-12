@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>First derivatives, explicit method</TITLE>
+<META NAME="description" CONTENT="First derivatives, explicit method">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node16.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node14.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node16.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node16.html">First derivatives, implicit method</A>
+<B> Up:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">FINITE DIFFERENCING</A>
+<B> Previous:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node14.html">The lens equation</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00122000000000000000">
+First derivatives, explicit method</A>
+</H2>
+<P><P>
+The inflation of money  <I>q</I> at a 10% rate can be described by the difference 
+equation
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:2p1a">&#160;</A><A NAME="eqn:2p1b">&#160;</A><A NAME="eqn:2p1a">&#160;</A><A NAME="eqn:2p1b">&#160;</A><A NAME="eqn:2p1b">&#160;</A><A NAME="eqn:2p1a">&#160;</A><IMG WIDTH="305" HEIGHT="44" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img67.gif"
+ ALT="\begin{eqnarray}
+q_{ t+1 }\ -\ q_t\ \ \ &=&\ \ \ .10 \ q_t
+\\ ( 1.0 )\ q_{ t+1 }\ \ +\ \ ( -1.1 )\, q_t\ \ \ &=&\ \ \ 0\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(22)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(23)</TD></TR>
+</TABLE>
+This one-dimensional calculation can be reexpressed as
+a differencing star and a data table.
+As such it provides a prototype for the organization of calculations 
+with two-dimensional partial-differential equations.
+Consider
+
+<P ALIGN="CENTER"><IMG WIDTH="399" HEIGHT="349"
+ SRC="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/img68.gif"
+ ALT="\begin{displaymath}
+\begin{tabular}
+{ccc}
+\hspace{.2in}{\rm Differencing Star} \...
+ ...ular}
+{c}
+ time \\  $\downarrow$ \\  \end{tabular}\end{tabular}\end{displaymath}"></P>
+<P><P>
+Since the data in the data table satisfy the difference 
+equations&nbsp;(<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node15.html#eqn:2p1a">22</A>) and (<A HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node15.html#eqn:2p1b">23</A>),
+the differencing star may be laid anywhere on top of the data table,
+the numbers in the star may be multiplied
+by those in the underlying table,
+and the resulting cross products will sum to zero.
+On the other hand, if all but one number (the initial condition) in the
+data table were missing then the rest of the numbers could be filled in, 
+one at a time, by sliding the star along, taking the difference
+equations to be true, and solving for the unknown data value at each
+stage.
+<P><P>
+Less trivial examples utilizing the same differencing star arise when
+the numerical constant .10 is replaced by a complex number.
+Such examples exhibit oscillation as well as growth and decay.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html226"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node14.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A> 
+<A NAME="tex2html232"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html234"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node16.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html235"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node16.html">First derivatives, implicit method</A>
+<B> Up:</B> <A NAME="tex2html233"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node13.html">FINITE DIFFERENCING</A>
+<B> Previous:</B> <A NAME="tex2html227"
+ HREF="https://sep-alumini.github.io/iei/sep/prof/iei/omx/paper_html/node14.html">The lens equation</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/31/1997
+</ADDRESS>
+</BODY>
+</HTML>
